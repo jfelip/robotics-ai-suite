@@ -108,7 +108,7 @@ Run the following script to set environment variables:
 ```bash
 source /opt/ros/jazzy/setup.bash
 export TURTLEBOT3_MODEL=waffle
-export GAZEBO_MODEL_PATH=$GAZEBO_MODEL_PATH:/opt/ros/jazzy/share/turtlebot3_gazebo/models
+export GZ_SIM_RESOURCE_PATH=$GZ_SIM_RESOURCE_PATH:/opt/ros/jazzy/share/turtlebot3_gazebo/models
 ```
 
 :::
@@ -224,7 +224,7 @@ To use the ITS path planner plugin, add the following parameters to
 >     planner_plugins: ["GridBased"]
 >     costmap_update_timeout: 1.0
 >     GridBased:
->       plugin: "its_planner/ITSPlanner"
+>       plugin: "its_planner::ITSPlanner"
 >       interpolation_resolution: 0.05
 >       catmull_spline: False
 >       smoothing_window: 15
@@ -255,7 +255,7 @@ To use the ITS path planner plugin, add the following parameters to
 >     use_sim_time: True
 >     planner_plugins: ["GridBased"]
 >     GridBased:
->       plugin: "its_planner/ITSPlanner"
+>       plugin: "its_planner::ITSPlanner"
 >       interpolation_resolution: 0.05
 >       catmull_spline: False
 >       smoothing_window: 15

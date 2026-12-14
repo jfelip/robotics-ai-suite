@@ -1,0 +1,287 @@
+---
+# SPDX-FileCopyrightText: (C) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+# Backports merged pull requests from main to a release branch (defaulting to
+# the latest release-X.Y[.Z] branch).
+#
+# Triggers:
+#   - Label `backport` (latest release branch) or `backport/release-X.Y[.Z]`
+#     applied before or after merging a PR into main.
+#   - PR comment `/backport` or `/backport release-X.Y[.Z]` by a maintainer.
+#   - Manual workflow_dispatch ("Run workflow" button in the Actions tab).
+#
+# Security: pull_request_target is gated strictly on merged PRs targeting main;
+# untrusted PR head code is never checked out or executed — only the already
+# merged merge_commit_sha is cherry-picked onto the target release branch.
+
+name: Backport
+
+on:  # yamllint disable-line rule:truthy
+  # Only acts on already-merged PRs; never checks out untrusted PR head code.
+  pull_request_target:  # zizmor: ignore[dangerous-triggers]
+    types: [closed, labeled]
+    branches: [main]
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Merged PR number to backport (e.g. 123)
+        required: true
+        type: string
+      target_branch:
+        description: >-
+          Target release branch (e.g. release-2026.3.0). Leave empty for the
+          latest release-* branch.
+        required: false
+        default: ''
+        type: string
+
+permissions: {}
+
+jobs:
+  backport:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request_target' &&
+        github.event.pull_request.merged == true &&
+        github.event.pull_request.base.ref == 'main') ||
+      (github.event_name == 'issue_comment' &&
+        github.event.issue.pull_request != null &&
+        contains(github.event.comment.body, '/backport'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # push backport branch
+      pull-requests: write  # open backport PR and comment on source PR
+    steps:
+      - name: Resolve backport request
+        id: resolve
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9.0.0
+        env:
+          INPUT_PR_NUMBER: ${{ inputs.pr_number }}
+          INPUT_TARGET_BRANCH: ${{ inputs.target_branch }}
+        with:
+          script: |
+            const RELEASE_RE = /^release-([0-9]+)\.([0-9]+)(?:\.([0-9]+))?$/;
+            const LABEL_RE = /^backport\/(release-[0-9]+\.[0-9]+(?:\.[0-9]+)?)$/;
+            const COMMENT_RE = /^\/backport(?:\s+(release-[0-9]+\.[0-9]+(?:\.[0-9]+)?))?\s*$/m;
+
+            core.setOutput('should_run', 'false');
+
+            const { owner, repo } = context.repo;
+            let prNumber = null;
+            const requestedTargets = new Set();
+
+            if (context.eventName === 'workflow_dispatch') {
+              const rawPr = (process.env.INPUT_PR_NUMBER || '').trim();
+              if (!/^[0-9]+$/.test(rawPr)) {
+                core.setFailed(`Invalid pr_number: "${rawPr}" (expected a positive integer).`);
+                return;
+              }
+              prNumber = Number(rawPr);
+              const rawTarget = (process.env.INPUT_TARGET_BRANCH || '').trim();
+              if (rawTarget) {
+                if (!RELEASE_RE.test(rawTarget)) {
+                  core.setFailed(`Invalid target_branch: "${rawTarget}" (expected release-X.Y[.Z]).`);
+                  return;
+                }
+                requestedTargets.add(rawTarget);
+              } else {
+                requestedTargets.add('latest');
+              }
+            } else if (context.eventName === 'issue_comment') {
+              const body = context.payload.comment?.body || '';
+              const match = body.match(COMMENT_RE);
+              if (!match) {
+                core.info('Comment does not contain a /backport command; skipping.');
+                return;
+              }
+              const actor = context.payload.comment?.user?.login;
+              if (!actor) {
+                core.info('No comment author; skipping.');
+                return;
+              }
+              const { data: perm } = await github.rest.repos.getCollaboratorPermissionLevel({
+                owner,
+                repo,
+                username: actor,
+              });
+              if (!['admin', 'maintain', 'write'].includes(perm.permission)) {
+                core.info(`User ${actor} has permission "${perm.permission}"; ignoring /backport.`);
+                return;
+              }
+              prNumber = context.payload.issue.number;
+              requestedTargets.add(match[1] || 'latest');
+            } else if (context.eventName === 'pull_request_target') {
+              prNumber = context.payload.pull_request.number;
+              const labels = context.payload.action === 'labeled'
+                ? [context.payload.label]
+                : (context.payload.pull_request.labels || []);
+              for (const label of labels) {
+                if (!label?.name) continue;
+                if (label.name === 'backport') {
+                  requestedTargets.add('latest');
+                } else {
+                  const m = label.name.match(LABEL_RE);
+                  if (m) requestedTargets.add(m[1]);
+                }
+              }
+              if (requestedTargets.size === 0) {
+                core.info('No matching backport label found; skipping.');
+                return;
+              }
+            }
+
+            const { data: pr } = await github.rest.pulls.get({
+              owner,
+              repo,
+              pull_number: prNumber,
+            });
+            if (!pr.merged || !pr.merge_commit_sha) {
+              const msg = `PR #${prNumber} is not merged yet; cannot backport.`;
+              if (context.eventName === 'issue_comment') {
+                await github.rest.issues.createComment({ owner, repo, issue_number: prNumber, body: msg });
+                return;
+              }
+              core.setFailed(msg);
+              return;
+            }
+            if (!/^[0-9a-f]{40}$/.test(pr.merge_commit_sha)) {
+              core.setFailed(`Unexpected merge_commit_sha: ${pr.merge_commit_sha}`);
+              return;
+            }
+
+            const branches = await github.paginate(github.rest.repos.listBranches, {
+              owner,
+              repo,
+              per_page: 100,
+            });
+            const releaseBranches = branches
+              .map(b => b.name)
+              .filter(name => RELEASE_RE.test(name))
+              .sort((a, b) => {
+                const ma = a.match(RELEASE_RE);
+                const mb = b.match(RELEASE_RE);
+                for (let i = 1; i <= 3; i++) {
+                  const diff = Number(mb[i] || 0) - Number(ma[i] || 0);
+                  if (diff !== 0) return diff;
+                }
+                return 0;
+              });
+
+            const resolvedTargets = new Set();
+            for (const target of requestedTargets) {
+              if (target === 'latest') {
+                if (releaseBranches.length === 0) {
+                  core.setFailed('No release-X.Y[.Z] branches found in this repository.');
+                  return;
+                }
+                resolvedTargets.add(releaseBranches[0]);
+              } else {
+                if (!releaseBranches.includes(target)) {
+                  core.setFailed(`Target branch "${target}" does not exist.`);
+                  return;
+                }
+                resolvedTargets.add(target);
+              }
+            }
+
+            const targetList = [...resolvedTargets];
+            core.info(`Backporting PR #${prNumber} (${pr.merge_commit_sha}) to: ${targetList.join(', ')}`);
+            core.setOutput('should_run', 'true');
+            core.setOutput('pr_number', String(prNumber));
+            core.setOutput('pr_title', pr.title);
+            core.setOutput('merge_commit_sha', pr.merge_commit_sha);
+            core.setOutput('target_branches', targetList.join(' '));
+
+      - name: Checkout repository
+        if: steps.resolve.outputs.should_run == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Cherry-pick and open backport PR
+        if: steps.resolve.outputs.should_run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ steps.resolve.outputs.pr_number }}
+          PR_TITLE: ${{ steps.resolve.outputs.pr_title }}
+          MERGE_SHA: ${{ steps.resolve.outputs.merge_commit_sha }}
+          TARGET_BRANCHES: ${{ steps.resolve.outputs.target_branches }}
+        run: |
+          set -euo pipefail
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          gh auth setup-git
+
+          # Handle both merge commits (2+ parents) and squash/rebase commits (1 parent).
+          parent_count=$(git rev-list --parents -n 1 "$MERGE_SHA" | awk '{print NF - 1}')
+          cherry_pick_args=(-x -s)
+          if [[ "$parent_count" -gt 1 ]]; then
+            cherry_pick_args=(-m 1 -x -s)
+          fi
+
+          failed=0
+          for target_branch in $TARGET_BRANCHES; do
+            backport_branch="backport/${target_branch}/pr-${PR_NUMBER}"
+
+            existing_pr=$(gh pr list \
+              --base "$target_branch" \
+              --head "$backport_branch" \
+              --state open \
+              --json url \
+              --jq '.[0].url // empty')
+            if [[ -n "$existing_pr" ]]; then
+              echo "Backport PR already open for ${target_branch}: ${existing_pr}"
+              continue
+            fi
+
+            git fetch origin "$target_branch"
+            git checkout -B "$backport_branch" "origin/${target_branch}"
+
+            if git cherry-pick "${cherry_pick_args[@]}" "$MERGE_SHA"; then
+              git push -u origin "$backport_branch"
+
+              pr_url=$(gh pr create \
+                --base "$target_branch" \
+                --head "$backport_branch" \
+                --title "Backport #${PR_NUMBER} to ${target_branch}: ${PR_TITLE}" \
+                --body "$(cat <<EOF
+          Backport of #${PR_NUMBER} (\`${MERGE_SHA}\`) to \`${target_branch}\`.
+
+          ---
+          *Created automatically by the Backport workflow.*
+          EOF
+          )")
+
+              gh pr comment "$PR_NUMBER" --body "Created backport PR for \`${target_branch}\`: ${pr_url}"
+            else
+              conflicts=$(git diff --name-only --diff-filter=U | sed 's/^/- `/' | sed 's/$/`/')
+              git cherry-pick --abort || true
+
+              gh pr comment "$PR_NUMBER" --body "$(cat <<EOF
+          Automatic backport of #${PR_NUMBER} to \`${target_branch}\` failed due to merge conflicts.
+
+          Conflicting files:
+          ${conflicts}
+
+          To complete this backport manually:
+          \`\`\`bash
+          git fetch origin
+          git checkout -b ${backport_branch} origin/${target_branch}
+          git cherry-pick ${cherry_pick_args[*]} ${MERGE_SHA}
+          # Resolve conflicts, then:
+          git cherry-pick --continue
+          git push -u origin ${backport_branch}
+          \`\`\`
+          EOF
+          )"
+              failed=1
+            fi
+          done
+
+          exit "$failed"

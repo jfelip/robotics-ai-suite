@@ -11,9 +11,10 @@ This directory contains the GitHub Actions workflows for continuous integration,
 
 | Workflow | File | Triggers | Description |
 | --- | --- | --- | --- |
-| Deploy Website | [.github/workflows/deploy-website.yaml](deploy-website.yaml) | `pull_request`, `push` (`main`) on `docs/**`, `Makefile`, or the workflow file; `workflow_dispatch` | Builds Sphinx and Docusaurus documentation, validates routes, runs Playwright browser tests, uploads the built site, and publishes the production documentation site. |
-| Deploy PR Preview | [.github/workflows/deploy-pr-preview.yaml](deploy-pr-preview.yaml) | `workflow_run` (`Deploy Website` completed) | Deploys pull request preview sites (including fork PRs, whose builds require maintainer approval) to AWS S3/CloudFront, comments the preview link, and calls the cleanup workflow when PRs close. |
+| Deploy Website | [.github/workflows/deploy-website.yaml](deploy-website.yaml) | `pull_request`, `push` (`main`) on `docs/**`, `Makefile`, or the workflow file; `workflow_dispatch`; `workflow_call` | Builds Sphinx and Docusaurus documentation, validates routes, runs Playwright browser tests, uploads the built site, and publishes the production documentation site (including versioned release snapshots). |
+| Deploy PR Preview | [.github/workflows/deploy-pr-preview.yaml](deploy-pr-preview.yaml) | `workflow_run` (`Deploy Website` completed) | Deploys pull request preview sites (including fork PRs, whose builds require maintainer approval) to AWS S3/CloudFront, comments the preview link, calls the cleanup workflow when PRs close, and triggers versioned docs redeployment when docs PRs merge into `release-*` branches. |
 | Cleanup PR Previews | [.github/workflows/cleanup-pr-previews.yaml](cleanup-pr-previews.yaml) | `workflow_call`, `schedule` (nightly), `workflow_dispatch` | Deletes PR preview sites from AWS S3/CloudFront for one closed PR, or sweeps all previews of closed PRs. |
+| Backport | [.github/workflows/backport.yaml](backport.yaml) | `pull_request_target` (`closed`, `labeled` on `main`), `issue_comment`, `workflow_dispatch` | Cherry-picks merged `main` pull requests onto the latest `release-X.Y[.Z]` branch (or an explicitly named release branch) and opens a backport PR. |
 | [Robotics] CI | [.github/workflows/robotics-workflow.yaml](robotics-workflow.yaml) | `pull_request`, `push` (`main`, `release-*`), `workflow_dispatch` | Top-level dispatcher for component CI. Triggers on changes under [src/components/README.md](../../src/components/README.md) or workflow definitions, delegating to the component orchestrator. |
 | Component CI Dispatcher | [.github/workflows/robotics-components.yaml](robotics-components.yaml) | `workflow_call` | Reusable change-detection orchestrator. Uses path filtering to selectively run checks only for modified components under [src/components/README.md](../../src/components/README.md), or all components when requested. |
 | ADBSCAN | [.github/workflows/robotics-components-adbscan.yaml](robotics-components-adbscan.yaml) | `workflow_call` | Reusable license compliance check for the ADBSCAN component. |
@@ -78,6 +79,9 @@ This directory contains the GitHub Actions workflows for continuous integration,
   4. `cleanup`:
      - Triggered by any closed PR, merged or not: the `closed` run of `Deploy Website` completes, and `resolve` sees the PR is closed. If a fork's `closed` run is left awaiting approval, the nightly sweep removes the preview instead.
      - Calls [cleanup-pr-previews.yaml](cleanup-pr-previews.yaml) with the PR number.
+  5. `deploy-release`:
+     - Triggered when a closed PR was **merged** into a `release-X.Y[.Z]` branch (affecting `docs/**`, `Makefile`, or the workflow file).
+     - Calls [deploy-website.yaml](deploy-website.yaml) from `main` with `release_branch` set to the PR's base branch so only that versioned documentation snapshot (e.g. `/2026.3/`) is rebuilt and redeployed using `main`'s OIDC role.
 
 #### [.github/workflows/cleanup-pr-previews.yaml](cleanup-pr-previews.yaml)
 
@@ -181,6 +185,18 @@ All component workflows are defined as reusable workflows (`workflow_call`) that
 ---
 
 ### Automated Maintenance
+
+#### [.github/workflows/backport.yaml](backport.yaml)
+
+- **Name**: `Backport`
+- **Purpose**: Automatically cherry-picks merged `main` pull requests onto the latest `release-X.Y[.Z]` branch (or a specified release branch) and opens a backport PR.
+- **Trigger Events**:
+  - `pull_request_target` (`closed`, `labeled` on `main`): Runs when a merged PR has the `backport` label (targets the latest `release-*` branch) or `backport/release-X.Y[.Z]` label (targets that specific release branch). Only acts on already-merged PRs and never checks out untrusted PR head code.
+  - `issue_comment` (`created`): Runs when a maintainer (`write`, `maintain`, or `admin` permission) comments `/backport` or `/backport release-X.Y[.Z]` on a merged PR.
+  - `workflow_dispatch`: Manual execution from the Actions UI (**Run workflow** button) with `pr_number` and optional `target_branch`.
+- **Behavior**:
+  - Resolves the target release branch (highest semver `release-X.Y[.Z]` when unspecified), creates `backport/<target>/pr-<N>`, and cherry-picks `merge_commit_sha` with `-x -s` (handling both merge commits and squash/rebase commits).
+  - Opens a backport PR and comments the link on the original PR; on merge conflicts, aborts cleanly and posts a comment with the conflicting files and copy-paste manual cherry-pick instructions.
 
 #### [.github/workflows/siv-weekly-tag.yaml](siv-weekly-tag.yaml)
 

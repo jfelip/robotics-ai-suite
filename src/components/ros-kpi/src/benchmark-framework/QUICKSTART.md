@@ -187,7 +187,7 @@ source /opt/ros/humble/setup.bash   # or /opt/ros/jazzy/setup.bash, /opt/ros/lyr
 export ROS_DOMAIN_ID=0
 ```
 
-See the [Intel Robotics AI Suite Getting Started Guide](https://docs.openedgeplatform.intel.com/2025.2/edge-ai-suites/robotics-ai-suite/robotics/gsg_robot/index.html) for installation instructions.
+See the [Intel Robotics AI Suite Getting Started Guide](https://developer.robotics.intel.com/2026.3/development-stack/platform_foundation/getting_started/index.html) for installation instructions.
 
 Or use the auto-setup script:
 

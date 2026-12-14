@@ -16,6 +16,14 @@ on:  # yamllint disable-line rule:truthy
     branches: [main]
     paths: *website-paths
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      release_branch:
+        description: >-
+          Release branch to publish as a selectable documentation version
+          (e.g. release-2026.3.0).
+        required: true
+        type: string
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -108,7 +116,7 @@ jobs:
   deploy:
     needs: build
     if: >-
-      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call') &&
       github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:

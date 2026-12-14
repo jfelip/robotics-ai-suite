@@ -37,6 +37,14 @@ Process multiple camera streams in a single OpenVINO™-powered demo pipeline.
 
 Use a YOLOv8 model with OpenVINO™ for accelerated object detection on robotics systems.
 :::
+
+:::{grid-item-card} **YOLO26 with OpenVINO™**
+:link: yolo26_openvino_tutorial
+:link-type: doc
+:link-alt: clickable cards
+
+Run YOLO26 detection, segmentation, pose, and depth pipelines with the ROS 2 OpenVINO™ toolkit.
+:::
 ::::
 
 
@@ -48,6 +56,7 @@ Semantic Segmentation with RealSense <segmentation_realsense_tutorial>
 Object Detection <object_detection_tutorial>
 OpenVINO™ Multi-Camera Demo  <openvino_multicam_demo>
 YOLOv8 with OpenVINO™ <yolov8_openvino_tutorial>
+YOLO26 with OpenVINO™ <yolo26_openvino_tutorial>
 :::
 
 

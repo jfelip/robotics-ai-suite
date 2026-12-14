@@ -208,19 +208,13 @@ fi
 To launch the default ITS planner for a differential-drive robot, run:
 
 ```bash
-ros2 launch nav2_bringup tb3_simulation_launch.py \
-  headless:=False \
-  params_file:=/opt/ros/$ROS_DISTRO/share/its_planner/nav2_params_${ROS_DISTRO}.yaml \
-  default_bt_xml_filename:=/opt/ros/$ROS_DISTRO/share/its_planner/navigate_w_recovery_${ROS_DISTRO}.xml
+ros2 launch its_planner its_differential_launch.py use_sim_time:=true
 ```
 
 ITS Planner also supports Ackermann steering. To launch the Ackermann ITS planner, run:
 
 ```bash
-ros2 launch nav2_bringup tb3_simulation_launch.py \
-  headless:=False \
-  params_file:=/opt/ros/$ROS_DISTRO/share/its_planner/nav2_params_dubins_${ROS_DISTRO}.yaml \
-  default_bt_xml_filename:=/opt/ros/$ROS_DISTRO/share/its_planner/navigate_w_recovery_${ROS_DISTRO}.xml
+ros2 launch its_planner its_ackermann_launch.py use_sim_time:=true
 ```
 
 ### Navigation Usage

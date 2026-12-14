@@ -39,6 +39,7 @@ jobs:
       action: ${{ steps.pr.outputs.action }}
       number: ${{ steps.pr.outputs.number }}
       head_sha: ${{ steps.pr.outputs.head_sha }}
+      release_branch: ${{ steps.pr.outputs.release_branch }}
     steps:
       - name: Resolve pull request
         id: pr
@@ -67,15 +68,20 @@ jobs:
               return;
             }
             let action = 'none';
+            let releaseBranch = '';
             if (pr.state === 'closed') {
               action = 'cleanup';
+              if (pr.merged_at && /^release-[0-9]+\.[0-9]+(\.[0-9]+)?$/.test(pr.base.ref)) {
+                releaseBranch = pr.base.ref;
+              }
             } else if (run.conclusion === 'success') {
               action = 'deploy';
             }
-            core.info(`PR #${pr.number} (${pr.state}), build ${run.conclusion}: ${action}`);
+            core.info(`PR #${pr.number} (${pr.state}), build ${run.conclusion}: ${action}${releaseBranch ? `, release_branch=${releaseBranch}` : ''}`);
             core.setOutput('action', action);
             core.setOutput('number', String(pr.number));
             core.setOutput('head_sha', pr.head.sha);
+            core.setOutput('release_branch', releaseBranch);
             if (action === 'deploy') {
               await github.rest.repos.createCommitStatus({
                 owner: context.repo.owner,
@@ -212,3 +218,16 @@ jobs:
     uses: $/.github/workflows/cleanup-pr-previews.yaml
     with:
       pr-number: ${{ needs.resolve.outputs.number }}
+
+  deploy-release:
+    needs: resolve
+    if: needs.resolve.outputs.release_branch != ''
+    concurrency:
+      group: deploy-release-${{ needs.resolve.outputs.release_branch }}
+      cancel-in-progress: true
+    permissions:
+      id-token: write  # OIDC role assumption for S3/CloudFront
+      contents: read
+    uses: $/.github/workflows/deploy-website.yaml
+    with:
+      release_branch: ${{ needs.resolve.outputs.release_branch }}
