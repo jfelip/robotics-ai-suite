@@ -14,11 +14,11 @@ SPDX-License-Identifier: Apache-2.0
 
 ## Get started with Workshop
 
-Requires the [prerequisites](../../../workshops/docs/getting-started.md#prerequisites) and robotics-installer v2026.3.12 or later.
+Requires the [prerequisites](../../../workshops/docs/getting-started.md#prerequisites) and `robotics-installer` v2026.3.12 or later (tested with v2026.3.26).
 
 ```bash
 cd src/components/groundfloor/workshop
-workshop launch groundfloor                 # or groundfloor-humble (see Known issues)
+workshop launch groundfloor                 # or groundfloor-humble
 workshop run groundfloor bag-replay-check
 workshop connect groundfloor/robotics-ai-suite:desktop
 workshop run groundfloor bag-replay         # with RViz
@@ -40,9 +40,8 @@ Each time `bag-replay` loops, the bag's timestamps jump back, so `/tmp/groundflo
 | Distro | `bag-replay-check` |
 |---|---|
 | Jazzy | PASS: `/segmentation/labeled_points` at about 2.3 Hz (about 407k points), about 20% ground, 8% elevated, 69% obstacle |
-| Humble | Fails out of the box; PASS (4.2 Hz) with the PCL workaround below |
+| Humble | PASS out of the box: `/segmentation/labeled_points` at about 7.8 Hz (about 407k points), about 25% ground, 7% elevated, 64% obstacle |
 
 ## Known issues
 
-- The package links PCL 1.15, which installers before v2026.3.12 (oneAPI 2025.3, PCL 1.14) don't provide.
-- **Humble:** `ros-humble-pointcloud-groundfloor-segmentation` 2.4-1 links PCL 1.15 but doesn't depend on it, so the node exits with `libpcl_common.so.1.15: cannot open shared object file`. A packaging fix is in progress. Until then, install the libraries by hand: see [PCL 1.15 libraries missing on Humble](../../../workshops/docs/troubleshooting.md#pcl-115-libraries-missing-on-humble).
+- The package links PCL 1.15, which installers before v2026.3.12 (oneAPI 2025.3, PCL 1.14) don't provide. `ros-humble-pointcloud-groundfloor-segmentation` 2.4-3 declares `libpcl-common1.15` directly, so no manual Humble PCL workaround is needed.

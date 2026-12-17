@@ -100,7 +100,7 @@ Use `benchmark-framework-humble` in every command, and pair it with `wandering-h
 
 ## Ubuntu 26.04 and ROS 2 Lyrical
 
-`benchmark-framework-lyrical` runs the profiler on Ubuntu 26.04 with ROS 2 Lyrical. robotics-installer and Intel®'s apt repositories don't support Ubuntu 26.04 yet, so this workshop installs ROS 2 from packages.ros.org, and builds the profiler package from the `ros-kpi` source in the repository. The profiler needs neither OpenVINO™ nor oneAPI.
+`benchmark-framework-lyrical` runs the profiler on Ubuntu 26.04 with ROS 2 Lyrical. Although `robotics-installer` v2026.3.26 and Intel®'s AMR and OpenVINO™ apt repositories now support Ubuntu 26.04 (including published `ros-lyrical-benchmark-framework` packages), this workshop uses the lightweight `ros2` SDK (ROS 2 from packages.ros.org) and builds the profiler package from the `ros-kpi` source in the repository so it launches in about 3 minutes without installing OpenVINO™ or oneAPI.
 
 1. Launch the workshop. It takes about 3 minutes:
 

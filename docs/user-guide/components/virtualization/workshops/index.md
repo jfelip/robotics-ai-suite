@@ -9,7 +9,7 @@ SPDX-License-Identifier: Apache-2.0 */}
 Use workshops to:
 
 - Try a component without installing the suite on the host.
-- Run ROS 2 Jazzy (Ubuntu 24.04) and ROS 2 Humble (Ubuntu 22.04) side by side on one Ubuntu 24.04 host.
+- Run ROS 2 Jazzy (Ubuntu 24.04) and ROS 2 Humble (Ubuntu 22.04) side by side on one Ubuntu 24.04 host (and ROS 2 Lyrical on Ubuntu 26.04 with `robotics-installer` v2026.3.26 or later).
 - Connect a ROS 1 Noetic application to the suite through `ros1_bridge`.
 - Keep each component's dependencies separate, and rebuild an environment from scratch at any time.
 
@@ -25,15 +25,15 @@ Every ROS 2 workshop has a Jazzy definition, `<name>`, and a Humble definition, 
 | [Wandering](wandering.md) | Autonomous exploration and mapping in simulation | - | Yes | Yes |
 | [ITS Path Planner](its-planner.md) | ITS global planner for Nav2 in simulation | - | Yes | Yes |
 | [FastMapping](fast-mapping.md) | 3D and 2D mapping from a recorded depth bag | - | Yes | Yes |
-| [Groundfloor Segmentation](groundfloor.md) | Ground and obstacle segmentation from a recorded depth bag | - | Yes | With a workaround |
-| [ADBSCAN](adbscan.md) | Obstacle clustering from a recorded laser scan and point cloud | - | Yes | With a workaround |
+| [Groundfloor Segmentation](groundfloor.md) | Ground and obstacle segmentation from a recorded depth bag | - | Yes | Yes |
+| [ADBSCAN](adbscan.md) | Obstacle clustering from a recorded laser scan and point cloud | - | Yes | Yes |
 | [Collaborative SLAM](collaborative-slam.md) | Two visual SLAM trackers with GPU feature extraction | - | Yes | Yes |
 | [RealSense™ Camera](realsense.md) | A live RealSense™ camera through the camera interface | One RealSense™ camera | Yes | Yes |
 | [Multi-camera AI Demo](multicam.md) | YOLOv8 on two RealSense™ cameras at once, on the GPU | Two RealSense™ cameras | Yes | Yes |
 | [Robotics System Profiler](benchmark-framework.md) | ROS 2 KPIs in Grafana, monitoring another workshop | - | Yes | Yes |
 | [ROS 1 Bridge](ros1-bridge.md) | A ROS 1 Noetic camera, `ros1_bridge`, and detection on Jazzy | - | Yes | - |
 
-All workshops were tested on an Intel® Core™ Ultra X7 358H processor with Intel® Arc™ B390 graphics and robotics-installer v2026.3.12. The results in these tutorials are examples from that system.
+All workshops were tested on an Intel® Core™ Ultra X7 358H processor with Intel® Arc™ B390 graphics, `robotics-installer` v2026.3.26, and OpenVINO™ 2026.5.0. The results in these tutorials are examples from that system.
 
 :::note
 Individual results may vary.

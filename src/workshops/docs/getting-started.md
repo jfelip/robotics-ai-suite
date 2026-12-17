@@ -49,13 +49,18 @@ The workshops need no submodules. Each component's workshop is in `src/component
 
 Every definition lists the `proxy` SDK first. It reads `src/workshops/sdks/proxy/hooks/proxy.env`, which `src/workshops/scripts/configure-proxy.sh` writes from the host's `http_proxy`, `https_proxy` and `no_proxy`. The file isn't tracked. Without it the SDK changes nothing, so on a direct connection there is nothing to do.
 
+Behind a proxy, also configure LXD so Workshop can download Ubuntu base images:
+
 ```bash
+lxc config set core.proxy_http "$http_proxy"
+lxc config set core.proxy_https "$https_proxy"
+lxc config set core.proxy_ignore_hosts "localhost,127.0.0.1"
 src/workshops/scripts/configure-proxy.sh       # writes proxy.env, or removes it when no proxy is set
 ```
 
 To write the file by hand instead, copy [proxy.env.example](../sdks/proxy/hooks/proxy.env.example) to `proxy.env` in the same directory and set your values.
 
-Inside the workshop it configures apt, `/etc/environment`, curl, wget, cargo and dirmngr. Run the script again after the host's proxy changes, then `workshop refresh <name>` to rebuild existing workshops with it.
+Inside the workshop it configures apt, `/etc/environment`, curl, wget, cargo and dirmngr. Run the script again after the host's proxy changes (and update LXD's proxy settings), then `workshop refresh <name>` to rebuild existing workshops with it.
 
 ## First workshop: check the GPU and NPU
 

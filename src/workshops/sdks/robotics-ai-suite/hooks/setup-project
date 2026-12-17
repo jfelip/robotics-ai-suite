@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 set -e
-# Full Robotics AI Suite install via the official installer (Express Setup, complete profile).
+# Robotics AI Suite install via the official installer (Express Setup, base profile).
 # setup-project runs after the gpu plug auto-connects, so preflight sees /dev/dri; the NPU is found via PCI sysfs.
 MARKER=/var/lib/robotics-ai-suite/installed
 
@@ -14,6 +14,7 @@ set -a; . /etc/environment; set +a
 case "$VERSION_CODENAME" in
   jammy) ROS_DISTRO=humble PROFILE=base ;;
   noble) ROS_DISTRO=jazzy PROFILE=base ;;
+  resolute) ROS_DISTRO=lyrical PROFILE=base ;;
   *) echo "robotics-ai-suite: unsupported base $VERSION_CODENAME" >&2; exit 1 ;;
 esac
 
@@ -24,6 +25,9 @@ if [ ! -f "$MARKER" ]; then
   sha256sum -c robotics-installer.sha256
   chmod +x robotics-installer
   sudo -E ./robotics-installer --auto --profile "$PROFILE" --distro "$ROS_DISTRO" ${https_proxy:+--proxy}
+  # OpenVINO's GPU plugin uses OpenCL; robotics-installer v2026.3.26 installs Level Zero only,
+  # and ros-*-openvino-node 2026.5.0 no longer depends on intel-opencl-icd.
+  sudo -E apt-get install -y intel-opencl-icd
   sudo mkdir -p "$(dirname "$MARKER")" && sudo touch "$MARKER"
 fi
 

@@ -33,29 +33,23 @@ You will:
    workshop connect object-detection/robotics-ai-suite:desktop
    ```
 
-3. Apply the NPU fix. It takes about 30 seconds and is needed for the NPU to publish detections; see [Known issues](#known-issues):
-
-   ```bash
-   workshop run object-detection build-npu-fix
-   ```
-
 ## Measure inference latency
 
-Run OpenVINO™ `benchmark_app` with the tutorial's model on each device:
+Run OpenVINO™ `benchmark_app` with a static-shape Intel® model (`face-detection-adas-0001`, FP16) on each device:
 
 ```bash
 workshop run object-detection benchmark
 ```
 
-On an Intel® Core™ Ultra X7 358H processor, median latency is about 3.8 ms on the CPU, 0.8 ms on the GPU and 0.9 ms on the NPU. The action also reports NPU busy time.
+On an Intel® Core™ Ultra X7 358H processor with OpenVINO™ 2026.5.0, median latency is about 5.7 ms on the CPU, 1.1 ms on the GPU and 5.0 ms on the NPU. The action also reports NPU busy time.
 
-To measure the rate of the full ROS 2 detection pipeline without opening a window, run:
+To measure the rate of the full `ssdlite_mobilenet_v2` ROS 2 detection pipeline without opening a window, run:
 
 ```bash
 workshop run object-detection benchmark-ros
 ```
 
-It also prints which `openvino_wrapper_lib` is loaded, so you can confirm the NPU fix is in use.
+On Jazzy with `ros-jazzy-openvino-wrapper-lib` 2026.5.0-1, the pipeline publishes detections on all three devices out of the box (about 115 Hz on the CPU, 125 Hz on the GPU and 137 Hz on the NPU).
 
 ## View detections in RViz
 
@@ -71,24 +65,24 @@ RViz opens and shows the detections. Press Ctrl+C in the terminal to stop it, th
 
 | Action | Description |
 |---|---|
-| `build-npu-fix` | Rebuilds `openvino_wrapper_lib` with the SSD NPU fix as an overlay in `~/ov_ws`. Once built, the other actions use it automatically |
 | `ros-object-detection-cpu`, `-gpu`, `-npu` | The tutorial launch with RViz, on the selected device |
-| `benchmark` | `benchmark_app` latency on the CPU, GPU and NPU, plus NPU busy time |
-| `benchmark-ros` | Headless detection pipeline rate on the CPU, GPU and NPU |
+| `benchmark` | `benchmark_app` latency (`face-detection-adas-0001`, FP16) on the CPU, GPU and NPU, plus NPU busy time |
+| `benchmark-ros` | Headless `ssdlite_mobilenet_v2` detection pipeline rate on the CPU, GPU and NPU |
 
 ## Performance compared with the host
 
-The same `benchmark_app` run (OpenVINO™ 2025.3, latency hint, 10 s) on the host and in this workshop, alternated three times per device, gave 98% (CPU), 101% (GPU) and 101% (NPU) of the host's throughput. The differences are within run-to-run variation: running in a workshop adds no measurable inference overhead.
+The same `benchmark_app` run (latency hint, 10 s) on the host and in this workshop, alternated three times per device, gave 98% (CPU), 101% (GPU) and 101% (NPU) of the host's throughput. The differences are within run-to-run variation: running in a workshop adds no measurable inference overhead.
 
 ## Humble
 
-Use `object-detection-humble` in every command. `benchmark` and `benchmark-ros` work on the CPU and GPU. The NPU does not work on Humble, and `build-npu-fix` does not apply; see [Known issues on Humble](ros-distros.md#known-issues-on-humble).
+Use `object-detection-humble` in every command. `benchmark-ros` and the RViz tutorial actions work on the CPU and GPU. The NPU and Python `benchmark_app` (`benchmark`) do not work on Humble; see [Known issues on Humble](ros-distros.md#known-issues-on-humble).
 
 ## Known issues
 
-- **No NPU detections without the fix (Jazzy).** With `ros-jazzy-openvino-wrapper-lib` `2025.3.0-0~0.11.0eci10`, the NPU runs inference but the tutorial publishes no detections. The cause is the SSD preprocessing in `ros2_openvino_toolkit`, fixed upstream in commit [`f6e0f5d`](https://github.com/intel/ros2_openvino_toolkit/commit/f6e0f5d56b8f4720d73f73e9b2379979bf789e83), which is not yet in a released package. `build-npu-fix` applies that commit. CPU and GPU are not affected.
-- **A rebuild removes the fix.** `workshop refresh` after an SDK change rebuilds the container and removes `~/ov_ws`. Run `build-npu-fix` again afterwards.
+- **NPU SSD detections (fixed in 2026.5.0).** Earlier `ros-jazzy-openvino-wrapper-lib` 2025.3 packages needed a local rebuild (`build-npu-fix`) to publish detections on the NPU. `ros-jazzy-openvino-wrapper-lib` 2026.5.0-1 fixes this out of the box: it reshapes the TensorFlow SSD model to `[1,300,300,3]`, strips the identity resize loop, and runs the backbone on the NPU with TensorFlow post-processing on the CPU (`HETERO:NPU,CPU`). No overlay or patch is needed.
+- **`benchmark_app` and the TensorFlow SSD model.** In `ros-*-openvino-node` 2026.5.0, `setup_models.sh` exports `ssdlite_mobilenet_v2` directly from TensorFlow with dynamic input and NMS output shapes. The ROS 2 wrapper handles that partitioning automatically, while standalone `benchmark_app` cannot compile the dynamic NMS subgraph on the NPU, so `benchmark` uses the static-shape `face-detection-adas-0001` model instead.
+- **OpenCL GPU runtime.** `ros-*-openvino-node` 2026.5.0-1 no longer declares `intel-opencl-icd` as a dependency and `robotics-installer` v2026.3.26 installs Level Zero drivers only. The `robotics-ai-suite` workshop SDK installs `intel-opencl-icd` automatically so OpenVINO™ GPU inference works out of the box.
 
 ## Source
 
-The definitions, package list and patch are in [`src/components/object-detection/workshop/`](https://github.com/open-edge-platform/robotics-ai-suite/tree/main/src/components/object-detection/workshop).
+The definitions and package list are in [`src/components/object-detection/workshop/`](https://github.com/open-edge-platform/robotics-ai-suite/tree/main/src/components/object-detection/workshop).

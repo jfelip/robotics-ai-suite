@@ -8,7 +8,6 @@ import time
 
 import numpy as np
 import rclpy
-from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import PointCloud2
 from sensor_msgs_py import point_cloud2 as pc2
 
@@ -34,8 +33,9 @@ def cb(name):
     return f
 
 
-node.create_subscription(PointCloud2, "/segmentation/labeled_points", cb("labeled"), qos_profile_sensor_data)
-node.create_subscription(PointCloud2, "/segmentation/obstacle_points", cb("obstacle"), qos_profile_sensor_data)
+# Match the node's default RELIABLE publisher QoS so large PointCloud2 messages are not dropped.
+node.create_subscription(PointCloud2, "/segmentation/labeled_points", cb("labeled"), 10)
+node.create_subscription(PointCloud2, "/segmentation/obstacle_points", cb("obstacle"), 10)
 end = time.time() + DURATION
 while time.time() < end:
     rclpy.spin_once(node, timeout_sec=0.1)

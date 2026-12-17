@@ -14,11 +14,11 @@ SPDX-License-Identifier: Apache-2.0
 
 ## Get started with Workshop
 
-Requires the [prerequisites](../../../workshops/docs/getting-started.md#prerequisites) and robotics-installer v2026.3.12 or later.
+Requires the [prerequisites](../../../workshops/docs/getting-started.md#prerequisites) and `robotics-installer` v2026.3.12 or later (tested with v2026.3.26).
 
 ```bash
 cd src/components/adbscan/workshop
-workshop launch adbscan                     # or adbscan-humble (see Known issues)
+workshop launch adbscan                     # or adbscan-humble
 workshop run adbscan bag-replay-check
 workshop connect adbscan/robotics-ai-suite:desktop
 workshop run adbscan bag-replay             # with RViz; add RS for the point cloud mode
@@ -38,10 +38,10 @@ The node stamps its markers in the `map` frame, which the bag's TF doesn't conta
 | Distro | `bag-replay-check` |
 |---|---|
 | Jazzy | PASS: 2D at about 2 Hz with 17-24 obstacles per message; RS at about 1.5 Hz with 2-4 |
-| Humble | Fails out of the box; PASS (2D and RS) with the PCL workaround below |
+| Humble | PASS: 2D and RS modes (`apt-packages.txt` installs `libpcl-common1.15` automatically) |
 
 ## Known issues
 
-- `ros-jazzy-adbscan-ros2` 2.3-3 links PCL 1.15, so it needs robotics-installer v2026.3.12 or later.
+- `ros-jazzy-adbscan-ros2` links PCL 1.15 (pulled in via `ros-jazzy-adbscan-core` -> `libpcl-oneapi-kdtree1.15`), so it needs `robotics-installer` v2026.3.12 or later.
 - The package has no launch files. The Standalone and Visualization modes were removed upstream; follow-me is out of scope here.
-- **Humble:** `ros-humble-adbscan-ros2` 2.3-3 links PCL 1.15 but doesn't depend on it, so the node exits with `libpcl_common.so.1.15: cannot open shared object file`. A packaging fix is in progress. Until then, install the libraries by hand: see [PCL 1.15 libraries missing on Humble](../../../workshops/docs/troubleshooting.md#pcl-115-libraries-missing-on-humble).
+- **Humble:** `ros-humble-adbscan-ros2` 2.3-5 still links `libpcl_common.so.1.15` without declaring `libpcl-common1.15` in `Depends`. The workshop's `apt-packages.txt` includes `libpcl-common1.15` so `adbscan-humble` works out of the box. See [PCL 1.15 libraries missing on Humble](../../../workshops/docs/troubleshooting.md#pcl-115-libraries-missing-on-humble).

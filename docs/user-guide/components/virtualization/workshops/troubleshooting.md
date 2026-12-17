@@ -58,11 +58,23 @@ workshop changes
 workshop tasks <id> | grep -B2 -A2 -E "^E:|ERROR"
 ```
 
-Use the change ID with status `Error` from `workshop changes`. Exit code 100 comes from apt. A `502 Bad Gateway` or `Failed to fetch` is usually a temporary proxy error; launch again. To keep the container and fix the problem in place, launch with `workshop launch --wait-on-error <w>`, then resume or abort the launch.
+Use the change ID with status `Error` from `workshop changes`. Exit code 100 comes from apt. A `502 Bad Gateway` or `Failed to fetch` is usually a temporary proxy error; launch again.
+
+If `robotics-installer` fails in `fetch_ros_apt_source` with `GitHub API rate limit exceeded (HTTP status 403)`, unauthenticated requests from a shared corporate proxy have exhausted GitHub's hourly quota. Wait for the reset timestamp printed in the error message and launch again, or set `GITHUB_TOKEN`.
+
+To keep the container and fix the problem in place, launch with `workshop launch --wait-on-error <w>`, then resume or abort the launch.
 
 ## Downloads fail or time out behind a proxy
 
 The `proxy` SDK sets the host's proxy for apt, curl, wget, cargo and dirmngr. It must be first in the definition's `sdks:` list, so that later hooks use it.
+
+- If base Ubuntu image downloads (`Download "ubuntu@..." base image`) time out behind a proxy, configure LXD's own proxy settings on the host:
+
+  ```bash
+  lxc config set core.proxy_http "$http_proxy"
+  lxc config set core.proxy_https "$https_proxy"
+  lxc config set core.proxy_ignore_hosts "localhost,127.0.0.1"
+  ```
 
 - Behind a proxy, run `src/workshops/scripts/configure-proxy.sh` on the host with `http_proxy` and `https_proxy` set, then run `workshop refresh <w>`. When the proxy file is missing, the launch log shows `proxy: no proxy.env, using a direct connection`.
 - On a direct connection, run the script with no proxy set; it removes the proxy file. Then run `workshop refresh <w>`.
@@ -82,7 +94,7 @@ Remove workshops you don't use with `workshop remove <w>`.
 
 ## Something built in the workshop is gone
 
-`workshop refresh` rebuilds the container when an SDK changed, which discards anything built or configured inside it. Examples are `~/ov_ws` from the Object Detection workshop's `build-npu-fix`, the Multi-camera AI Demo's Python environment and models, and SSH pairing from `authorize-remote.sh`. Run those steps again. See [What a refresh keeps](how-it-works.md#what-a-refresh-keeps).
+`workshop refresh` rebuilds the container when an SDK changed, which discards anything built or configured inside it. Examples are the Multi-camera AI Demo's Python environment and models, and SSH pairing from `authorize-remote.sh`. Run those steps again. See [What a refresh keeps](how-it-works.md#what-a-refresh-keeps).
 
 ## ROS processes keep running after `workshop run` is killed
 
@@ -117,21 +129,31 @@ unset CYCLONEDDS_URI
 
 The default middleware, Fast DDS, is not affected.
 
+## OpenVINO™ GPU reports no supported devices
+
+```text
+[GPU] Can't get PERFORMANCE_HINT property as no supported devices found or an error happened during devices query.
+```
+
+OpenVINO™'s GPU plugin uses OpenCL (`intel-opencl-icd`). `robotics-installer` v2026.3.26 installs Level Zero drivers (`libze1`, `libze-intel-gpu1`) only, and `ros-*-openvino-node` 2026.5.0-1 no longer depends on `intel-opencl-icd`. The `robotics-ai-suite` workshop SDK installs `intel-opencl-icd` automatically; on an older workshop container, install it manually or refresh the workshop:
+
+```bash
+workshop exec <w> -- bash -c 'set -a; . /etc/environment; set +a; sudo -E apt-get install -y intel-opencl-icd'
+```
+
 ## PCL 1.15 libraries missing on Humble
 
-`groundfloor-humble` and `adbscan-humble` exit with:
+Older Humble packages exited with:
 
 ```text
 error while loading shared libraries: libpcl_common.so.1.15: cannot open shared object file
 ```
 
-The Humble packages link PCL 1.15 but don't declare it as a dependency. A packaging fix is in progress. Until it is released, install the libraries from Intel®'s AMR repository:
+`ros-humble-pointcloud-groundfloor-segmentation` 2.4-3 now declares `libpcl-common1.15` as a runtime dependency and works out of the box. `ros-humble-adbscan-ros2` 2.3-5 still links `libpcl_common.so.1.15` without declaring `libpcl-common1.15`, so the `adbscan` workshop's `apt-packages.txt` installs it automatically. On an older container, install `libpcl-common1.15` from Intel®'s AMR repository or refresh the workshop:
 
 ```bash
-workshop exec <w>-humble -- bash -c 'set -a; . /etc/environment; set +a; sudo -E apt-get install -y libpcl-common1.15 libpcl-filters1.15 libpcl-kdtree1.15 libpcl-segmentation1.15'
+workshop exec <w>-humble -- bash -c 'set -a; . /etc/environment; set +a; sudo -E apt-get install -y libpcl-common1.15'
 ```
-
-A rebuild removes them; install them again afterwards.
 
 ## `workshop run` returns 1 although the action succeeded
 

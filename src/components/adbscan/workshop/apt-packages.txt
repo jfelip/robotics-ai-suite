@@ -3,5 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 ros-${ROS_DISTRO}-adbscan-ros2
+# ros-humble-adbscan-ros2 2.3-5 links libpcl_common.so.1.15 without declaring it in Depends.
+libpcl-common1.15
 # /scan, /camera/depth/color/points, /camera/color/image_raw (18 s).
 ros-${ROS_DISTRO}-bagfile-laser-pointcloud

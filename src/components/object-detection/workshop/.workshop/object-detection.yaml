@@ -8,38 +8,23 @@ sdks:
   - name: project-proxy
   - name: project-robotics-ai-suite
 actions:
-  # Rebuild openvino_wrapper_lib with the SSD NPU fix (patches/ssd-npu-fix.patch) as an overlay in ~/ov_ws.
-  build-npu-fix: |
-    set -a; . /etc/environment; set +a
-    sudo -E DEBIAN_FRONTEND=noninteractive apt-get install -y g++ python3-colcon-common-extensions
-    rm -rf ~/ov_ws && mkdir -p ~/ov_ws/src/ros2_openvino_toolkit && cd ~/ov_ws/src/ros2_openvino_toolkit
-    git init -q
-    # ros2 branch head, which matches the packaged ros-<distro>-openvino-wrapper-lib (Jazzy and Humble) 2025.3.0-0~0.11.0eci10.
-    git fetch -q --depth 1 https://github.com/intel/ros2_openvino_toolkit.git 663b62e153452c4e9afda9387eb7882a39551951
-    git checkout -q FETCH_HEAD
-    git apply /project/patches/ssd-npu-fix.patch
-    cd ~/ov_ws && source /opt/ros/*/setup.bash
-    colcon build --packages-select openvino_wrapper_lib --cmake-args -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
   ros-object-detection-cpu: |
     python3 -c 'import ctypes as c, os; x = c.CDLL("libX11.so.6"); x.XOpenDisplay.restype = c.c_void_p; exit(not x.XOpenDisplay(os.environ.get("DISPLAY", "").encode()))' || { echo "Cannot open X display '${DISPLAY:-unset}'. Reconnect the desktop plug: workshop disconnect $(hostname)/robotics-ai-suite:desktop; workshop connect $(hostname)/robotics-ai-suite:desktop"; false; }
     source /opt/ros/*/setup.bash
-    if [ -f ~/ov_ws/install/setup.bash ]; then source ~/ov_ws/install/setup.bash; fi
     QT_QPA_PLATFORM=xcb ros2 launch object_detection_tutorial openvino_object_detection.launch.py device:=CPU
   ros-object-detection-gpu: |
     python3 -c 'import ctypes as c, os; x = c.CDLL("libX11.so.6"); x.XOpenDisplay.restype = c.c_void_p; exit(not x.XOpenDisplay(os.environ.get("DISPLAY", "").encode()))' || { echo "Cannot open X display '${DISPLAY:-unset}'. Reconnect the desktop plug: workshop disconnect $(hostname)/robotics-ai-suite:desktop; workshop connect $(hostname)/robotics-ai-suite:desktop"; false; }
     source /opt/ros/*/setup.bash
-    if [ -f ~/ov_ws/install/setup.bash ]; then source ~/ov_ws/install/setup.bash; fi
     QT_QPA_PLATFORM=xcb ros2 launch object_detection_tutorial openvino_object_detection.launch.py device:=GPU
   ros-object-detection-npu: |
     python3 -c 'import ctypes as c, os; x = c.CDLL("libX11.so.6"); x.XOpenDisplay.restype = c.c_void_p; exit(not x.XOpenDisplay(os.environ.get("DISPLAY", "").encode()))' || { echo "Cannot open X display '${DISPLAY:-unset}'. Reconnect the desktop plug: workshop disconnect $(hostname)/robotics-ai-suite:desktop; workshop connect $(hostname)/robotics-ai-suite:desktop"; false; }
     source /opt/ros/*/setup.bash
-    if [ -f ~/ov_ws/install/setup.bash ]; then source ~/ov_ws/install/setup.bash; fi
     QT_QPA_PLATFORM=xcb ros2 launch object_detection_tutorial openvino_object_detection.launch.py device:=NPU
-  # Inference-only latency for the model the ROS node loads; npu_busy_time_us proves NPU work.
+  # Inference-only latency with a static-shape Intel model across CPU, GPU and NPU; npu_busy_time_us proves NPU work.
   benchmark: |
     source /opt/ros/*/setup.bash
     TOOLKIT=${OPENVINO_TOOLKIT_DIR:-$HOME/.local/share/openvino_toolkit}
-    M=$TOOLKIT/models/convert/public/ssdlite_mobilenet_v2/FP16/ssdlite_mobilenet_v2.xml
+    M=$TOOLKIT/models/intel/face-detection-adas-0001/FP16/face-detection-adas-0001.xml
     OPENVINO_TOOLKIT_DIR=$TOOLKIT ros2 run openvino_node setup_models.sh --model $M
     NPU_BUSY=/sys/class/accel/accel0/device/npu_busy_time_us
     for D in CPU GPU NPU; do
@@ -51,11 +36,9 @@ actions:
   # End-to-end rate of the tutorial pipeline, headless; drops the RViz output (Humble's OpenCV opens a GTK window for it).
   benchmark-ros: |
     source /opt/ros/*/setup.bash
-    if [ -f ~/ov_ws/install/setup.bash ]; then source ~/ov_ws/install/setup.bash; fi
-    echo "wrapper lib: $(ldd /opt/ros/$ROS_DISTRO/lib/openvino_node/pipeline_with_params | grep -oP '(?<=libopenvino_wrapper_lib.so => )\S+')"
     TOOLKIT=${OPENVINO_TOOLKIT_DIR:-$HOME/.local/share/openvino_toolkit}
     OPENVINO_TOOLKIT_DIR=$TOOLKIT ros2 run openvino_node setup_models.sh --model $TOOLKIT/models/convert/public/ssdlite_mobilenet_v2/FP16/ssdlite_mobilenet_v2.xml
-    export LD_PRELOAD=/opt/ros/$ROS_DISTRO/lib/libfastcdr.so:/opt/ros/$ROS_DISTRO/lib/libfastrtps.so QT_QPA_PLATFORM=offscreen
+    export QT_QPA_PLATFORM=offscreen
     SHARE=/opt/ros/$ROS_DISTRO/share/object_detection_tutorial
     for D in CPU GPU NPU; do
       echo "== $D"

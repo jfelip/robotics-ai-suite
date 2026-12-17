@@ -22,24 +22,24 @@ workshop run object-detection benchmark                           # CPU, GPU, NP
 
 ## Workshops
 
-Tested on Panther Lake (Core Ultra X7 358H, Arc B390) with robotics-installer v2026.3.12.
+Tested on Panther Lake (Core Ultra X7 358H, Arc B390) with robotics-installer v2026.3.26 and OpenVINO 2026.5.0.
 
 | Workshop | What it runs | Jazzy | Humble |
 |---|---|---|---|
 | [accel-check](accel-check/README.md) | GPU and NPU passthrough check, no ROS | Pass | - |
-| [object-detection](../components/object-detection/workshop/README.md) | OpenVINO object detection tutorial on CPU, GPU, NPU | Pass (NPU with `build-npu-fix`) | CPU and GPU; NPU fails |
+| [object-detection](../components/object-detection/workshop/README.md) | OpenVINO object detection tutorial on CPU, GPU, NPU | Pass | CPU and GPU; NPU fails |
 | [wandering](../components/wandering/workshop/README.md) | Autonomous exploration and mapping in simulation | Pass | Pass |
 | [its-planner](../components/its-planner/workshop/README.md) | ITS global planner for Nav2 in simulation | Pass | Pass |
 | [fast-mapping](../components/fast-mapping/workshop/README.md) | 3D/2D mapping from a recorded depth bag | Pass | Pass |
-| [groundfloor](../components/groundfloor/workshop/README.md) | Ground/obstacle segmentation from a recorded depth bag | Pass | Pass with PCL workaround |
-| [adbscan](../components/adbscan/workshop/README.md) | Obstacle clustering from a recorded laser and point cloud bag | Pass | Pass with PCL workaround |
+| [groundfloor](../components/groundfloor/workshop/README.md) | Ground/obstacle segmentation from a recorded depth bag | Pass | Pass |
+| [adbscan](../components/adbscan/workshop/README.md) | Obstacle clustering from a recorded laser and point cloud bag | Pass | Pass |
 | [realsense](realsense/README.md) | Live RealSense camera through the camera plug | Pass | Pass |
 | [multicam](../components/multicam-demo/workshop/README.md) | Multi-camera AI demo: YOLOv8 on two RealSense cameras at once, on the GPU | Pass | Pass |
 | [collab-slam](../components/collaborative-slam/workshop/README.md) | Collaborative SLAM multi-camera tutorial, GPU feature extraction | Pass | Pass |
 | [benchmark-framework](../components/ros-kpi/workshop/README.md) | Robotics System Profiler and Grafana, monitoring other workshops | Pass | Pass |
 | [ros1-bridge](ros1-bridge/README.md) | ROS 1 Noetic camera -> `ros1_bridge` -> detection on Jazzy, and back | Pass | - |
 
-Ubuntu 26.04 (ROS 2 Lyrical): the suite installer, the AMR repo and the OpenVINO apt repo have no 26.04 builds yet, so only [benchmark-framework](../components/ros-kpi/workshop/README.md#lyrical-on-ubuntu-2604) has a Lyrical variant (`benchmark-framework-lyrical`, ROS 2 from packages.ros.org through the `ros2` SDK). It passes.
+Ubuntu 26.04 (ROS 2 Lyrical): robotics-installer v2026.3.26 and Intel's AMR and OpenVINO apt repositories now support Ubuntu 26.04 (`--profile base --distro lyrical`), and `src/workshops/sdks/robotics-ai-suite` supports `ubuntu@26.04`. [benchmark-framework](../components/ros-kpi/workshop/README.md#lyrical-on-ubuntu-2604) ships a lightweight Lyrical variant (`benchmark-framework-lyrical`, using the `ros2` SDK) that passes.
 
 ## Documentation
 

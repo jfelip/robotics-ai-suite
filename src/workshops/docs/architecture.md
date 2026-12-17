@@ -77,16 +77,17 @@ SDKs are installed in the order listed. `setup-base` hooks run as root; `setup-p
 
 ### The robotics-ai-suite SDK
 
-The hook picks the ROS 2 distro and installer profile from the base:
+The hook picks the ROS 2 distro from the base and runs `robotics-installer` with its `base` profile (the unified complete-suite profile in `robotics-installer` v2026.3.26):
 
 | `base` | ROS 2 | Installer profile |
 |---|---|---|
-| `ubuntu@24.04` | Jazzy | `complete` |
-| `ubuntu@22.04` | Humble | `full` |
+| `ubuntu@24.04` | Jazzy | `base` |
+| `ubuntu@22.04` | Humble | `base` |
+| `ubuntu@26.04` | Lyrical | `base` |
 
-It downloads `robotics-installer`, checks its SHA-256, and runs it once (`--auto`, plus `--proxy` behind the proxy). Then it installs the workshop's `apt-packages.txt`: one package per line, `#` comments allowed, `${ROS_DISTRO}` expanded. The list is installed on every build, so adding a package and refreshing is enough.
+It downloads `robotics-installer`, checks its SHA-256, and runs it once (`--auto --profile base --distro <distro>`, plus `--proxy` behind the proxy). It also installs `intel-opencl-icd` so OpenVINO's GPU plugin has OpenCL support alongside the Level Zero drivers installed by `robotics-installer`. Then it installs the workshop's `apt-packages.txt`: one package per line, `#` comments allowed, `${ROS_DISTRO}` expanded. The list is installed on every build, so adding a package and refreshing is enough.
 
-Ubuntu 26.04 isn't supported by the installer yet, and Intel's AMR and OpenVINO apt repos have no 26.04 builds. Workshops on `ubuntu@26.04` use the `ros2` SDK instead. It installs Lyrical from packages.ros.org and skips, with a message, any `apt-packages.txt` entry that apt doesn't know yet (for example `ros-lyrical-benchmark-framework`).
+`robotics-installer` v2026.3.26 and Intel's AMR and OpenVINO apt repos now support Ubuntu 26.04 (ROS 2 Lyrical). Workshops on `ubuntu@26.04` that don't need OpenVINO or oneAPI (such as `benchmark-framework-lyrical`) can still use the lightweight `ros2` SDK, which installs Lyrical from packages.ros.org and skips any `apt-packages.txt` entry that apt doesn't know.
 
 ## Plugs
 
@@ -129,7 +130,7 @@ All workshops sit on the `workshopbr0` LXD bridge with the host. ROS 2 discovery
 
 - Changing only actions needs no refresh.
 - Changing an SDK (its hook, plugs or `sdk.yaml`) rebuilds the container. For the suite that re-runs the full installer (10-12 minutes).
-- A rebuild keeps manually connected plugs but discards anything built or configured inside the container, for example `~/ov_ws` from `build-npu-fix` or SSH pairing from `authorize-remote.sh`. Re-run those steps.
+- A rebuild keeps manually connected plugs but discards anything built or configured inside the container, for example the `multicam` venv/models or SSH pairing from `authorize-remote.sh`. Re-run those steps.
 - `workshop restore` resets the container to its last launch or refresh and also resets interface connections; reconnect the NPU and desktop afterwards.
 
 ## Adding a workshop

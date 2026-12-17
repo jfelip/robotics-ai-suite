@@ -104,7 +104,7 @@ The check script uses these actions. To run them yourself, use two terminals, an
 - **ROS 2 Foxy for the bridge.** `ros-foxy-ros1-bridge` is the only packaged `ros1_bridge`; there is no package for Humble or Jazzy. Both Cyclone DDS and Fast DDS carry `sensor_msgs/Image` and `std_msgs/String` between Foxy and Jazzy. Types whose definitions changed between Foxy and Jazzy may not work; see [Humble and Jazzy on the same domain](ros-distros.md#humble-and-jazzy-on-the-same-domain) for the same effect between Humble and Jazzy.
 - **ROS domain 42.** Both sides use `ROS_DOMAIN_ID=42`, so the loop doesn't mix with other workshops on the default domain 0.
 - **Cyclone DDS configuration.** The detector unsets `CYCLONEDDS_URI`, because the suite sets it to a file that doesn't exist; see [Troubleshooting](troubleshooting.md#cyclone-dds-fails-to-start-in-a-jazzy-workshop).
-- **Resize on the CPU.** The detector resizes frames with OpenCV. With OpenVINO™'s embedded resize, the NPU returns no detections; this is the same problem as in the [Object Detection](object-detection.md#known-issues) workshop.
+- **Resize on the CPU.** The detector resizes frames with OpenCV before calling OpenVINO™ directly, avoiding embedded PrePostProcessor resize ops on the NPU.
 - **Consumers on the host.** A ROS 2 node on the host that uses Cyclone DDS needs the `ros1-bridge` workshop's IP address as a unicast peer to see the bridged topics.
 
 ## Known issues

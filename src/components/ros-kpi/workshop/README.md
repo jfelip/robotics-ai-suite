@@ -70,7 +70,7 @@ Monitoring the wandering `gazebo-tutorial`, Grafana showed 552 topic-rate series
 
 ## Lyrical on Ubuntu 26.04
 
-[benchmark-framework-lyrical.yaml](.workshop/benchmark-framework-lyrical.yaml) runs the profiler on `ubuntu@26.04` with ROS 2 Lyrical. The suite installer, the AMR repo and the OpenVINO apt repo have no 26.04 builds yet, so it uses the `ros2` SDK (Lyrical from packages.ros.org, see [Architecture](../../../workshops/docs/architecture.md#sdks)) instead of `robotics-ai-suite`. No repo publishes `ros-lyrical-benchmark-framework` yet, so the SDK skips it and the `build-package` action builds it from the `ros-kpi` source in this repository, streamed in from the host. The profiler needs no OpenVINO or oneAPI.
+[benchmark-framework-lyrical.yaml](.workshop/benchmark-framework-lyrical.yaml) runs the profiler on `ubuntu@26.04` with ROS 2 Lyrical. Although `robotics-installer` v2026.3.26 and Intel's AMR and OpenVINO apt repositories now support Ubuntu 26.04 (including published `ros-lyrical-benchmark-framework` packages), this workshop uses the lightweight `ros2` SDK (Lyrical from packages.ros.org, see [Architecture](../../../workshops/docs/architecture.md#sdks)) and builds the package from the `ros-kpi` source in this repository so it launches in about 3 minutes without OpenVINO or oneAPI.
 
 ```bash
 cd src/components/ros-kpi/workshop
@@ -81,4 +81,4 @@ workshop run benchmark-framework-lyrical build-package          # make package R
 workshop run benchmark-framework-lyrical install
 ```
 
-`build-package` reuses the Jazzy changelog for `lyrical/debian/changelog` when the source has none (`src/components/ros-kpi` has only `humble/` and `jazzy/`). The rest is the same as Jazzy: the 26.04 archive has every runtime dependency, and `uv sync` resolves on Python 3.14. The workshop has Docker 29 and Compose 2.40, and it sees the host GPU through OpenCL.
+`build-package` falls back to reusing the Jazzy changelog for `lyrical/debian/changelog` if a source tree has none. The rest is the same as Jazzy: the 26.04 archive has every runtime dependency, and `uv sync` resolves on Python 3.14. The workshop has Docker 29 and Compose 2.40, and it sees the host GPU through OpenCL.

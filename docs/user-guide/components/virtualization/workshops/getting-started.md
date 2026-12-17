@@ -68,15 +68,25 @@ Each component's workshop is in `src/components/<component>/workshop/`. Run `wor
 
 Skip this step on a direct internet connection.
 
-Behind an HTTP proxy, pass the host's `http_proxy`, `https_proxy` and `no_proxy` to the workshops before the first launch:
+Behind an HTTP proxy:
 
-```bash
-src/workshops/scripts/configure-proxy.sh
-```
+1. Configure LXD to use the proxy so Workshop can download Ubuntu base images:
+
+   ```bash
+   lxc config set core.proxy_http "$http_proxy"
+   lxc config set core.proxy_https "$https_proxy"
+   lxc config set core.proxy_ignore_hosts "localhost,127.0.0.1"
+   ```
+
+2. Pass the host's `http_proxy`, `https_proxy` and `no_proxy` into the workshops before the first launch:
+
+   ```bash
+   src/workshops/scripts/configure-proxy.sh
+   ```
 
 The script writes `src/workshops/sdks/proxy/hooks/proxy.env`, which every workshop reads while it is built to configure apt, `/etc/environment`, curl, wget, cargo and dirmngr. The file is not tracked by git. To write it by hand, copy `proxy.env.example` from the same directory and edit it.
 
-If the host's proxy changes later, run the script again, then rebuild each workshop with `workshop refresh <name>`.
+If the host's proxy changes later, update LXD's proxy settings, run the script again, then rebuild each workshop with `workshop refresh <name>`.
 
 ## Check the GPU and NPU
 

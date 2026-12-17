@@ -8,7 +8,7 @@ This tutorial runs [ADBSCAN](../../navigation/adbscan-follow-me.md) obstacle clu
 
 ## Prerequisites
 
-- A host set up as described in [Getting Started](getting-started.md), with robotics-installer v2026.3.12 or later. Earlier installers don't provide PCL 1.15, which the package needs.
+- A host set up as described in [Getting Started](getting-started.md), with `robotics-installer` v2026.3.12 or later (tested with v2026.3.26). Earlier installers don't provide PCL 1.15, which the package needs.
 - A local desktop session for the RViz step.
 
 ## Launch the workshop
@@ -56,19 +56,7 @@ The package has no launch files, so the actions start `adbscan_sub` directly wit
 
 ## Humble
 
-Use `adbscan-humble` in every command. `ros-humble-adbscan-ros2` 2.3-3 links PCL 1.15 but doesn't declare it as a dependency, so the node exits with:
-
-```text
-error while loading shared libraries: libpcl_common.so.1.15: cannot open shared object file
-```
-
-A packaging fix is in progress. Until it is released, install the libraries after launching the workshop:
-
-```bash
-workshop exec adbscan-humble -- bash -c 'set -a; . /etc/environment; set +a; sudo -E apt-get install -y libpcl-common1.15 libpcl-filters1.15 libpcl-kdtree1.15 libpcl-segmentation1.15'
-```
-
-With them, `bag-replay-check` passes in both modes. A rebuild removes the libraries; install them again afterwards.
+Use `adbscan-humble` in every command. Unlike Jazzy (where `ros-jazzy-adbscan-core` pulls in `libpcl-common1.15` transitively through `libpcl-oneapi-kdtree1.15`), `ros-humble-adbscan-ros2` 2.3-5 links `libpcl_common.so.1.15` without declaring `libpcl-common1.15` as a dependency. The workshop's `apt-packages.txt` includes `libpcl-common1.15` so `adbscan-humble` installs it automatically and `bag-replay-check` passes out of the box in both 2D and RS modes.
 
 ## Source
 

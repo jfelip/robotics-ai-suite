@@ -8,7 +8,7 @@ This tutorial runs [groundfloor segmentation](../../sensors/reference_applicatio
 
 ## Prerequisites
 
-- A host set up as described in [Getting Started](getting-started.md), with robotics-installer v2026.3.12 or later. Earlier installers don't provide PCL 1.15, which the package needs.
+- A host set up as described in [Getting Started](getting-started.md), with `robotics-installer` v2026.3.12 or later (tested with v2026.3.26). Earlier installers don't provide PCL 1.15, which the package needs.
 - A local desktop session for the RViz step.
 
 ## Launch the workshop
@@ -52,19 +52,7 @@ Don't use the `laser-pointcloud` bag with this node. Its point cloud is unorgani
 
 ## Humble
 
-Use `groundfloor-humble` in every command. `ros-humble-pointcloud-groundfloor-segmentation` 2.4-1 links PCL 1.15 but doesn't declare it as a dependency, so the node exits with:
-
-```text
-error while loading shared libraries: libpcl_common.so.1.15: cannot open shared object file
-```
-
-A packaging fix is in progress. Until it is released, install the libraries after launching the workshop:
-
-```bash
-workshop exec groundfloor-humble -- bash -c 'set -a; . /etc/environment; set +a; sudo -E apt-get install -y libpcl-common1.15 libpcl-filters1.15 libpcl-kdtree1.15 libpcl-segmentation1.15'
-```
-
-With them, `bag-replay-check` passes at 4.2 Hz. A rebuild removes the libraries; install them again afterwards.
+Use `groundfloor-humble` in every command. `ros-humble-pointcloud-groundfloor-segmentation` 2.4-3 declares `libpcl-common1.15` as a runtime dependency, so no manual PCL workaround is needed. `bag-replay-check` passes out of the box at about 7.8 Hz (about 407,000 points: about 25% ground, 7% elevated and 64% obstacle).
 
 ## Source
 

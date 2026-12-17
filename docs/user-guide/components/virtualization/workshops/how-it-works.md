@@ -79,16 +79,17 @@ SDKs are installed in the order listed. `setup-base` hooks run as root; `setup-p
 
 ### The robotics-ai-suite SDK
 
-The SDK picks the ROS 2 distribution and installer profile from the definition's base:
+The SDK picks the ROS 2 distribution from the definition's base and runs `robotics-installer` with its `base` profile (the unified complete-suite profile in `robotics-installer` v2026.3.26):
 
 | `base` | ROS 2 | Installer profile |
 |---|---|---|
-| `ubuntu@24.04` | Jazzy | `complete` |
-| `ubuntu@22.04` | Humble | `full` |
+| `ubuntu@24.04` | Jazzy | `base` |
+| `ubuntu@22.04` | Humble | `base` |
+| `ubuntu@26.04` | Lyrical | `base` |
 
-It downloads robotics-installer, verifies its SHA-256 checksum, and runs it unattended. It then installs the packages in the workshop's `apt-packages.txt`: one package per line, with `#` comments allowed and `${ROS_DISTRO}` expanded. The list is installed on every build, so to add a package, add it to the list and run `workshop refresh <name>`.
+It downloads `robotics-installer`, verifies its SHA-256 checksum, and runs it unattended (`--auto --profile base --distro <distro>`). It also installs `intel-opencl-icd` so OpenVINO™'s GPU plugin has OpenCL support alongside the Level Zero drivers installed by `robotics-installer`. It then installs the packages in the workshop's `apt-packages.txt`: one package per line, with `#` comments allowed and `${ROS_DISTRO}` expanded. The list is installed on every build, so to add a package, add it to the list and run `workshop refresh <name>`.
 
-Ubuntu 26.04 is not yet supported by robotics-installer or the Intel® AMR and OpenVINO™ apt repositories, so workshops on `ubuntu@26.04` use the `ros2` SDK instead. It skips, with a message, any entry in `apt-packages.txt` that apt doesn't know.
+`robotics-installer` v2026.3.26 and Intel®'s AMR and OpenVINO™ apt repositories support Ubuntu 26.04 (ROS 2 Lyrical). Workshops on `ubuntu@26.04` that don't need OpenVINO™ or oneAPI (such as `benchmark-framework-lyrical`) can still use the lightweight `ros2` SDK, which installs ROS 2 Lyrical from packages.ros.org and skips any entry in `apt-packages.txt` that apt doesn't know.
 
 ## Device interfaces
 
@@ -132,7 +133,7 @@ All workshops sit on the `workshopbr0` LXD bridge together with the host. ROS 2 
 
 - Changes to actions need no refresh.
 - A change to an SDK (its hooks, plugs or `sdk.yaml`) rebuilds the container. For the suite, that runs the full installer again, about 10 to 12 minutes.
-- A rebuild keeps manually connected plugs, but discards anything built or configured inside the container. Examples are the `~/ov_ws` overlay from the Object Detection tutorial's `build-npu-fix` action, and SSH pairing for the Robotics System Profiler. Repeat those steps after a rebuild.
+- A rebuild keeps manually connected plugs, but discards anything built or configured inside the container. Examples are the Multi-camera AI Demo's Python environment and models, and SSH pairing for the Robotics System Profiler. Repeat those steps after a rebuild.
 - `workshop restore` resets the container to its last launch or refresh, and also resets interface connections. Reconnect the NPU and the desktop afterwards.
 
 ## Add a workshop for another component
