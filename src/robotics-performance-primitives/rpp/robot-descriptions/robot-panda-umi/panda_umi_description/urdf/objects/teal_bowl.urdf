@@ -1,0 +1,95 @@
+<?xml version="1.0" ?>
+<!-- Copyright (c) 2026 Intel Corporation -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
+<robot name="teal_bowl">
+  <!-- MuJoCo URDF extension: stable contact defaults -->
+  <mujoco>
+    <compiler fusestatic="false" discardvisual="false"/>
+    <default>
+      <geom condim="4"
+            friction="1.0 0.005 0.0001"
+            solref="0.02 1"
+            solimp="0.9 0.95 0.001 0.5 2"/>
+    </default>
+  </mujoco>
+
+  <link name="baseLink">
+    <!-- PyBullet contact parameters -->
+    <contact>
+      <lateral_friction value="1.0"/>
+      <spinning_friction value="0.001"/>
+      <rolling_friction value="0.001"/>
+      <restitution value="0.0"/>
+      <contact_cfm value="1e-5"/>
+      <contact_erp value="0.9"/>
+    </contact>
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.035"/>
+      <mass value="0.100000"/>
+      <inertia ixx="0.00012000" ixy="0" ixz="0"
+               iyy="0.00012000" iyz="0" izz="0.00012000"/>
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../../meshes/objects/teal_bowl.obj" scale="1 1 1"/>
+      </geometry>
+    </visual>
+    <!-- Keep the original convex pieces separate so PyBullet preserves the bowl cavity. -->
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../../meshes/objects/teal_bowl_collision_base.obj" scale="1 1 1"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../../meshes/objects/teal_bowl_collision_wall_0.obj" scale="1 1 1"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../../meshes/objects/teal_bowl_collision_wall_1.obj" scale="1 1 1"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../../meshes/objects/teal_bowl_collision_wall_2.obj" scale="1 1 1"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../../meshes/objects/teal_bowl_collision_wall_3.obj" scale="1 1 1"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../../meshes/objects/teal_bowl_collision_wall_4.obj" scale="1 1 1"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../../meshes/objects/teal_bowl_collision_wall_5.obj" scale="1 1 1"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../../meshes/objects/teal_bowl_collision_wall_6.obj" scale="1 1 1"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../../meshes/objects/teal_bowl_collision_wall_7.obj" scale="1 1 1"/>
+      </geometry>
+    </collision>
+  </link>
+</robot>

@@ -1,0 +1,34 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+
+if(NOT OpenVINO_DIR)
+  set(_sv_ov_candidates)
+  foreach(_sv_ov_env OPENVINO_ENV VIRTUAL_ENV)
+    if(DEFINED ENV{${_sv_ov_env}} AND NOT "$ENV{${_sv_ov_env}}" STREQUAL "")
+      file(GLOB _sv_ov_dirs
+        "$ENV{${_sv_ov_env}}/lib/python*/site-packages/openvino/cmake")
+      list(APPEND _sv_ov_candidates ${_sv_ov_dirs})
+    endif()
+  endforeach()
+  file(GLOB _sv_opt_dirs
+    "/opt/openvino/lib/python*/site-packages/openvino/cmake")
+  list(APPEND _sv_ov_candidates ${_sv_opt_dirs})
+  foreach(_sv_candidate ${_sv_ov_candidates})
+    if(EXISTS "${_sv_candidate}/OpenVINOConfig.cmake")
+      set(OpenVINO_DIR "${_sv_candidate}")
+      break()
+    endif()
+  endforeach()
+endif()
+
+find_dependency(OpenCV REQUIRED COMPONENTS core imgcodecs imgproc)
+find_dependency(OpenVINO REQUIRED COMPONENTS Runtime)
+find_dependency(OpenSSL REQUIRED COMPONENTS Crypto)
+
+include("${CMAKE_CURRENT_LIST_DIR}/semantic_vision_coreTargets.cmake")
+
+check_required_components(semantic_vision_core)

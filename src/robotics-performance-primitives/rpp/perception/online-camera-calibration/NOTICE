@@ -1,0 +1,11 @@
+online_camera_calibration
+Copyright (c) 2026 Intel Corporation
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party components
+======================
+
+AprilTag (https://github.com/AprilRobotics/apriltag, BSD-2-Clause) is used as an
+external dependency through the ROS `apriltag` package. It is linked, not
+redistributed here.

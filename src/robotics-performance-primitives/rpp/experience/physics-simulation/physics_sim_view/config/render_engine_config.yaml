@@ -1,0 +1,57 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+# Render Engine Configuration
+# ===========================
+# This file configures the render engine cameras and settings.
+# It follows the same format as physics_sim scene configs but focuses on rendering.
+
+# Render engine settings
+render:
+  background_color: [0.9, 0.9, 0.9]  # Light gray background
+  ambient_light: [0.3, 0.3, 0.3]    # Ambient light intensity
+
+# Camera definitions
+# Each camera will render images and publish to:
+#   /<camera_name>/color/image_raw
+#   /<camera_name>/depth/image_raw
+#   /<camera_name>/camera_info
+cameras:
+  - name: "front_camera"
+    frame_id: "front_camera_optical_frame"
+    width: 640
+    height: 480
+    fx: 525.0
+    fy: 525.0
+    cx: 320.0  # Optional, defaults to width/2
+    cy: 240.0  # Optional, defaults to height/2
+    near: 0.01
+    far: 10.0
+    publish_color: true
+    publish_depth: true
+    publish_rate: 30.0  # Hz
+
+  - name: "wrist_camera"
+    frame_id: "wrist_camera_optical_frame"
+    width: 1280
+    height: 720
+    fx: 900.0
+    fy: 900.0
+    near: 0.05
+    far: 5.0
+    publish_color: true
+    publish_depth: true
+    publish_rate: 30.0
+
+# Alternative: Use physics_sim body sensor format
+# bodies:
+#   - name: "robot"
+#     sensors:
+#       - type: "camera"
+#         name: "head_camera"
+#         frame_id: "head_camera_optical_frame"
+#         params:
+#           width: 640
+#           height: 480
+#           fx: 525.0
+#           fy: 525.0

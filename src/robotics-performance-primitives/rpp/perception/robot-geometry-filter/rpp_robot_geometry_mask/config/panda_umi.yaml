@@ -1,0 +1,31 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+robot_geometry_mask:
+  ros__parameters:
+    robot_root_link: panda_umi_panda_base_link
+    joint_state_topic: /panda_umi/joint_states
+    output_topic: /robot_geometry/mask
+    max_publish_rate_hz: 30.0
+    joint_state_timeout_sec: 0.5
+    debug_timing: false
+    grid:
+      frame_id: panda_umi_panda_base_link
+      size_x: 120
+      size_y: 160
+      size_z: 100
+      origin_x: -0.1
+      origin_y: -0.8
+      origin_z: 0.0
+      voxel_size: 0.01
+    mask:
+      padding: 0.005
+      local_voxel_size: 0.01
+
+robot_geometry_mask_visualizer:
+  ros__parameters:
+    input_topic: /robot_geometry/mask
+    output_topic: /robot_geometry/mask_points
+    bounds_topic: /robot_geometry/mask_bounds
+    max_rate_hz: 15.0
+    max_points: 0

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ROS2
+build/
+install/
+log/
+COLCON_IGNORE
+
+# IDE
+.vscode/
+.idea/
+*.swp

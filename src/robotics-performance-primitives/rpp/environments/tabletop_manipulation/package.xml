@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!-- Copyright (c) 2026 Intel Corporation -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<package format="3">
+  <name>tabletop_manipulation</name>
+  <version>0.1.0</version>
+  <description>Generic tabletop Task Props (placement buckets, bowl, fruit, cups, red cube) and RppTask plugins.</description>
+  <maintainer email="robotics@intel.com">Intel Robotics Team</maintainer>
+  <license>Apache-2.0</license>
+
+  <exec_depend>panda_umi_description</exec_depend>
+  <exec_depend>physics_sim</exec_depend>
+  <exec_depend>rpp_env_core</exec_depend>
+
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

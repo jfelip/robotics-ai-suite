@@ -1,0 +1,23 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+#
+# Panda UMI reference configuration of the control-mode orchestrator.
+mode_orchestrator:
+  ros__parameters:
+    controller_manager: /panda_umi/controller_manager
+    velocity_controller: arm_forward_velocity_controller
+    impedance_controller: joint_impedance_controller
+    esdf_service: /panda_umi/arm_ik_esdf_enable
+    executor_prepare_service: /action_chunk_executor/prepare
+    executor_stop_service: /action_chunk_executor/stop
+    executor_ready_topic: /action_chunk_executor/ready
+    diff_ik_state_topic: /panda_umi/arm_ik_state
+    velocity_shaping_state_topic: /panda_umi/arm_forward_velocity_controller/state
+    semantic_detector_node: /semantic_vision_infer
+    cancel_service: /manipulation_coordinator/cancel
+    controller_timeout_s: 5.0
+    controller_switch_timeout_s: 2.0
+    arm_joint_state_topic: /panda_umi/joint_states
+    arm_settle_timeout_s: 30.0
+    service_timeout_s: 3.0
+    executor_timeout_s: 10.0

@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!-- Copyright (c) 2026 Intel Corporation -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
+<package format="3">
+  <name>policy_execution_guardrails</name>
+  <version>0.1.0</version>
+  <description>
+    Policy execution guardrails: the intel_peg differential IK node, which turns
+    twist or joint velocity commands into joint velocities that respect the joint
+    limits and keep the robot away from collisions (dense QP, CBF safety filter, FCL
+    and ESDF collision rows), the velocity shaping ros2_control controller, and the
+    nodes that feed collision obstacles to the IK.
+  </description>
+  <maintainer email="javier.felip.leon@intel.com">Javier Felip Leon</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>eigen3_cmake_module</buildtool_depend>
+  <buildtool_depend>pkg-config</buildtool_depend>
+
+  <build_depend>libfcl-dev</build_depend>
+  <build_depend>assimp-dev</build_depend>
+  <build_depend>nlohmann-json-dev</build_depend>
+  <build_export_depend>libfcl-dev</build_export_depend>
+  <build_export_depend>assimp-dev</build_export_depend>
+
+  <depend>eigen</depend>
+  <depend>ament_index_cpp</depend>
+  <depend>controller_interface</depend>
+  <depend>diagnostic_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>hardware_interface</depend>
+  <depend>pluginlib</depend>
+  <depend>policy_execution_guardrails_msgs</depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_lifecycle</depend>
+  <depend>realtime_tools</depend>
+  <depend>ruckig</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>tf2</depend>
+  <depend>tf2_ros</depend>
+  <depend>tsdf_esdf_cpu</depend>
+  <depend>tsdf_esdf_msgs</depend>
+  <depend>urdf</depend>
+  <depend>visualization_msgs</depend>
+
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>rcl_interfaces</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

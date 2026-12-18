@@ -82,10 +82,11 @@ The per-collection reference application architectures — which zoom into a rep
 | [Simulations](src/components/simulations) | [Simulations](https://developer.robotics.intel.com/development-stack/software_references/amr/simulation/) | Tutorials on using the ROS 2 simulations with the Autonomous Mobile Robot. You can test robot sensing and navigation in these simulated environments. |
 | [Wandering](src/components/wandering) | [Wandering](https://developer.robotics.intel.com/development-stack/software_references/amr/simulation/wandering_sim/) | Wandering mobile robot application is a ROS 2 sample application. It can be used with different SLAM algorithms in combination with the ROS2 navigation stack, to move the robot around in an unknown environment. The goal is to create a navigational map of the environment. |
 
-**Stationary Robot Vision & Control:**
+**Stationary Arm:**
 
 | Application | Documentation | Description |
 | ----------- | ------------- | ----------- |
+| [Robotics Performance Primitives (RPP)](src/robotics-performance-primitives) | [Robotics Performance Primitives (RPP)](https://developer.robotics.intel.com/development-stack/software_references/stationary_arm/rpp/) | ROS 2 Jazzy stationary-arm manipulation stack with MuJoCo 4 and SAPIEN simulation, OpenVINO™ semantic and TSDF/ESDF perception, 1 kHz Policy Execution Guardrails (PEG), optional Pi0.5 VLA execution, and Franka FR3 deployment tooling. |
 | [Stationary Robot Vision & Control](src/robot-vision-control) | [Stationary Robot Vision & Control](https://developer.robotics.intel.com/development-stack/hardware_blueprints/stationary_arm/) | Stationary Robot Vision & Control is a robotic software framework aimed at tackling pick-and-place and track-and-place industrial problems. This is under active development, hence released in the *pre-release* quality. |
 
 **OpenVINO™ Toolkit-Optimized Model Algorithms:**

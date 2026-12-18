@@ -1,0 +1,879 @@
+Panels:
+  - Class: rviz_common/Displays
+    Help Height: 0
+    Name: displays
+    Property Tree Widget:
+      Expanded:
+        - /DepthCloud1/Auto Size1
+        - /DepthCloud2/Auto Size1
+      Splitter Ratio: 0.6312769055366516
+    Tree Height: 893
+  - Class: rviz_common/Views
+    Expanded:
+      - /Current View1
+    Name: views
+    Splitter Ratio: 0.5
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_common/Group
+      Displays:
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: accepted_points
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/l01_base/points
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: robot_base_aabbs
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/l01_base/aabbs
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: robot_base_obbs
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/l01_base/obbs
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: arithmetic_centroids
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/l01_base/centroids
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: geometric_medians
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/l01_base/medians
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: pca_frames
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/l01_base/frames
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: false
+          Name: cohort_status
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/l01_base/status
+          Value: false
+      Enabled: false
+      Name: multiview_semantic_surflet_fusion_l01_base_geometry
+    - Class: rviz_common/Group
+      Displays:
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: e00_remote_candidates
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/graph/e00_remote_candidates
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: e01_extent_near_candidates
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/graph/e01_extent_near_candidates
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: e02_obb_contact
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/graph/e02_obb_contact
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: e03_convex_hull_contact
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/graph/e03_convex_hull_contact
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: false
+          Name: e03_qhull_diagnostics
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/graph/e03_e02_convex_hulls
+          Value: false
+      Enabled: false
+      Name: multiview_semantic_surflet_fusion_graph_edge_levels
+    - Class: rviz_common/Group
+      Displays:
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: labels
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/hypotheses/known/labels
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: member_links
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/hypotheses/known/member_links
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: false
+          Name: pooled_points
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/hypotheses/known/pooled_points
+          Value: false
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: centroids
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/hypotheses/known/centroids
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: geometric_medians
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/hypotheses/known/geometric_medians
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: pca_frames
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/hypotheses/known/pca_frames
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: base_aligned_frames
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/hypotheses/known/base_aligned_frames
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: false
+          Name: aabbs
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/hypotheses/known/aabbs
+          Value: false
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: obbs
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/hypotheses/known/obbs
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: false
+          Name: convex_hulls
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/hypotheses/known/convex_hulls
+          Value: false
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: ambiguity
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/hypotheses/known/ambiguity
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: voxel_surfaces_10_mm
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/hypotheses/known/voxels/surfaces
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: voxel_wireframes_10_mm
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/hypotheses/known/voxels/wireframes
+          Value: true
+      Enabled: false
+      Name: multiview_semantic_surflet_fusion_known_object_hypotheses
+    - Class: rviz_common/Group
+      Displays:
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: labels
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/hypotheses/unknown/labels
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: member_links
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/hypotheses/unknown/member_links
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: false
+          Name: pooled_points
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/hypotheses/unknown/pooled_points
+          Value: false
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: centroids
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/hypotheses/unknown/centroids
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: false
+          Name: geometric_medians
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/hypotheses/unknown/geometric_medians
+          Value: false
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: pca_frames
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/hypotheses/unknown/pca_frames
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: base_aligned_frames
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/hypotheses/unknown/base_aligned_frames
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: false
+          Name: aabbs
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/hypotheses/unknown/aabbs
+          Value: false
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: obbs
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/hypotheses/unknown/obbs
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: false
+          Name: convex_hulls
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/hypotheses/unknown/convex_hulls
+          Value: false
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: ambiguity
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/hypotheses/unknown/ambiguity
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: voxel_surfaces_10_mm
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/hypotheses/unknown/voxels/surfaces
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: voxel_wireframes_10_mm
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/hypotheses/unknown/voxels/wireframes
+          Value: true
+      Enabled: true
+      Name: multiview_semantic_surflet_fusion_unknown_object_hypotheses
+    - Class: rviz_common/Group
+      Displays:
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: stable_names_and_state
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/tracks/labels
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: lifecycle
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/tracks/lifecycle
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: obbs
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/tracks/obbs
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: base_aligned_frames
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/tracks/base_aligned_frames
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: voxel_surfaces_10_mm
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/tracks/voxels/surfaces
+          Value: true
+        - Class: rviz_default_plugins/MarkerArray
+          Enabled: true
+          Name: voxel_wireframes_10_mm
+          Namespaces:
+            {}
+          Topic:
+            Depth: 2
+            Durability Policy: Transient Local
+            History Policy: Keep Last
+            Reliability Policy: Reliable
+            Value: /multiview_semantic_surflet_fusion/markers/tracks/voxels/wireframes
+          Value: true
+      Enabled: true
+      Name: multiview_semantic_surflet_fusion_tracked_objects
+    - Alpha: 1
+      Cell Size: 0.10000000149011612
+      Class: rviz_default_plugins/Grid
+      Color: 160; 160; 164
+      Enabled: true
+      Line Style:
+        Line Width: 0.029999999329447746
+        Value: Lines
+      Name: grid
+      Normal Cell Count: 0
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Plane: XY
+      Plane Cell Count: 30
+      Reference Frame: panda_umi_panda_base_link
+      Value: true
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Filter (blacklist): ""
+      Filter (whitelist): ""
+      Frame Timeout: 15
+      Frames:
+        All Enabled: true
+        back_yn_color_frame:
+          Value: true
+        back_yn_color_optical_frame:
+          Value: true
+        back_yn_depth_frame:
+          Value: true
+        back_yn_depth_optical_frame:
+          Value: true
+        back_yn_link:
+          Value: true
+        back_yp_color_frame:
+          Value: true
+        back_yp_color_optical_frame:
+          Value: true
+        back_yp_depth_frame:
+          Value: true
+        back_yp_depth_optical_frame:
+          Value: true
+        back_yp_link:
+          Value: true
+        front_yn_color_frame:
+          Value: true
+        front_yn_color_optical_frame:
+          Value: true
+        front_yn_depth_frame:
+          Value: true
+        front_yn_depth_optical_frame:
+          Value: true
+        front_yn_link:
+          Value: true
+        panda_umi_panda_base_link:
+          Value: true
+        reference_tag_obs_back_yn:
+          Value: true
+        reference_tag_obs_back_yp:
+          Value: true
+        reference_tag_obs_front_yn:
+          Value: true
+        table_marker:
+          Value: true
+        panda_umi_panda_gripper:
+          Value: true
+        panda_umi_panda_gripper_base:
+          Value: true
+        panda_umi_panda_umi_gripper_left_finger:
+          Value: true
+        panda_umi_panda_umi_gripper_right_finger:
+          Value: true
+        panda_umi_pole_cam1_base_link:
+          Value: true
+        panda_umi_pole_cam2_base_link:
+          Value: true
+        panda_umi_pole_cam3_base_link:
+          Value: true
+        panda_umi_pole_cam4_base_link:
+          Value: true
+        panda_umi_right_fingertip:
+          Value: true
+        panda_umi_table:
+          Value: true
+        table_marker:
+          Value: true
+        world:
+          Value: true
+      Marker Scale: 0.10000000149011612
+      Name: TF
+      Show Arrows: true
+      Show Axes: true
+      Show Names: true
+      Tree:
+        panda_umi_panda_base_link:
+          back_yn_link:
+            back_yn_color_frame:
+              back_yn_color_optical_frame:
+                reference_tag_obs_back_yn:
+                  {}
+            back_yn_depth_frame:
+              back_yn_depth_optical_frame:
+                {}
+          back_yp_link:
+            back_yp_color_frame:
+              back_yp_color_optical_frame:
+                reference_tag_obs_back_yp:
+                  {}
+            back_yp_depth_frame:
+              back_yp_depth_optical_frame:
+                {}
+          front_yn_link:
+            front_yn_color_frame:
+              front_yn_color_optical_frame:
+                reference_tag_obs_front_yn:
+                  {}
+            front_yn_depth_frame:
+              front_yn_depth_optical_frame:
+                {}
+          table_marker:
+            {}
+      Update Interval: 0
+      Value: true
+    - Class: rviz_common/Group
+      Displays:
+        - Class: rviz_default_plugins/Image
+          Enabled: false
+          Max Value: 1
+          Median window: 5
+          Min Value: 0
+          Name: front_yn_segmentation
+          Normalize Range: true
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            History Policy: Keep Last
+            Reliability Policy: Best Effort
+            Value: /front_yn/semantic_mask/image
+          Value: false
+        - Class: rviz_default_plugins/Image
+          Enabled: false
+          Max Value: 1
+          Median window: 5
+          Min Value: 0
+          Name: back_yn_segmentation
+          Normalize Range: true
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            History Policy: Keep Last
+            Reliability Policy: Best Effort
+            Value: /back_yn/semantic_mask/image
+          Value: false
+        - Class: rviz_default_plugins/Image
+          Enabled: false
+          Max Value: 1
+          Median window: 5
+          Min Value: 0
+          Name: back_yp_segmentation
+          Normalize Range: true
+          Topic:
+            Depth: 5
+            Durability Policy: Volatile
+            History Policy: Keep Last
+            Reliability Policy: Best Effort
+            Value: /back_yp/semantic_mask/image
+          Value: false
+      Enabled: true
+      Name: three_camera_segmentation
+    - Alpha: 1
+      Auto Size:
+        Auto Size Factor: 1
+        Value: true
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+        Value: true
+      Axis: Z
+      CameraInfo Topic: /back_yn/aligned_depth_to_color/camera_info
+      Channel Name: intensity
+      Class: rviz_default_plugins/DepthCloud
+      Color: 255; 255; 255
+      Color Image Topic: /back_yn/color/image_raw
+      Color Transformer: RGB8
+      Color Transport Hint: raw
+      Decay Time: 0
+      Depth Map Topic: /back_yn/aligned_depth_to_color/image_raw
+      Depth Map Transport Hint: raw
+      Enabled: true
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Max Intensity: 4096
+      Min Color: 0; 0; 0
+      Min Intensity: 0
+      Name: depth_cloud
+      Occlusion Compensation:
+        Occlusion Time-Out: 30
+        Value: false
+      Position Transformer: XYZ
+      Queue Size: 5
+      Reliability Policy: Best effort
+      Selectable: true
+      Size (Pixels): 3
+      Style: Flat Squares
+      Topic Filter: true
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: true
+    - Alpha: 1
+      Auto Size:
+        Auto Size Factor: 1
+        Value: true
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+        Value: true
+      Axis: Z
+      CameraInfo Topic: /back_yp/aligned_depth_to_color/camera_info
+      Channel Name: intensity
+      Class: rviz_default_plugins/DepthCloud
+      Color: 255; 255; 255
+      Color Image Topic: /back_yp/color/image_raw
+      Color Transformer: RGB8
+      Color Transport Hint: raw
+      Decay Time: 0
+      Depth Map Topic: /back_yp/aligned_depth_to_color/image_raw
+      Depth Map Transport Hint: raw
+      Enabled: true
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Max Intensity: 4096
+      Min Color: 0; 0; 0
+      Min Intensity: 0
+      Name: depth_cloud
+      Occlusion Compensation:
+        Occlusion Time-Out: 30
+        Value: false
+      Position Transformer: XYZ
+      Queue Size: 5
+      Reliability Policy: Best effort
+      Selectable: true
+      Size (Pixels): 3
+      Style: Flat Squares
+      Topic Filter: true
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: true
+  Enabled: true
+  Global Options:
+    Background Color: 18; 18; 22
+    Fixed Frame: panda_umi_panda_base_link
+    Frame Rate: 15
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+      Hide Inactive Objects: true
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 2.8313543796539307
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.05999999865889549
+        Stereo Focal Distance: 1
+        Swap Stereo Eyes: false
+        Value: false
+      Focal Point:
+        X: 0.19630968570709229
+        Y: -0.012193332426249981
+        Z: -0.13698633015155792
+      Focal Shape Fixed Size: true
+      Focal Shape Size: 0.05000000074505806
+      Invert Z Axis: false
+      Name: Current View
+      Near Clip Distance: 0.009999999776482582
+      Pitch: 1.0947966575622559
+      Target Frame: semantic_vision_uncalibrated_inspection
+      Value: Orbit (rviz_default_plugins)
+      Yaw: 6.273213863372803
+    Saved: ~
+Window Geometry:
+  Height: 1371
+  Hide Left Dock: false
+  Hide Right Dock: false
+  QMainWindow State: 000000ff00000000fd0000000100000000000003a7000004fdfc0200000007fb000000100044006900730070006c006100790073010000003f000002e60000000000000000fb0000000a00560069006500770073010000032b000000a90000000000000000fb000000100064006900730070006c006100790073010000003f000003bd000000cc00fffffffb0000000a0076006900650077007301000004020000013a000000a900fffffffb00000028006200610063006b005f0079006e005f007300650067006d0065006e0074006100740069006f006e00000001c0000000ec0000001700fffffffb00000028006200610063006b005f00790070005f007300650067006d0065006e0074006100740069006f006e00000002b2000000910000001700fffffffb0000002a00660072006f006e0074005f0079006e005f007300650067006d0065006e0074006100740069006f006e0000000349000000ab0000001700ffffff00000981000004fd00000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  Width: 3374
+  X: 1986
+  Y: 32
+  back_yn_segmentation:
+    collapsed: false
+  back_yp_segmentation:
+    collapsed: false
+  back_yn_segmentation:
+    collapsed: false
+  back_yp_segmentation:
+    collapsed: false
+  displays:
+    collapsed: false
+  front_yn_segmentation:
+    collapsed: false
+  front_yn_segmentation:
+    collapsed: false
+  views:
+    collapsed: false

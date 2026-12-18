@@ -1,0 +1,5 @@
+# Name of the collision constraint to remove
+string name
+---
+bool success
+string message

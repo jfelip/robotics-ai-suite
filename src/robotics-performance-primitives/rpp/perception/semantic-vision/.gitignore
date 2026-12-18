@@ -1,0 +1,62 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+# Local environments, caches, and workspace state
+/.venv/
+/.idea/
+/.v[s]code/
+*.code-workspace
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Generated ROS build state
+/build/
+/build-*/
+/install/
+/install-*/
+/log/
+/log-*/
+
+# Runtime, measurement, and machine-local state
+/results/
+/var/
+/release_evidence/
+/assets/*
+!/assets/semantic-surflets-4x-views-fused.png
+*.bag
+*.db3
+*.mcap
+
+# Downloaded or generated model and dataset bytes
+/model_sources/
+/models/*
+!/models/README.md
+!/models/model_generation.requirements.txt
+!/models/yolo26_sources.lock.json
+!/models/scripts/
+!/models/scripts/*.py
+*.bin
+*.blob
+*.onnx
+*.pt
+
+# Credentials and private keys must never be versioned
+.env
+.env.*
+!.env.example
+*.key
+*.p12
+*.pfx
+*.pem
+credentials.*
+secrets.*
+
+# Operating-system and temporary files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~

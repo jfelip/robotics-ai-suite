@@ -1,0 +1,167 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+# Fixed pick-and-sort tabletop Cell: standalone table, carpet floor, four movable 848x480
+# RealSense D455 pole cameras, and two calibration AprilTags (tag36h11 IDs 10 and 11).
+
+bodies:
+- name: pick_and_sort_table
+  urdf: pick_and_sort_cell/urdf/pick_and_sort_table.urdf
+  pos: [0.0, 0.0, 0.0]
+  rot: [0.0, 0.0, 0.0, 1.0]
+  fixed: true
+  agent: false
+  joint_values: []
+  joint_groups: {}
+- name: back_yn
+  urdf: pick_and_sort_cell/urdf/pole_camera_back_yn.urdf
+  pos: [-0.07059, -0.73994, 0.4]
+  rot: [0.0, 0.0, -0.000398, 1.0]
+  fixed: true
+  agent: false
+  joint_values: []
+  joint_groups: {}
+  sensors:
+  - name: back_yn
+    type: camera
+    frame_id: "back_yn_color_optical_frame"
+    description: Pole camera 1, rear negative-Y
+    params:
+      width: 848
+      height: 480
+      vertical_fov: 60
+      near: 0.001
+      far: 20.0
+      cx: 424
+      cy: 240
+      fx: 415.7
+      fy: 415.7
+      publish_rate: 30.0
+      supersample: 1
+- name: front_yn
+  urdf: pick_and_sort_cell/urdf/pole_camera_front_yn.urdf
+  pos: [0.98941, -0.74079, 0.4]
+  rot: [0.0, 0.0, 0.706825, 0.707388]
+  fixed: true
+  agent: false
+  joint_values: []
+  joint_groups: {}
+  sensors:
+  - name: front_yn
+    type: camera
+    frame_id: "front_yn_color_optical_frame"
+    description: Pole camera 2, front negative-Y
+    params:
+      width: 848
+      height: 480
+      vertical_fov: 60
+      near: 0.001
+      far: 20.0
+      cx: 424
+      cy: 240
+      fx: 415.7
+      fy: 415.7
+      publish_rate: 30.0
+      supersample: 1
+- name: back_yp
+  urdf: pick_and_sort_cell/urdf/pole_camera_back_yp.urdf
+  pos: [-0.06941, 0.74006, 0.4]
+  rot: [0.0, 0.0, -0.707388, 0.706825]
+  fixed: true
+  agent: false
+  joint_values: []
+  joint_groups: {}
+  sensors:
+  - name: back_yp
+    type: camera
+    frame_id: "back_yp_color_optical_frame"
+    description: Pole camera 3, rear positive-Y
+    params:
+      width: 848
+      height: 480
+      vertical_fov: 60
+      near: 0.001
+      far: 20.0
+      cx: 424
+      cy: 240
+      fx: 415.7
+      fy: 415.7
+      publish_rate: 30.0
+      supersample: 1
+- name: front_yp
+  urdf: pick_and_sort_cell/urdf/pole_camera_front_yp.urdf
+  pos: [0.99059, 0.73921, 0.4]
+  rot: [0.0, 0.0, 1.0, 0.000398]
+  fixed: true
+  agent: false
+  joint_values: []
+  joint_groups: {}
+  sensors:
+  - name: front_yp
+    type: camera
+    frame_id: "front_yp_color_optical_frame"
+    description: Pole camera 4, front positive-Y
+    params:
+      width: 848
+      height: 480
+      vertical_fov: 60
+      near: 0.001
+      far: 20.0
+      cx: 424
+      cy: 240
+      fx: 415.7
+      fy: 415.7
+      publish_rate: 30.0
+      supersample: 1
+- name: floor
+  urdf: physics_sim/meshes/rpp_customer_lab/rpp_customer_lab_carpet.urdf
+  pos: [0.0, 0.0, -0.94]
+  rot: [0.0, 0.0, 0.0, 1.0]
+  fixed: true
+  agent: false
+  joint_values: []
+  joint_groups: {}
+- name: apriltag_36h11_id10
+  urdf: pick_and_sort_cell/urdf/apriltag_36h11_id10.urdf
+  pos: [0.0, 0.280, 0.012]
+  rot: [0.0, 0.0, 0.0, 1.0]
+  fixed: true
+  agent: false
+  joint_values: []
+  joint_groups: {}
+- name: apriltag_36h11_id11
+  urdf: pick_and_sort_cell/urdf/apriltag_36h11_id11.urdf
+  pos: [0.0, -0.280, 0.012]
+  rot: [0.0, 0.0, 0.0, 1.0]
+  fixed: true
+  agent: false
+  joint_values: []
+  joint_groups: {}
+
+camera:
+  pos: [0.45, -0.1, 0.0]
+  dist: 1.6
+  pitch: -35.0
+  yaw: 55.0
+
+lights:
+- name: key_light
+  type: directional
+  pos: [0.0, 0.0, 1.5]
+  direction: [0.0, 0.5, -1.0]
+  diffuse: [0.7, 0.7, 0.7]
+  specular: [0.3, 0.3, 0.3]
+  cast_shadows: false
+- name: fill_light
+  type: directional
+  pos: [1.0, 0.5, 1.5]
+  direction: [0.0, -0.5, -0.8]
+  diffuse: [0.35, 0.35, 0.35]
+  specular: [0.05, 0.05, 0.05]
+  cast_shadows: false
+- name: back_light
+  type: directional
+  pos: [2.0, -0.5, 1.5]
+  direction: [1.0, 0.0, -0.5]
+  diffuse: [0.25, 0.25, 0.25]
+  specular: [0.1, 0.1, 0.1]
+  cast_shadows: false

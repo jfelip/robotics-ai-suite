@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<!-- Copyright (c) 2026 Intel Corporation -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!--
+    Includable xacro snippet to declare a holonomic base controller for physics_sim.
+
+    This uses ONLY a ros2_control-style URDF block (no custom tags).
+    physics_sim parses this block for configuration; it does NOT require controller_manager runtime.
+
+    Usage:
+      <xacro:include filename="$(find physics_sim)/urdf/holonomic_wrench_base.xacro"/>
+      <xacro:physics_sim_ros2_control_holonomic_wrench_base
+          kp_lin="8.0" kp_ang="6.0" mu="0.8" command_frame="base"/>
+
+    Command topic created by physics_sim:
+      /<sim_ns>/<body_name>/base/joint_vel_cmd  (Float64MultiArray: [vx, vy, wz])
+  -->
+
+  <xacro:macro name="physics_sim_ros2_control_holonomic_wrench_base" params="
+      command_frame:=base
+      kp_lin:=8.0
+      kp_ang:=6.0
+      kd_lin:=0.0
+      kd_ang:=0.0
+      mu:=0.8
+      gravity:=9.81
+      max_force:=''
+      max_torque:=''
+      mass_kg:=''
+      enable:=true">
+
+    <ros2_control name="physics_sim_base" type="system">
+      <hardware>
+        <plugin>physics_sim/HolonomicWrenchBase</plugin>
+        <param name="command_frame" value="${command_frame}"/>
+        <param name="kp_lin" value="${kp_lin}"/>
+        <param name="kp_ang" value="${kp_ang}"/>
+        <param name="kd_lin" value="${kd_lin}"/>
+        <param name="kd_ang" value="${kd_ang}"/>
+        <param name="mu" value="${mu}"/>
+        <param name="gravity" value="${gravity}"/>
+        <param name="enable" value="${enable}"/>
+        <!-- Optional overrides -->
+        <xacro:if value="${max_force != ''}">
+          <param name="max_force" value="${max_force}"/>
+        </xacro:if>
+        <xacro:if value="${max_torque != ''}">
+          <param name="max_torque" value="${max_torque}"/>
+        </xacro:if>
+        <xacro:if value="${mass_kg != ''}">
+          <param name="mass_kg" value="${mass_kg}"/>
+        </xacro:if>
+      </hardware>
+    </ros2_control>
+
+  </xacro:macro>
+
+</robot>

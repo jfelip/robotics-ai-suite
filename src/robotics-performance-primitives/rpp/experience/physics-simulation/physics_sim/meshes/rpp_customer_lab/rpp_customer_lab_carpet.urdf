@@ -1,0 +1,234 @@
+<!-- Copyright (c) 2026 Intel Corporation -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
+<robot name="floor" xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <!-- =================================================================== -->
+  <!-- Each visual mesh lives in its own link so that both MuJoCo and      -->
+  <!-- PyBullet can assign independent materials (texture, Kd colour).     -->
+  <!-- PyBullet's changeVisualShape() affects ALL shapes on a link, so     -->
+  <!-- one-visual-per-link is the only way to get per-mesh textures.       -->
+  <!-- =================================================================== -->
+
+  <!-- Base link: collision shapes + inertial (visual in child links).   -->
+  <!-- A tiny invisible sphere prevents PyBullet from auto-creating     -->
+  <!-- visual shapes for the collision boxes.                            -->
+  <link name="floor_link">
+
+    <!-- Invisible visual to suppress auto-generated collision visuals -->
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <sphere radius="0.001"/>
+      </geometry>
+      <material name="invisible">
+        <color rgba="0 0 0 0"/>
+      </material>
+    </visual>
+
+    <!-- Collision boxes decomposed from the visual mesh components.     -->
+    <!-- The OBJ mesh has 12 connected parts: 1 ground slab, 3 main     -->
+    <!-- walls (back, front, left L-shape), 2 left-wall pillars, and    -->
+    <!-- 6 back-wall window panels.                                     -->
+
+    <!-- Ground slab (5 m × 5 m × 0.02 m) -->
+    <collision>
+      <origin rpy="0 0 0" xyz="1.7382 0.1620 0.0433"/>
+      <geometry>
+        <box size="5.0000 5.0000 0.0200"/>
+      </geometry>
+    </collision>
+
+    <!-- Back wall (long wall at Y ≈ -1.08) -->
+    <collision>
+      <origin rpy="0 0 0" xyz="1.6138 -1.0793 1.0600"/>
+      <geometry>
+        <box size="4.2886 0.0200 2.1000"/>
+      </geometry>
+    </collision>
+
+    <!-- Front wall (long wall at Y ≈ 1.69) -->
+    <collision>
+      <origin rpy="0 0 0" xyz="1.6696 1.6897 1.0600"/>
+      <geometry>
+        <box size="3.6000 0.0200 2.1000"/>
+      </geometry>
+    </collision>
+
+    <!-- Left wall – main segment along Y (thin wall at X ≈ -0.53) -->
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.5304 -0.0019 1.0600"/>
+      <geometry>
+        <box size="0.0200 2.1897 2.1000"/>
+      </geometry>
+    </collision>
+
+    <!-- Left wall – cross segment connecting to return (at Y ≈ 1.10) -->
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.3154 1.1030 1.0600"/>
+      <geometry>
+        <box size="0.4100 0.0100 2.1000"/>
+      </geometry>
+    </collision>
+
+    <!-- Left wall – return segment toward front wall (at X ≈ -0.12) -->
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.1154 1.3967 1.0600"/>
+      <geometry>
+        <box size="0.0100 0.5773 2.1000"/>
+      </geometry>
+    </collision>
+
+    <!-- Left-wall pillar – upper (window frame) -->
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.4962 0.7428 1.3074"/>
+      <geometry>
+        <box size="0.0500 0.6575 1.2529"/>
+      </geometry>
+    </collision>
+
+    <!-- Left-wall pillar – lower (window frame) -->
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.4962 -0.7020 1.3074"/>
+      <geometry>
+        <box size="0.0500 0.6575 1.2529"/>
+      </geometry>
+    </collision>
+
+    <!-- Back-wall window panel 1 -->
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.1374 -1.0417 1.3074"/>
+      <geometry>
+        <box size="0.6575 0.0500 1.2529"/>
+      </geometry>
+    </collision>
+
+    <!-- Back-wall window panel 2 -->
+    <collision>
+      <origin rpy="0 0 0" xyz="0.5629 -1.0417 1.3074"/>
+      <geometry>
+        <box size="0.6575 0.0500 1.2529"/>
+      </geometry>
+    </collision>
+
+    <!-- Back-wall window panel 3 -->
+    <collision>
+      <origin rpy="0 0 0" xyz="1.2632 -1.0417 1.3074"/>
+      <geometry>
+        <box size="0.6575 0.0500 1.2529"/>
+      </geometry>
+    </collision>
+
+    <!-- Back-wall window panel 4 -->
+    <collision>
+      <origin rpy="0 0 0" xyz="1.9636 -1.0417 1.3074"/>
+      <geometry>
+        <box size="0.6575 0.0500 1.2529"/>
+      </geometry>
+    </collision>
+
+    <!-- Back-wall window panel 5 -->
+    <collision>
+      <origin rpy="0 0 0" xyz="2.6639 -1.0417 1.3074"/>
+      <geometry>
+        <box size="0.6575 0.0500 1.2529"/>
+      </geometry>
+    </collision>
+
+    <!-- Back-wall window panel 6 -->
+    <collision>
+      <origin rpy="0 0 0" xyz="3.3643 -1.0417 1.3074"/>
+      <geometry>
+        <box size="0.6575 0.0500 1.2529"/>
+      </geometry>
+    </collision>
+
+    <inertial>
+        <mass value="1000.0" />
+        <origin xyz="0 0 0" />
+        <inertia ixx="1.0" ixy="0.0" ixz="0.0" iyy="1.0" iyz="0.0" izz="1.0" />
+    </inertial>
+
+  </link>
+
+  <!-- ========================= Visual links ========================== -->
+  <!-- Each visual link has zero-mass inertial to suppress PyBullet       -->
+  <!-- "No inertial data" warnings (fixed joints don't need real mass).   -->
+
+  <!-- Floor (textured carpet — map_Kd carpet texture) -->
+  <link name="floor_visual">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="rpp_customer_lab_floor.obj"/>
+      </geometry>
+    </visual>
+    <inertial>
+      <mass value="0.0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+  </link>
+  <joint name="floor_visual_joint" type="fixed">
+    <parent link="floor_link"/>
+    <child link="floor_visual"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Walls / baseboards (brick-red Kd 0.558 0.084 0.019) -->
+  <link name="walls_visual">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="rpp_customer_lab_walls.obj"/>
+      </geometry>
+    </visual>
+    <inertial>
+      <mass value="0.0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+  </link>
+  <joint name="walls_visual_joint" type="fixed">
+    <parent link="floor_link"/>
+    <child link="walls_visual"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Window panels (near-black Kd 0.006) -->
+  <link name="panels_visual">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="rpp_customer_lab_panels.obj"/>
+      </geometry>
+    </visual>
+    <inertial>
+      <mass value="0.0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+  </link>
+  <joint name="panels_visual_joint" type="fixed">
+    <parent link="floor_link"/>
+    <child link="panels_visual"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Trim / pillars (dark Kd 0.044 0.041 0.025) -->
+  <link name="trim_visual">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="rpp_customer_lab_trim.obj"/>
+      </geometry>
+    </visual>
+    <inertial>
+      <mass value="0.0"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+  </link>
+  <joint name="trim_visual_joint" type="fixed">
+    <parent link="floor_link"/>
+    <child link="trim_visual"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+</robot>

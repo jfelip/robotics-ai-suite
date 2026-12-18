@@ -1,0 +1,93 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+#
+# Panda UMI reference configuration of the manipulation coordinator. The node
+# reads these parameters once at startup, except the request parameters at the
+# end, which the operator panel changes while it runs.
+manipulation_coordinator:
+  ros__parameters:
+    # Catalog and scene. Empty paths use the installed package configuration.
+    catalog_path: ''
+    placement_areas_config: ''
+    end_effector_profile: panda_umi
+    base_frame: panda_umi_fr3_link0
+    end_effector_frame: panda_umi_panda_gripper
+    home_pose_position: [0.307, 0.001, 0.376]
+    home_pose_orientation: [-0.70709546, -0.00400054, 0.70709546, -0.00400054]
+
+    # Inputs and outputs.
+    semantic_tracks_topic: /multiview_semantic_surflet_fusion/tracks
+    action_chunk_topic: /action_chunk
+    action_chunk_ready_topic: /action_chunk_executor/ready
+    action_chunk_prepare_service: /action_chunk_executor/prepare
+    gripper_state_topic: /panda_umi/franka_gripper/state
+    diff_ik_state_topic: /panda_umi/arm_ik_state
+    velocity_shaping_state_topic: /panda_umi/arm_forward_velocity_controller/state
+    ik_esdf_enable_service: /panda_umi/arm_ik_esdf_enable
+    external_wrench_topic: /panda_umi/franka_robot_state_broadcaster/external_wrench_in_stiffness_frame
+    primitive_state_topic: /manipulation_coordinator/primitive_state
+    perceived_markers_topic: /manipulation_coordinator/perceived_objects/markers
+    end_effector_pose_topic: /manipulation_coordinator/end_effector_pose
+    motion_error_topic: /manipulation_coordinator/motion_error
+    zeroed_wrench_topic: /manipulation_coordinator/zeroed_wrench
+
+    # Operation timing and grasp display.
+    tick_rate_hz: 15.0
+    timeout_sec: 20.0
+    detection_timeout_sec: 8.0
+    grasp_settle_time_sec: 1.0
+    display_grasp_translation_weight: 1.0
+    display_grasp_rotation_weight: 0.25
+
+    # Action-chunk motion. motion_profile: s_profile (quintic horizon) or pd
+    # (jerk-limited PID velocity).
+    action_chunk_length: 15
+    action_chunk_rate_hz: 15.0
+    action_chunk_motion_profile: s_profile
+    action_chunk_max_linear_speed_mps: 0.3
+    action_chunk_max_angular_speed_rps: 0.5
+    action_chunk_gripper_settle_time_sec: 0.5
+    action_chunk_gripper_quantization_m: 0.01
+    action_chunk_stop_ramp_time_sec: 0.1
+    action_chunk_max_tf_age_sec: 0.1
+    action_chunk_pd_linear_proportional_gain: 1.5
+    action_chunk_pd_angular_proportional_gain: 1.0
+    action_chunk_pd_linear_derivative_gain: 0.1
+    action_chunk_pd_angular_derivative_gain: 0.01
+    action_chunk_pd_linear_integral_gain: 0.03
+    action_chunk_pd_angular_integral_gain: 0.006
+    action_chunk_pd_derivative_filter_time_constant_sec: 0.03
+    action_chunk_pd_integral_limit_linear_mps: 0.03
+    action_chunk_pd_integral_limit_angular_rps: 0.03
+
+    # Completion tolerances of each motion phase (m, rad).
+    arm_position_tolerance_m: 0.01
+    arm_xy_position_tolerance_m: 0.003
+    arm_rotation_tolerance_rad: 0.02
+    pick_position_tolerance_m: 0.01
+    pick_xy_position_tolerance_m: 0.002
+    pick_rotation_tolerance_rad: 0.1
+    lift_distance_m: 0.20
+    lift_position_tolerance_m: 0.08
+    lift_xy_position_tolerance_m: 0.08
+    lift_rotation_tolerance_rad: 0.2
+    place_position_tolerance_m: 0.03
+    place_xy_position_tolerance_m: 0.03
+    place_rotation_tolerance_rad: 0.15
+    placement_transport_position_tolerance_m: 0.3
+    placement_transport_xy_tolerance_m: 0.3
+    placement_transport_rotation_tolerance_rad: 0.5
+
+    # Force-torque placement: stop the approach and release on contact.
+    force_torque_enabled: true
+    force_torque_startup_tare_samples: 5
+    force_feedback_timeout_sec: 0.2
+    force_filter_time_constant_sec: 0.03
+    placement_force_threshold_n: 9.0
+    placement_approach_speed_scale: 0.2
+    placement_release_dwell_time_sec: 0.5
+
+    # Request parameters, also set by the operator panel.
+    velocity_multiplier: 1.0
+    display_grasp_count: 3
+    robot_reach_xy_m: 0.75

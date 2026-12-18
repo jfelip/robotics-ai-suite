@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<!-- Copyright (c) 2026 Intel Corporation -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>online_camera_calibration</name>
+  <version>0.1.0</version>
+  <description>Online extrinsic calibration of one or more cameras against fixed AprilTags: calibrates until the fused tag poses are stable, publishes the camera transforms, then monitors them and recalibrates a camera that moves.</description>
+  <maintainer email="david.i.gonzalez.aguirre@intel.com">David I. Gonzalez Aguirre</maintainer>
+  <license>Apache-2.0</license>
+  <author email="david.i.gonzalez.aguirre@intel.com">David I. Gonzalez Aguirre</author>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>apriltag</depend>
+  <depend>eigen</depend>
+  <depend>libopencv-dev</depend>
+  <depend>yaml_cpp_vendor</depend>
+  <depend>rclcpp</depend>
+  <depend>rpp_camera_msgs</depend>
+  <depend>rpp_camera_shm</depend>
+  <depend>image_transport</depend>
+  <depend>diagnostic_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>tf2</depend>
+  <depend>tf2_msgs</depend>
+  <depend>tf2_ros</depend>
+  <depend>visualization_msgs</depend>
+
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

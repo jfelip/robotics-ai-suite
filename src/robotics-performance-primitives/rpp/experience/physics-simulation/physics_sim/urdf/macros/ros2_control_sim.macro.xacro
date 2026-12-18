@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<!-- Copyright (c) 2026 Intel Corporation -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
+
+<robot name="hr-imitiation" xmlns:xacro="http://wiki.ros.org/xacro">
+    <xacro:macro name="simulated_joint_interface" params="joint_name">
+        <joint name="${joint_name}">
+            <command_interface name="position" />
+            <command_interface name="velocity" />
+            <command_interface name="effort" />
+            <state_interface name="position" />
+            <state_interface name="velocity" />
+            <state_interface name="effort" />
+        </joint>
+    </xacro:macro>
+
+    <xacro:macro name="loop" params="items:=^">
+        <!--    This 'for each loop' solution to process a list of inputs was adapted from:    -->
+        <!--
+        https://robotics.stackexchange.com/questions/27111/creating-n-links-using-a-for-loop-in-xacro-->
+        <xacro:if value="${len(items)}">
+            <xacro:property name="item" value="${items.pop(0)}" />
+            <xacro:simulated_joint_interface joint_name="${prefix}${item}" />
+            <xacro:loop />
+        </xacro:if>
+    </xacro:macro>
+
+    <xacro:macro
+        name="ros2_control_topic_based_controller"
+        params="prefix name joint_names joint_state_topic joint_pos_cmd_topic joint_vel_cmd_topic joint_eff_cmd_topic state_timeout_sec:=0.5 sensor_name:=none sensor_wrench_topic:=none">
+
+        <ros2_control name="${name}" type="system">
+            <hardware>
+                <plugin>physics_sim/TopicBasedHardwareInterface</plugin>
+                <param name="type">physics_sim/TopicBasedHardwareInterface</param>
+                <param name="joint_state_topic">${joint_state_topic}</param>
+                <param name="joint_pos_cmd_topic">${joint_pos_cmd_topic}</param>
+                <param name="joint_vel_cmd_topic">${joint_vel_cmd_topic}</param>
+                <param name="joint_eff_cmd_topic">${joint_eff_cmd_topic}</param>
+                <param name="state_timeout_sec">${state_timeout_sec}</param>
+            </hardware>
+
+            <!-- Define joint controller interfaces -->
+            <xacro:loop items="${joint_names}" />
+
+            <xacro:if value="${sensor_name != 'none'}">
+                <sensor name="${sensor_name}">
+                    <param name="wrench_topic">${sensor_wrench_topic}</param>
+                    <state_interface name="force.x" />
+                    <state_interface name="force.y" />
+                    <state_interface name="force.z" />
+                    <state_interface name="torque.x" />
+                    <state_interface name="torque.y" />
+                    <state_interface name="torque.z" />
+                </sensor>
+            </xacro:if>
+        </ros2_control>
+    </xacro:macro>
+
+    <xacro:macro 
+        name="ros2_control_group_topic_based_controller" params="sim_prefix prefix robot_name group_name joint_names sensor_name:=none sensor_wrench_topic:=none">
+        <xacro:if value="${not sim_prefix}">
+            <xacro:ros2_control_topic_based_controller
+                name="${robot_name}_${group_name}_controller"
+                prefix="${prefix}"
+                joint_names="${joint_names}"
+                joint_state_topic="/${robot_name}/${group_name}/joint_states"
+                joint_pos_cmd_topic="/${robot_name}/${group_name}/joint_pos_cmd"
+                joint_vel_cmd_topic="/${robot_name}/${group_name}/joint_vel_cmd"
+                joint_eff_cmd_topic="/${robot_name}/${group_name}/joint_eff_cmd"
+                sensor_name="${sensor_name}"
+                sensor_wrench_topic="${sensor_wrench_topic}" />
+        </xacro:if>
+        <xacro:if value="${len(sim_prefix) > 0}">
+            <xacro:ros2_control_topic_based_controller
+                name="${robot_name}_${group_name}_controller"
+                prefix="${prefix}"
+                joint_names="${joint_names}"
+                joint_state_topic="/${sim_prefix}/${robot_name}/${group_name}/joint_states"
+                joint_pos_cmd_topic="/${sim_prefix}/${robot_name}/${group_name}/joint_pos_cmd"
+                joint_vel_cmd_topic="/${sim_prefix}/${robot_name}/${group_name}/joint_vel_cmd"
+                joint_eff_cmd_topic="/${sim_prefix}/${robot_name}/${group_name}/joint_eff_cmd"
+                sensor_name="${sensor_name}"
+                sensor_wrench_topic="${sensor_wrench_topic}" />
+        </xacro:if>
+    </xacro:macro>
+
+</robot>

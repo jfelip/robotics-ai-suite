@@ -1,0 +1,142 @@
+<?xml version="1.0"?>
+<!-- Copyright (c) 2026 Intel Corporation -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="panda_umi_end_effector">
+
+    <xacro:include filename="panda_umi_camera.xacro" />
+
+    <xacro:macro name="panda_umi_end_effector"
+                 params="flange_link wrist_link prefix:='' is_simulation:='false'">
+        <xacro:property name="mesh_base" value="package://panda_umi_description/meshes" />
+
+        <!-- The gripper meshes keep their own MTL colours: a URDF material here would paint
+             the soft fingers and the hand base flat grey in RViz. -->
+
+        <link name="${prefix}panda_gripper_base">
+            <visual>
+                <origin rpy="0 0 0" xyz="0 0 0" />
+                <geometry><mesh filename="${mesh_base}/panda_gripper_base.obj" /></geometry>
+            </visual>
+            <collision>
+                <origin rpy="0 0 0" xyz="0 0 0" />
+                <geometry><mesh filename="${mesh_base}/panda_gripper_base_col.obj" /></geometry>
+            </collision>
+            <inertial>
+                <origin rpy="0 0 0" xyz="0 0 0" />
+                <mass value="0.05" />
+                <inertia ixx="0.0001" ixy="0.0" ixz="0.0" iyy="0.0001" iyz="0.0" izz="0.0001" />
+            </inertial>
+        </link>
+
+        <link name="${prefix}ft_frame" />
+
+        <joint name="${prefix}ft_sensor_joint" type="fixed">
+            <parent link="${wrist_link}" />
+            <child link="${prefix}ft_frame" />
+            <origin rpy="0 0 0" xyz="0 0 0" />
+        </joint>
+
+        <joint name="${prefix}panda_gripper_joint" type="fixed">
+            <parent link="${flange_link}" />
+            <child link="${prefix}panda_gripper_base" />
+            <origin rpy="0 0 -0.7853981633974483" xyz="0 0 0" />
+        </joint>
+
+        <xacro:panda_umi_camera
+            parent_link="${prefix}panda_gripper_base"
+            prefix="${prefix}"
+            is_simulation="${is_simulation}" />
+
+        <link name="${prefix}panda_gripper">
+            <inertial>
+                <mass value="0.0075" />
+                <inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001" />
+            </inertial>
+        </link>
+
+        <joint name="${prefix}panda_gripper_ee_joint" type="fixed">
+            <parent link="${prefix}panda_gripper_base" />
+            <child link="${prefix}panda_gripper" />
+            <origin rpy="0 -1.5707963267948966 0" xyz="0 0 0.214137" />
+        </joint>
+
+        <link name="${prefix}panda_umi_gripper_left_finger">
+            <contact>
+                <friction_anchor />
+                <stiffness value="30000.0" />
+                <damping value="1000.0" />
+                <spinning_friction value="0.1" />
+                <lateral_friction value="1.0" />
+            </contact>
+            <visual>
+                <origin rpy="0 0 0" xyz="0 0 0" />
+                <geometry><mesh filename="${mesh_base}/umi_gripper_finger.obj" /></geometry>
+            </visual>
+            <collision>
+                <origin rpy="1.57 0 0" xyz="0 0 0" />
+                <geometry><mesh filename="${mesh_base}/umi_gripper_finger_col.obj" /></geometry>
+            </collision>
+            <inertial>
+                <origin rpy="0 0 0" xyz="0 0 0" />
+                <mass value="0.05" />
+                <inertia ixx="0.0001" ixy="0.0" ixz="0.0" iyy="0.0001" iyz="0.0" izz="0.0001" />
+            </inertial>
+        </link>
+
+        <joint name="${prefix}fr3_finger_joint1" type="prismatic">
+            <parent link="${prefix}panda_gripper_base" />
+            <child link="${prefix}panda_umi_gripper_left_finger" />
+            <origin rpy="0 -1.57 0" xyz="0 -0.016 0.07" />
+            <axis xyz="0 -1 0" />
+            <limit effort="10" lower="0.0" upper="0.04" velocity="1.1" />
+        </joint>
+
+        <link name="${prefix}left_fingertip" />
+
+        <joint name="${prefix}left_fingertip_joint" type="fixed">
+            <parent link="${prefix}panda_umi_gripper_left_finger" />
+            <child link="${prefix}left_fingertip" />
+            <origin rpy="0 0 0" xyz="0.144137 0.011431 -0.000088" />
+        </joint>
+
+        <link name="${prefix}panda_umi_gripper_right_finger">
+            <contact>
+                <friction_anchor />
+                <stiffness value="30000.0" />
+                <damping value="1000.0" />
+                <spinning_friction value="0.1" />
+                <lateral_friction value="1.0" />
+            </contact>
+            <visual>
+                <origin rpy="0 0 3.14159" xyz="0 0 0" />
+                <geometry><mesh filename="${mesh_base}/umi_gripper_finger.obj" /></geometry>
+            </visual>
+            <collision>
+                <origin rpy="1.5707 0 3.14159" xyz="0 0 0" />
+                <geometry><mesh filename="${mesh_base}/umi_gripper_finger_col.obj" /></geometry>
+            </collision>
+            <inertial>
+                <origin rpy="0 0 0" xyz="0 0 0" />
+                <mass value="0.05" />
+                <inertia ixx="0.0001" ixy="0.0" ixz="0.0" iyy="0.0001" iyz="0.0" izz="0.0001" />
+            </inertial>
+        </link>
+
+        <joint name="${prefix}fr3_finger_joint2" type="prismatic">
+            <parent link="${prefix}panda_gripper_base" />
+            <child link="${prefix}panda_umi_gripper_right_finger" />
+            <origin rpy="0 1.57 0" xyz="0 0.016 0.07" />
+            <axis xyz="0 1 0" />
+            <limit effort="10" lower="0.0" upper="0.04" velocity="1.1" />
+            <mimic joint="${prefix}fr3_finger_joint1" multiplier="1" offset="0" />
+        </joint>
+
+        <link name="${prefix}right_fingertip" />
+
+        <joint name="${prefix}right_fingertip_joint" type="fixed">
+            <parent link="${prefix}panda_umi_gripper_right_finger" />
+            <child link="${prefix}right_fingertip" />
+            <origin rpy="0 3.141592653589793 0" xyz="-0.144137 -0.011431 -0.000088" />
+        </joint>
+    </xacro:macro>
+</robot>

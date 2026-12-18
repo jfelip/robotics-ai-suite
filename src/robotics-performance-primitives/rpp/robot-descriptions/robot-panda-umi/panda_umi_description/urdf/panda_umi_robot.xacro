@@ -1,0 +1,367 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="panda_umi_robot">
+
+    <!-- ============================================================= -->
+    <!--  Panda 7-DOF arm + UMI gripper macro                         -->
+    <!--  Parameters:                                                   -->
+    <!--    connected_to  : parent link to attach the robot base to     -->
+    <!--    prefix        : joint/link name prefix                      -->
+    <!--    xyz / rpy     : base placement relative to connected_to     -->
+    <!--    is_simulation : publish camera frame tree from URDF only    -->
+    <!--                    when running in simulation                  -->
+    <!-- ============================================================= -->
+    <xacro:macro name="panda_umi_robot" params="connected_to:='' prefix:='' xyz:='0 0 0' rpy:='0 0 0' is_simulation:='false'">
+
+        <xacro:property name="mesh_base" value="package://panda_umi_description/meshes" />
+
+        <!-- ======================== -->
+        <!--        MATERIALS         -->
+        <!-- ======================== -->
+        <material name="umi_base_material">
+            <color rgba="0.8 0.8 0.8 1" />
+        </material>
+        <material name="umi_finger_material">
+            <color rgba="0.8 0.8 0.8 1" />
+        </material>
+
+        <!-- ======================== -->
+        <!--         BASE             -->
+        <!-- ======================== -->
+        <link name="${prefix}panda_base_link">
+            <inertial>
+                <mass value="0.0075" />
+                <inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001" />
+            </inertial>
+        </link>
+
+        <xacro:unless value="${connected_to == ''}">
+            <joint name="${prefix}panda_base_joint" type="fixed">
+                <parent link="${connected_to}" />
+                <child link="${prefix}panda_base_link" />
+                <origin xyz="${xyz}" rpy="${rpy}" />
+            </joint>
+        </xacro:unless>
+
+        <!-- ======================== -->
+        <!--     PANDA ARM LINKS      -->
+        <!-- ======================== -->
+
+        <!-- Link 0 -->
+        <link name="${prefix}fr3_link0">
+            <inertial>
+                <origin rpy="0 0 0" xyz="-0.041018 -0.00014 0.049974" />
+                <mass value="0.629769" />
+                <inertia ixx="0.00315" ixy="8.2904E-07" ixz="0.00015" iyy="0.00388" iyz="8.2299E-06" izz="0.004285" />
+            </inertial>
+            <visual>
+                <geometry><mesh filename="${mesh_base}/panda/link0.obj" /></geometry>
+            </visual>
+            <collision>
+                <geometry><mesh filename="${mesh_base}/panda/link0_col.obj" /></geometry>
+            </collision>
+        </link>
+
+        <joint name="${prefix}fr3_base_joint" type="fixed">
+            <parent link="${prefix}panda_base_link" />
+            <child link="${prefix}fr3_link0" />
+            <origin rpy="0 0 0" xyz="0 0 0" />
+        </joint>
+
+        <!-- Link 1 -->
+        <link name="${prefix}fr3_link1">
+            <inertial>
+                <origin rpy="0 0 0" xyz="0.003875 0.002081 -0.04762" />
+                <mass value="4.970684" />
+                <inertia ixx="0.70337" ixy="-0.00013900" ixz="0.0067720" iyy="0.70661" iyz="0.019169" izz="0.0091170" />
+            </inertial>
+            <visual>
+                <geometry><mesh filename="${mesh_base}/panda/link1.obj" /></geometry>
+            </visual>
+            <collision>
+                <geometry><mesh filename="${mesh_base}/panda/link1_col_1.obj" /></geometry>
+            </collision>
+            <collision>
+                <geometry><mesh filename="${mesh_base}/panda/link1_col_2.obj" /></geometry>
+            </collision>
+        </link>
+
+        <joint name="${prefix}fr3_joint1" type="revolute">
+            <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-2.8973" soft_upper_limit="2.8973" />
+            <origin rpy="0 0 0" xyz="0 0 0.333" />
+            <parent link="${prefix}fr3_link0" />
+            <child link="${prefix}fr3_link1" />
+            <axis xyz="0 0 1" />
+            <limit effort="87" lower="-2.8973" upper="2.8973" velocity="2.1750" />
+            <dynamics damping="0.003" friction="0.0" />
+        </joint>
+
+        <!-- Link 2 -->
+        <link name="${prefix}fr3_link2">
+            <inertial>
+                <origin rpy="0 0 0" xyz="-0.003141 -0.02872 0.003495" />
+                <mass value="0.646926" />
+                <inertia ixx="0.0079620" ixy="-3.9250e-3" ixz="1.0254e-02" iyy="2.8110e-02" iyz="7.0400e-04" izz="2.5995e-02" />
+            </inertial>
+            <visual>
+                <geometry><mesh filename="${mesh_base}/panda/link2.obj" /></geometry>
+            </visual>
+            <collision>
+                <geometry><mesh filename="${mesh_base}/panda/link2_col_1.obj" /></geometry>
+            </collision>
+            <collision>
+                <geometry><mesh filename="${mesh_base}/panda/link2_col_2.obj" /></geometry>
+            </collision>
+        </link>
+
+        <joint name="${prefix}fr3_joint2" type="revolute">
+            <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-1.7628" soft_upper_limit="1.7628" />
+            <origin rpy="-1.5707963267948966 0 0" xyz="0 0 0" />
+            <parent link="${prefix}fr3_link1" />
+            <child link="${prefix}fr3_link2" />
+            <axis xyz="0 0 1" />
+            <limit effort="87" lower="-1.7628" upper="1.7628" velocity="2.1750" />
+            <dynamics damping="0.003" friction="0.0" />
+        </joint>
+
+        <!-- Link 3 -->
+        <link name="${prefix}fr3_link3">
+            <inertial>
+                <origin rpy="0 0 0" xyz="2.7518e-02 3.9252e-02 -6.6502e-02" />
+                <mass value="3.228604" />
+                <inertia ixx="3.7242e-02" ixy="-4.7610e-03" ixz="-1.1396e-02" iyy="3.6155e-02" iyz="-1.2805e-02" izz="1.0830e-02" />
+            </inertial>
+            <visual>
+                <geometry><mesh filename="${mesh_base}/panda/link3.obj" /></geometry>
+            </visual>
+            <collision>
+                <geometry><mesh filename="${mesh_base}/panda/link3_col_1.obj" /></geometry>
+            </collision>
+            <collision>
+                <geometry><mesh filename="${mesh_base}/panda/link3_col_2.obj" /></geometry>
+            </collision>
+            <collision>
+                <geometry><mesh filename="${mesh_base}/panda/link3_col_3.obj" /></geometry>
+            </collision>
+        </link>
+
+        <joint name="${prefix}fr3_joint3" type="revolute">
+            <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-2.8973" soft_upper_limit="2.8973" />
+            <origin rpy="1.5707963267948966 0 0" xyz="0 -0.316 0" />
+            <parent link="${prefix}fr3_link2" />
+            <child link="${prefix}fr3_link3" />
+            <axis xyz="0 0 1" />
+            <limit effort="87" lower="-2.8973" upper="2.8973" velocity="2.1750" />
+            <dynamics damping="0.003" friction="0.0" />
+        </joint>
+
+        <!-- Link 4 -->
+        <link name="${prefix}fr3_link4">
+            <inertial>
+                <origin rpy="0 0 0" xyz="-5.317e-02 1.04419e-01 2.7454e-02" />
+                <mass value="3.587895" />
+                <inertia ixx="2.5853e-02" ixy="7.7960e-03" ixz="-1.3320e-03" iyy="1.9552e-02" iyz="8.6410e-03" izz="2.8323e-02" />
+            </inertial>
+            <visual>
+                <geometry><mesh filename="${mesh_base}/panda/link4.obj" /></geometry>
+            </visual>
+            <collision>
+                <geometry><mesh filename="${mesh_base}/panda/link4_col_1.obj" /></geometry>
+            </collision>
+            <collision>
+                <geometry><mesh filename="${mesh_base}/panda/link4_col_2.obj" /></geometry>
+            </collision>
+            <collision>
+                <geometry><mesh filename="${mesh_base}/panda/link4_col_3.obj" /></geometry>
+            </collision>
+        </link>
+
+        <joint name="${prefix}fr3_joint4" type="revolute">
+            <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-3.0718" soft_upper_limit="-0.0698" />
+            <origin rpy="1.5707963267948966 0 0" xyz="0.0825 0 0" />
+            <parent link="${prefix}fr3_link3" />
+            <child link="${prefix}fr3_link4" />
+            <axis xyz="0 0 1" />
+            <limit effort="87" lower="-3.0718" upper="-0.01" velocity="2.1750" />
+            <dynamics damping="0.003" friction="0.0" />
+        </joint>
+
+        <!-- Link 5 -->
+        <link name="${prefix}fr3_link5">
+            <inertial>
+                <origin rpy="0 0 0" xyz="-1.1953e-02 4.1065e-02 -3.8437e-02" />
+                <mass value="1.225946" />
+                <inertia ixx="3.5549e-02" ixy="-2.1170e-03" ixz="-4.0370e-03" iyy="2.9474e-02" iyz="2.2900e-04" izz="8.6270e-03" />
+            </inertial>
+            <visual>
+                <geometry><mesh filename="${mesh_base}/panda/link5.obj" /></geometry>
+            </visual>
+            <collision>
+                <geometry><mesh filename="${mesh_base}/panda/link5_col_1.obj" /></geometry>
+            </collision>
+            <collision>
+                <geometry><mesh filename="${mesh_base}/panda/link5_col_2.obj" /></geometry>
+            </collision>
+            <collision>
+                <geometry><mesh filename="${mesh_base}/panda/link5_col_3.obj" /></geometry>
+            </collision>
+            <collision>
+                <geometry><mesh filename="${mesh_base}/panda/link5_col_4.obj" /></geometry>
+            </collision>
+        </link>
+
+        <joint name="${prefix}fr3_joint5" type="revolute">
+            <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-2.8973" soft_upper_limit="2.8973" />
+            <origin rpy="-1.5707963267948966 0 0" xyz="-0.0825 0.384 0" />
+            <parent link="${prefix}fr3_link4" />
+            <child link="${prefix}fr3_link5" />
+            <axis xyz="0 0 1" />
+            <limit effort="12" lower="-2.8973" upper="2.8973" velocity="2.6100" />
+            <dynamics damping="0.003" friction="0.0" />
+        </joint>
+
+        <!-- Link 6 -->
+        <link name="${prefix}fr3_link6">
+            <inertial>
+                <origin rpy="0 0 0" xyz="6.0149e-02 -1.4117e-02 -1.0517e-02" />
+                <mass value="1.666555" />
+                <inertia ixx="1.9640e-03" ixy="1.0900e-04" ixz="-1.1580e-03" iyy="4.3540e-03" iyz="3.4100e-04" izz="5.4330e-03" />
+            </inertial>
+            <visual>
+                <geometry><mesh filename="${mesh_base}/panda/link6.obj" /></geometry>
+            </visual>
+            <collision>
+                <geometry><mesh filename="${mesh_base}/panda/link6_col.obj" /></geometry>
+            </collision>
+        </link>
+
+        <joint name="${prefix}fr3_joint6" type="revolute">
+            <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-0.0175" soft_upper_limit="3.7525" />
+            <origin rpy="1.5707963267948966 0 0" xyz="0 0 0" />
+            <parent link="${prefix}fr3_link5" />
+            <child link="${prefix}fr3_link6" />
+            <axis xyz="0 0 1" />
+            <limit effort="12" lower="-0.0175" upper="3.7525" velocity="2.6100" />
+            <dynamics damping="0.003" friction="0.0" />
+        </joint>
+
+        <!-- Link 7 -->
+        <link name="${prefix}fr3_link7">
+            <inertial>
+                <origin rpy="0 0 0" xyz="1.0517e-02 -4.252e-03 6.1597e-02" />
+                <mass value="7.35522e-01" />
+                <inertia ixx="1.2516e-02" ixy="-4.2800e-04" ixz="-1.1960e-03" iyy="1.0027e-02" iyz="-7.4100e-04" izz="4.8150e-03" />
+            </inertial>
+            <visual>
+                <geometry><mesh filename="${mesh_base}/panda/link7.obj" /></geometry>
+            </visual>
+            <collision>
+                <geometry><mesh filename="${mesh_base}/panda/link7_col.obj" /></geometry>
+            </collision>
+        </link>
+
+        <joint name="${prefix}fr3_joint7" type="revolute">
+            <safety_controller k_position="100.0" k_velocity="40.0" soft_lower_limit="-2.8973" soft_upper_limit="2.8973" />
+            <origin rpy="1.5707963267948966 0 0" xyz="0.088 0 0" />
+            <parent link="${prefix}fr3_link6" />
+            <child link="${prefix}fr3_link7" />
+            <axis xyz="0 0 1" />
+            <limit effort="12" lower="-2.8973" upper="2.8973" velocity="2.6100" />
+            <dynamics damping="0.003" friction="0.0" />
+        </joint>
+
+        <!-- Fixed flange frame from the canonical FR3 kinematic tree. -->
+        <link name="${prefix}fr3_link8" />
+
+        <joint name="${prefix}fr3_joint8" type="fixed">
+            <origin rpy="0 0 0" xyz="0 0 0.107" />
+            <parent link="${prefix}fr3_link7" />
+            <child link="${prefix}fr3_link8" />
+        </joint>
+
+        <!-- ======================== -->
+        <!--     TRANSMISSIONS        -->
+        <!-- ======================== -->
+        <xacro:macro name="panda_transmission" params="joint_name">
+            <transmission name="${joint_name}_transmission">
+                <type>transmission_interface/SimpleTransmission</type>
+                <joint name="${joint_name}">
+                    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+                </joint>
+                <actuator name="${joint_name}_motor">
+                    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+                </actuator>
+            </transmission>
+        </xacro:macro>
+
+        <xacro:panda_transmission joint_name="${prefix}fr3_joint1" />
+        <xacro:panda_transmission joint_name="${prefix}fr3_joint2" />
+        <xacro:panda_transmission joint_name="${prefix}fr3_joint3" />
+        <xacro:panda_transmission joint_name="${prefix}fr3_joint4" />
+        <xacro:panda_transmission joint_name="${prefix}fr3_joint5" />
+        <xacro:panda_transmission joint_name="${prefix}fr3_joint6" />
+        <xacro:panda_transmission joint_name="${prefix}fr3_joint7" />
+
+        <!-- ======================== -->
+        <!--   CALIBRATION BOLTS      -->
+        <!-- ======================== -->
+        <link name="${prefix}panda_calibration_bolt_1" />
+        <link name="${prefix}panda_calibration_bolt_2" />
+        <link name="${prefix}panda_calibration_bolt_3" />
+        <link name="${prefix}panda_calibration_bolt_4" />
+
+        <joint name="${prefix}panda_calibration_bolt_1_joint" type="fixed">
+            <origin rpy="0 0 0" xyz="-0.011043 0.080229 0.0075" />
+            <parent link="${prefix}panda_base_link" />
+            <child link="${prefix}panda_calibration_bolt_1" />
+        </joint>
+        <joint name="${prefix}panda_calibration_bolt_2_joint" type="fixed">
+            <origin rpy="0 0 0" xyz="-0.138071 0.040229 0.0075" />
+            <parent link="${prefix}panda_base_link" />
+            <child link="${prefix}panda_calibration_bolt_2" />
+        </joint>
+        <joint name="${prefix}panda_calibration_bolt_3_joint" type="fixed">
+            <origin rpy="0 0 0" xyz="-0.138071 -0.040229 0.0075" />
+            <parent link="${prefix}panda_base_link" />
+            <child link="${prefix}panda_calibration_bolt_3" />
+        </joint>
+        <joint name="${prefix}panda_calibration_bolt_4_joint" type="fixed">
+            <origin rpy="0 0 0" xyz="-0.011043 -0.080229 0.0075" />
+            <parent link="${prefix}panda_base_link" />
+            <child link="${prefix}panda_calibration_bolt_4" />
+        </joint>
+
+        <!-- ======================== -->
+        <!--      SELF FILTERS        -->
+        <!-- ======================== -->
+        <link name="${prefix}panda_self_filter1" />
+        <link name="${prefix}panda_self_filter2" />
+        <link name="${prefix}panda_self_filter3" />
+
+        <joint name="${prefix}panda_self_filter_1_joint" type="fixed">
+            <origin rpy="0 0 0" xyz="0.0 0.1 0.0" />
+            <parent link="${prefix}fr3_link5" />
+            <child link="${prefix}panda_self_filter1" />
+        </joint>
+        <joint name="${prefix}panda_self_filter_2_joint" type="fixed">
+            <origin rpy="0 0 0" xyz="0.0 -0.05 -0.2" />
+            <parent link="${prefix}panda_self_filter1" />
+            <child link="${prefix}panda_self_filter2" />
+        </joint>
+        <joint name="${prefix}panda_self_filter_3_joint" type="fixed">
+            <origin rpy="0 0 0" xyz="0.0 -0.05 -0.1" />
+            <parent link="${prefix}panda_self_filter2" />
+            <child link="${prefix}panda_self_filter3" />
+        </joint>
+
+        <!-- ======================== -->
+        <!--     UMI GRIPPER          -->
+        <!-- ======================== -->
+        <xacro:include filename="panda_umi_end_effector.xacro" />
+        <xacro:panda_umi_end_effector
+            flange_link="${prefix}fr3_link8"
+            wrist_link="${prefix}fr3_link7"
+            prefix="${prefix}"
+            is_simulation="${is_simulation}" />
+
+    </xacro:macro>
+</robot>

@@ -1,0 +1,46 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+# Robot-only Panda UMI scene fragment (arm + UMI gripper + D405 wrist camera + F/T sensor).
+
+robot_name: panda_umi
+tf_prefix: panda_umi_
+bodies:
+- name: "${robot_name}"
+  urdf: "panda_umi_description/urdf/${robot_name}_sim.urdf"
+  pos: [0.0, 0.0, 0.0]
+  rot: [0.0, 0.0, 0.0, 1.0]
+  fixed: true
+  agent: true
+  joint_values: [0.0, -0.785, 0.0, -2.356, 0.0, 1.571, 0.785, 0.04, 0.04]
+  joint_groups:
+    arm: [0, 1, 2, 3, 4, 5, 6]
+    gripper: [7, 8]
+  custom_options:
+    convexify: false
+    show_collision: false
+    show_contacts: false
+    hold_initial_pose: true
+    effort_gravity_compensation: true
+    effort_command_mode: admittance
+  sensors:
+    - name: d405/d405
+      type: camera
+      frame_id: "${tf_prefix}d405_color_optical_frame"
+      description: Intel RealSense D405
+      params:
+        width: 424
+        height: 240
+        vertical_fov: 58
+        near: 0.001
+        far: 20.0
+        cx: 212
+        cy: 120
+        fx: 216.5
+        fy: 216.5
+        publish_rate: 30.0
+        supersample: 1
+    - name: ft_sensor
+      type: 6d_force_torque
+      joint: "${tf_prefix}fr3_joint7"
+      frame_id: "${tf_prefix}ft_frame"
+      topic: "/${robot_name}/franka_robot_state_broadcaster/external_wrench_in_stiffness_frame"

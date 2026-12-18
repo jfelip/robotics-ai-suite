@@ -1,0 +1,48 @@
+{
+  "license": "AGPL-3.0",
+  "schema_version": 1,
+  "sources": [
+    {
+      "bytes": 6719965,
+      "identifier": "yolo26n-seg.pt",
+      "sha256": "361fbfabab285c3237700b6bb91d7ecfa602cd945fffda8dbe1242829b71e73f",
+      "size": "n",
+      "url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n-seg.pt"
+    },
+    {
+      "bytes": 23467933,
+      "identifier": "yolo26s-seg.pt",
+      "sha256": "3da1d83e31caec96f9300eb4064f4f62882c133c7c264d63dfe61a7c197837a4",
+      "size": "s",
+      "url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26s-seg.pt"
+    },
+    {
+      "bytes": 54750385,
+      "identifier": "yolo26m-seg.pt",
+      "sha256": "16b636f04e8fb6a325b3370f22dc5e5535ff473e384f4d041fd28d788f6ee9f5",
+      "size": "m",
+      "url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26m-seg.pt"
+    },
+    {
+      "bytes": 63700037,
+      "identifier": "yolo26l-seg.pt",
+      "sha256": "636024306410afa1732692322fba57d22ea2b1c2f07613fcee131a93d7dd380c",
+      "size": "l",
+      "url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26l-seg.pt"
+    },
+    {
+      "bytes": 142129861,
+      "identifier": "yolo26x-seg.pt",
+      "sha256": "92b3de0065766a17180d6219858717dc9d03cdce8a3ca9576c97fd75aabb64f3",
+      "size": "x",
+      "url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26x-seg.pt"
+    }
+  ],
+  "toolchain": {
+    "nncf": "3.3.0",
+    "openvino": "2026.1.0-21367-63e31528c62-releases/2026/1",
+    "torch": "2.13.0+cu130",
+    "torchvision": "0.28.0+cu130",
+    "ultralytics": "8.4.9"
+  }
+}

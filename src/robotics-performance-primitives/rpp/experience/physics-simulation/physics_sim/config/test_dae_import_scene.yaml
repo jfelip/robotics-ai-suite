@@ -1,0 +1,36 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+camera:
+  pos: [ 0.0, 0.0, 0.0 ]
+  dist: 2.8
+  pitch: -29.2
+  yaw: 117.4
+
+bodies:
+  - name: "coordinate_system"
+    urdf: "physics_sim/urdf/coordinate_system_with_primitives.urdf"
+    pos: [ 0.0, 0.0, 0.0 ]
+    rot: [ 0.,0.,0.,1. ]
+    fixed: true
+    agent: false
+    joint_values: [ ]
+    joint_groups: { }
+
+  - name: "coordinate_system_mesh_obj"
+    urdf: "physics_sim/urdf/coordinate_system_with_obj_mesh.urdf"
+    pos: [ 2.0, 0.0, 0.0 ]
+    rot: [ 0.,0.,0.,1. ]
+    fixed: true
+    agent: false
+    joint_values: [ ]
+    joint_groups: { }
+
+  - name: "coordinate_system_mesh_dae"
+    urdf: "physics_sim/urdf/coordinate_system_with_dae_mesh.urdf"
+    pos: [ -2.0, 0.0, 0.0 ]
+    rot: [ 0.,0.,0.,1. ]
+    fixed: true
+    agent: false
+    joint_values: [ ]
+    joint_groups: { }

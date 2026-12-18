@@ -1,0 +1,73 @@
+# ─── RPP Workspace .gitignore ──────────────────────────────────────────
+#
+# Sparse checkout of the internal openvino_ros2 repository, fetched by the dev container's rpp-deps.
+/openvino_ros2/
+# RPP monorepo .gitignore: first-party components under rpp/ are tracked;
+# external third-party dependencies under rpp/third_party/ are imported via vcstool.
+# ───────────────────────────────────────────────────────────────────────
+
+# ── Colcon build output (generated inside the dev container) ────────
+# These never exist on the host, but are listed defensively.
+/build/
+install/
+log/
+
+# Keep RPP package and fixture paths visible when nested inside a parent repository
+# whose root .gitignore ignores unanchored `build/` or `*.manifest`.
+!/deployment/build/
+!/deployment/build/**
+!/rpp/perception/tsdf_easd_mc_cpu/tsdf_esdf_cpu/synthetic/fixtures/*.manifest
+
+# ── Third-party VCS-imported repositories ────────────────────────────
+# First-party RPP components under rpp/ are tracked directly in this monorepo.
+# Third-party upstream repositories are imported by
+# `python3 -m deployment.render.repo_manifests | vcs import rpp`.
+rpp/third_party/
+
+# ── Dev container generated files ───────────────────────────────────
+# .devcontainer/ is generated from the site file by deployment/render/devcontainer.py.
+.devcontainer/
+
+# ── Python artifacts ─────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+dist/
+.eggs/
+.pytest_cache/
+
+# ── IDE and editor files ─────────────────────────────────────────────
+.vscode/
+!.vscode/settings.json
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+.idea/
+
+# ── OS artifacts ─────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Credentials (never commit) ──────────────────────────────────────
+.env
+*.pem
+*.key
+
+# ── Logs and temporary files ───────────────────────────────────────
+mesh_conversion.log
+
+# Temporary files created by scripts or tools. These should not be committed.
+.tmp
+
+# ── Miscellaneous files to ignore ─────────────────────────────────
+copilot-instructions.md
+skills/
+pybullet_self_collision_cache/
+urdf_conversion_cache/
+GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB
+
+
+# Sites: host-specific config, bundles, models and credentials stay local
+/sites/

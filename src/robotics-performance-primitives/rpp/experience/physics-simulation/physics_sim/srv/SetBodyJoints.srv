@@ -1,0 +1,6 @@
+int8 body_id            # Target body_id
+int8[] joint_indices    # Joint indices to set
+float64[] joint_values  # Desired joint angle in radians for each joint index in joint_indices
+---
+string response_string
+float64[] joint_values

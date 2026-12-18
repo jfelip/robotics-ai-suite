@@ -1,0 +1,5 @@
+# Remove the attachment created by AttachBody for this child body.
+string child_body_name
+---
+bool success
+string response_string

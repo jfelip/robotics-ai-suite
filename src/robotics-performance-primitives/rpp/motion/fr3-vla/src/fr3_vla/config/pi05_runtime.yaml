@@ -1,0 +1,172 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+#
+# Settings of the Pi0.5 leader runtime (ros2 run fr3_vla pi05_leader_runtime).
+# Model export dir, language task and device are passed in deployment YAML; everything
+# that mirrors the data-collection contract and the robot interfaces lives here.
+
+# Policy tick + joint-velocity integration rate. Must match the fps the training
+# dataset was recorded with (15) so qdot integrates to the same scale.
+fps: 15.0
+
+# leader_topic publish rate. Independent of the policy tick: the leader target
+# is republished continuously so the JointImpedanceController never sees a >0.5 s gap
+# (which it treats as FATAL) during model warmup or action-queue holds.
+publish_rate: 100.0
+
+# Per-joint slew limit (rad/s) of joint_position actions: the leader target moves at
+# most qdot_max / fps per tick towards the policy setpoint.
+qdot_max: 1.5
+
+# Global velocity gain applied to the policy's qdot. 1.0 = trained speed; <1 slows the
+# arm so it travels less per tick and gets more inference corrections per unit of motion
+# (e.g. 0.5 = half speed). Tune live in the panel with [ (slower) / ] (faster).
+speed_scale: 0.8
+
+# Optional PEG velocity filter before qdot integration (joint_velocity actions only):
+# the runtime routes qdot through the external PEG stack for collision-aware motion.
+# Set false to integrate qdot directly. The peg_* topics, service and joint-name prefix
+# are required while it is enabled.
+peg_filter_enabled: true
+# Homing publishes directly to the velocity controller instead of entering PEG.
+# Inference still enables and uses PEG through the normal start path.
+homing_bypass_peg: true
+peg_velocity_input_topic: /panda_umi/arm/joint_velocity_cmd
+peg_velocity_output_topic: /panda_umi/arm_forward_velocity_controller/commands
+peg_joint_state_topic: /pi05/peg/joint_states
+peg_joint_name_prefix: panda_umi_
+peg_velocity_timeout_s: 0.05
+peg_enable_service: /panda_umi/controller_manager/arm_ik_enable
+
+# Pick-and-place completion detection (enabled by default; disable with
+# auto_complete: false in the deployment YAML or --no-auto-complete). FSM:
+# grasp (gripper closed >= grasp_hold_s) -> carry (joints moved > carry_min_dist_rad
+# while grasped) -> release -> settle (joint speed < settle_eps_rad_s for
+# settle_time_s) -> auto-home. min_run_time_s blocks completion during the initial
+# approach. close/release thresholds mirror the executor's gripper hysteresis bands.
+auto_complete:
+  close_threshold: 0.3        # gripper openness below this counts as closed
+  release_threshold: 0.45     # gripper openness above this counts as released
+  carry_min_dist_rad: 0.5     # min joint-space travel between grasp and release
+  grasp_hold_s: 0.3           # dwell the grasp must hold to register
+  settle_eps_rad_s: 0.1       # smoothed joint speed below this counts as still (post-place ~0.01-0.06)
+  settle_reset_eps_rad_s: 0.5  # larger motion resets the settle dwell; small drift after release stays tolerated
+  settle_time_s: 2.2          # post-drop dwell; inference keeps running through it (~1s longer than reflex)
+  speed_ema_alpha: 0.4        # EMA factor for the settle speed (lower = smoother, more lag)
+  min_run_time_s: 3.0         # earliest a run may auto-complete
+
+# How to interpret the policy's 7 arm outputs:
+#   joint_velocity  — qdot (rad/s); integrated into the leader target (dataset --action-mode joint_velocity).
+#   joint_position  — a joint setpoint; slew-limited toward it at qdot_max (dataset --action-mode joint_position).
+# position_encoding applies only to joint_position and MUST match the dataset --position-encoding:
+#   delta     — action = target - measured_q; leader target = measured_q + action (re-references each tick).
+#   absolute  — action = target joint angles directly.
+action_mode: joint_velocity
+position_encoding: delta
+
+# Re-run inference when the action queue drops below this fraction of the chunk.
+# Governs the REPLAN rate (not the control rate, which is fps):
+#   replan_rate ~= fps / (chunk_size * (1 - request_threshold)), capped at 1/latency.
+# For this export (chunk_size 15) at fps 15: 0.8 -> ~5 Hz, 0.5 -> ~2 Hz.
+request_threshold: 0.8
+
+# Camera decode target (H, W). The camera pipeline publishes 320x180 images; frames are
+# resized to this if a topic ever differs so the model always sees its training size.
+image_height: 180
+image_width: 320
+
+# An observation is only valid when every camera frame is newer than this.
+camera_stale_timeout_s: 1.0
+
+# Pre-letterbox each frame to model_image_size using the SAME torch resize the model
+# was trained with, and feed that so the export's cv2 resize is bypassed (inference
+# image matches training bit-for-bit). Set false to feed raw frames (export uses cv2;
+# ~4e-5 difference). model_image_size is the model's square input (pi05 = 224).
+align_resize: true
+model_image_size: 224
+
+# Gripper openness (normalized [0=closed,1=open]) at/above which the hand counts as
+# "open". Homing opens the gripper first when measured openness is below this.
+gripper_open_threshold: 0.99
+
+# Topics / controllers of the GELLO teleoperation stack; the policy replaces the leader.
+leader_topic: /panda_umi/gello/joint_states
+gripper:
+  position_topic: /panda_umi/franka_gripper/command/position
+  effort_topic: /panda_umi/franka_gripper/command/effort
+  state_topic: /panda_umi/franka_gripper/state
+  stop_service: /panda_umi/franka_gripper/stop
+  stop_timeout_s: 6.0
+  targets:
+    grasp_force_n: 35.0
+    grasp_threshold: 0.5
+    release_threshold: 0.6
+    refresh_hz: 20.0
+    target_timeout_s: 0.25
+    state_timeout_s: 0.5
+arm_state_topic: /panda_umi/joint_states
+controller_manager: /panda_umi/controller_manager
+teleop_controller: joint_impedance_controller
+# Velocity controller (RPP VelocityShapingController) used for homing and as the idle
+# hold, its command topic and enable service.
+velocity_controller: arm_forward_velocity_controller
+velocity_command_topic: /panda_umi/arm_forward_velocity_controller/commands
+velocity_enable_service: /panda_umi/arm_forward_velocity_controller/enable
+# FCI error recovery: franka_msgs ErrorRecovery action and the ros2_control hardware
+# component reactivated afterwards.
+fci_recovery_action: /panda_umi/action_server/error_recovery
+hardware_component: panda_umi_FrankaHardwareInterface
+fci_recovery_timeout_s: 15.0
+
+# Velocity-controlled homing (fr3_vla/velocity_homing.py). The runtime switches to the
+# velocity controller, tracks a min-jerk trajectory to home_joint_configuration with a
+# P law published as joint velocities, and leaves the arm held by that controller; the
+# next start switches back to impedance.
+homing:
+  home_joint_configuration: [0.0, -0.785, 0.0, -2.356, 0.0, 1.571, 0.785]
+  desired_time_s: 3.5      # nominal traverse time to home
+  timeout_s: 20.0          # abort if not converged by here
+  gain_p: 2.0              # velocity = gain_p * (setpoint - measured_q)
+  desired_error_rad: 0.02  # L1 joint error that counts as home
+  rate_hz: 100.0           # command publish rate (>> 1/command_timeout_sec)
+  max_velocity: [1.5, 1.5, 1.5, 1.5, 2.0, 2.0, 2.0]  # per-joint clamp (rad/s)
+  activation_velocity_tolerance_rad_s: 0.005  # matches RPP activation guard
+  activation_settle_s: 0.10                 # require stillness for this dwell
+  activation_wait_s: 3.0                    # maximum wait before a handoff
+
+# Camera key -> topic for every camera the robot provides. The deployment keeps only the keys
+# that the exported model takes (observation.images.<key> in its manifest), in its input order.
+# Camera input transport: "shm" and "compressed" read the compressed streams (cameras), which
+# the host-local compressor produces from shared-memory frames (shm) or from the compressed
+# transport of the simulator or the cameras (compressed); "image" reads the sensor_msgs/Image
+# streams (image_topics) directly, which works across hosts.
+image_transport: shm
+image_topics:
+  back_yp: /back_yp/color/image_raw
+  back_yn: /back_yn/color/image_raw
+  wrist: /d405/d405/color/image_raw
+
+cameras:
+  back_yp: /back_yp/color/image_raw_c/compressed
+  back_yn: /back_yn/color/image_raw_c/compressed
+  wrist: /d405/d405/color/image_raw_c/compressed
+
+# Camera keys whose decoded payload is ALREADY RGB (skip the BGR->RGB flip). This MUST
+# match the converter's --no-bgr-flip used to build the training dataset, or the policy
+# sees swapped colors (e.g. an orange cube looks blue). Empty = flip all (converter default).
+no_bgr_flip: []
+
+# State / action joint contract (converter: state=[q(7), grip_norm], action=[qdot(7), grip]).
+# The external RPP stack publishes panda_umi-prefixed joint names.
+arm_joints: [panda_umi_fr3_joint1, panda_umi_fr3_joint2, panda_umi_fr3_joint3, panda_umi_fr3_joint4, panda_umi_fr3_joint5, panda_umi_fr3_joint6, panda_umi_fr3_joint7]
+finger_joints: [panda_umi_fr3_finger_joint1, panda_umi_fr3_finger_joint2]
+franka_hand_max_width_m: 0.08
+
+# FR3 soft joint position limits (rad). The integrated leader target is clamped inside.
+position_min: [-2.7437, -1.7837, -2.9007, -3.0421, -2.8065, 0.5445, -3.0159]
+position_max: [2.7437, 1.7837, 2.9007, -0.1518, 2.8065, 4.5169, 3.0159]
+
+# Predicted chunks for the visualization-only action-chunk executor (config/chunk_viewer.yaml).
+chunk_view:
+  enabled: true
+  topic: /vla/action_chunk

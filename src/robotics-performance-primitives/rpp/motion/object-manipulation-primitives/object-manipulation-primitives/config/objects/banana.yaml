@@ -1,0 +1,111 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+schema_version: 1
+object_id: banana
+aliases: []
+bounding_box:
+  center:
+    position_m: [0.0, 0.0, 0.0]
+    orientation_xyzw: [0.0, 0.0, 0.0, 1.0]
+  size_m: [0.18, 0.08, 0.04]
+grasps:
+- grasp_id: center_top
+  pose:
+    position_m: [0.0, 0.0, -0.02]
+    orientation_xyzw: [4.3550749056127235e-08, 0.7078638735487537, -2.768439713145333e-10, 0.7063488773435915]
+  end_effector_profile: panda_umi
+  gripper_width_m: 0.08
+  gripper_open_width_m: 0.06
+  gripper_closed_width_m: 0.01
+  skills: [pick, place]
+  priority: 0
+  approach_vector: [0.0, 0.0, -1.0]
+  pregrasp_distance_m: 0.1
+  retreat_distance_m: 0.1
+  clearance_m: 0.01
+- grasp_id: center_top_rot090
+  pose: {position_m: [0.0, 0.0, -0.02], orientation_xyzw: [0.4994641118481884, 0.5005353453390589, 0.5005353449475421, 0.4994640502581285]}
+  end_effector_profile: panda_umi
+  gripper_width_m: 0.08
+  gripper_open_width_m: 0.06
+  gripper_closed_width_m: 0.01
+  skills: [pick, place]
+  priority: 0
+  approach_vector: [0.0, 0.0, -1.0]
+  pregrasp_distance_m: 0.1
+  retreat_distance_m: 0.1
+  clearance_m: 0.01
+- grasp_id: center_top_rot180
+  pose: {position_m: [0.0, 0.0, -0.02], orientation_xyzw: [0.7063488773435915, 2.768440146586947e-10, 0.7078638735487537, -4.355074901287584e-08]}
+  end_effector_profile: panda_umi
+  gripper_width_m: 0.08
+  gripper_open_width_m: 0.06
+  gripper_closed_width_m: 0.01
+  skills: [pick, place]
+  priority: 0
+  approach_vector: [0.0, 0.0, -1.0]
+  pregrasp_distance_m: 0.1
+  retreat_distance_m: 0.1
+  clearance_m: 0.01
+- grasp_id: center_top_rot270
+  pose: {position_m: [0.0, 0.0, -0.02], orientation_xyzw: [0.4994640502581285, -0.5005353449475421, 0.5005353453390589, -0.4994641118481884]}
+  end_effector_profile: panda_umi
+  gripper_width_m: 0.08
+  gripper_open_width_m: 0.06
+  gripper_closed_width_m: 0.01
+  skills: [pick, place]
+  priority: 0
+  approach_vector: [0.0, 0.0, -1.0]
+  pregrasp_distance_m: 0.1
+  retreat_distance_m: 0.1
+  clearance_m: 0.01
+- grasp_id: center_top_roll180_rot090
+  pose: {position_m: [0.0, 0.0, -0.02], orientation_xyzw: [0.5053595093853053, 0.4945824458425447, -0.49458244655331046, -0.505359450391097]}
+  end_effector_profile: panda_umi
+  gripper_width_m: 0.08
+  gripper_open_width_m: 0.06
+  gripper_closed_width_m: 0.01
+  skills: [pick, place]
+  priority: 0
+  approach_vector: [0.0, 0.0, -1.0]
+  pregrasp_distance_m: 0.1
+  retreat_distance_m: 0.1
+  clearance_m: 0.01
+- grasp_id: center_top_roll180_rot180
+  pose: {position_m: [0.0, 0.0, -0.02], orientation_xyzw: [4.1715204678844046e-08, 0.6994452031247708, -5.025872477483632e-10, -0.7146862303317074]}
+  end_effector_profile: panda_umi
+  gripper_width_m: 0.08
+  gripper_open_width_m: 0.06
+  gripper_closed_width_m: 0.01
+  skills: [pick, place]
+  priority: 0
+  approach_vector: [0.0, 0.0, -1.0]
+  pregrasp_distance_m: 0.1
+  retreat_distance_m: 0.1
+  clearance_m: 0.01
+- grasp_id: center_top_roll180_rot270
+  pose: {position_m: [0.0, 0.0, -0.02], orientation_xyzw: [-0.505359450391097, 0.49458244655331046, 0.4945824458425447, -0.5053595093853053]}
+  end_effector_profile: panda_umi
+  gripper_width_m: 0.08
+  gripper_open_width_m: 0.06
+  gripper_closed_width_m: 0.01
+  skills: [pick, place]
+  priority: 0
+  approach_vector: [0.0, 0.0, -1.0]
+  pregrasp_distance_m: 0.1
+  retreat_distance_m: 0.1
+  clearance_m: 0.01
+- grasp_id: center_top_roll180
+  pose:
+    position_m: [0.0, 0.0, -0.02]
+    orientation_xyzw: [0.7146862303317074, -5.025872049196967e-10, -0.6994452031247708, 4.1715204635082135e-08]
+  end_effector_profile: panda_umi
+  gripper_width_m: 0.08
+  gripper_open_width_m: 0.06
+  gripper_closed_width_m: 0.01
+  skills: [pick, place]
+  priority: 0
+  approach_vector: [0.0, 0.0, -1.0]
+  pregrasp_distance_m: 0.1
+  retreat_distance_m: 0.1
+  clearance_m: 0.01

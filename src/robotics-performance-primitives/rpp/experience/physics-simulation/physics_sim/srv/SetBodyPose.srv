@@ -1,0 +1,7 @@
+string body_name
+# World pose of the body's base link frame, as simulation_state publishes it.
+float64[] position     # x, y, z
+float64[] orientation  # x, y, z, w
+---
+bool success
+string response_string

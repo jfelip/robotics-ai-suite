@@ -1,0 +1,15 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+schema_version: 1
+runtime_config: pi05_runtime.yaml
+model: /models/pi05
+task: pick up the red cube and place in teal bowl
+device: GPU
+headless: true
+dry_run: false
+duration_s: 0.0
+execution: async
+auto_complete: true
+ready_timeout_s: 120.0
+latency_window_s: 2.0
+dump_dir: /var/lib/rpp/pi05/observations

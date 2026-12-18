@@ -1,0 +1,29 @@
+<!-- Copyright (c) 2026 Intel Corporation -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
+<robot name="floor" xmlns:xacro="http://ros.org/wiki/xacro">
+  <link name="floor_link">
+    <material name="black">
+          <color rgba="0 0 0 1"/>
+    </material>
+
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="floor40x40.obj"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+      <geometry>
+        <mesh filename="floor40x40.obj"/>
+      </geometry>
+    </collision>
+    <inertial>
+        <mass value="1000.0" />
+        <origin xyz="0 0 0" />
+        <inertia ixx="1.0" ixy="0.0" ixz="0.0" iyy="1.0" iyz="0.0" izz="1.0" />
+    </inertial>
+
+  </link>
+</robot>

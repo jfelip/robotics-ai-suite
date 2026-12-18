@@ -1,0 +1,3 @@
+int8 body_id    # Body ID to remove, as returned from AddBody call
+---
+string response_string

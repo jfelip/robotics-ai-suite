@@ -1,0 +1,324 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+Panels:
+  - Class: rviz_common/Displays
+    Help Height: 70
+    Name: Displays
+    Property Tree Widget:
+      Expanded: ~
+      Splitter Ratio: 0.5
+    Tree Height: 1112
+  - Class: object_manipulation_primitives_rviz/Manipulation
+    GraspCandidateCount: 3
+    Name: Manipulation
+    Objects: apple, banana, bowl, cup
+    PlacementArea: blue
+    SelectedObject: apple
+    VelocityPercent: 120
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Alpha: 0.5
+      Cell Size: 1
+      Class: rviz_default_plugins/Grid
+      Color: 160; 160; 164
+      Enabled: true
+      Line Style:
+        Line Width: 0.029999999329447746
+        Value: Lines
+      Name: Ground grid
+      Normal Cell Count: 0
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Plane: XY
+      Plane Cell Count: 10
+      Reference Frame: <Fixed Frame>
+      Value: true
+    - Alpha: 1
+      Class: rviz_default_plugins/RobotModel
+      Collision Enabled: false
+      Description File: ""
+      Description Source: Topic
+      Description Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /panda_umi/robot_description
+      Enabled: true
+      Links:
+        All Links Enabled: true
+        Expand Joint Details: false
+        Expand Link Details: false
+        Expand Tree: false
+        Link Tree Style: Links in Alphabetic Order
+        panda_umi_d405_bottom_screw_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        panda_umi_d405_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        panda_umi_d405_support_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        panda_umi_fr3_link0:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        panda_umi_fr3_link0_accelerometer_bottom:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        panda_umi_fr3_link0_accelerometer_top:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        panda_umi_fr3_link1:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        panda_umi_fr3_link1_accelerometer_bottom:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        panda_umi_fr3_link1_accelerometer_top:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        panda_umi_fr3_link2:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        panda_umi_fr3_link2_accelerometer_bottom:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        panda_umi_fr3_link2_accelerometer_top:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        panda_umi_fr3_link3:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        panda_umi_fr3_link3_accelerometer_bottom:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        panda_umi_fr3_link3_accelerometer_top:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        panda_umi_fr3_link4:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        panda_umi_fr3_link4_accelerometer_bottom:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        panda_umi_fr3_link4_accelerometer_top:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        panda_umi_fr3_link5:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        panda_umi_fr3_link5_accelerometer_bottom:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        panda_umi_fr3_link5_accelerometer_top:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        panda_umi_fr3_link6:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        panda_umi_fr3_link7:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        panda_umi_fr3_link8:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        panda_umi_ft_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        panda_umi_left_fingertip:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        panda_umi_panda_base_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        panda_umi_panda_gripper:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        panda_umi_panda_gripper_base:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        panda_umi_panda_umi_gripper_left_finger:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        panda_umi_panda_umi_gripper_right_finger:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        panda_umi_pole_cam1_base_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        panda_umi_pole_cam2_base_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        panda_umi_pole_cam3_base_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        panda_umi_pole_cam4_base_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        panda_umi_right_fingertip:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        panda_umi_table:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        world:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+      Mass Properties:
+        Inertia: false
+        Mass: false
+      Name: Panda UMI
+      TF Prefix: ""
+      Update Interval: 0
+      Value: true
+      Visual Enabled: true
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Perceived objects and grasps
+      Namespaces:
+        object_grasps/apple: true
+        object_grasps/banana: true
+        object_grasps/bowl: true
+        object_grasps/cup: true
+        placement_areas: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /manipulation_coordinator/perceived_objects/markers
+      Value: true
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: ActionChunks
+      Namespaces:
+        {}
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /action_trajectory
+      Value: true
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Diff-IK constraints
+      Namespaces:
+        constraint_lines: true
+        robot_witness_points: true
+        obstacle_witness_points: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /panda_umi_arm_peg/debug/marker_array
+      Value: true
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: world
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+      Hide Inactive Objects: true
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 1.997243881225586
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.05999999865889549
+        Stereo Focal Distance: 1
+        Swap Stereo Eyes: false
+        Value: false
+      Focal Point:
+        X: 0.15132813155651093
+        Y: -0.05420716851949692
+        Z: -0.14837844669818878
+      Focal Shape Fixed Size: true
+      Focal Shape Size: 0.05000000074505806
+      Invert Z Axis: false
+      Name: Current View
+      Near Clip Distance: 0.009999999776482582
+      Pitch: 0.7703981995582581
+      Target Frame: <Fixed Frame>
+      Value: Orbit (rviz_default_plugins)
+      Yaw: 0.37539371848106384
+    Saved: ~
+Window Geometry:
+  Displays:
+    collapsed: false
+  Height: 1371
+  Hide Left Dock: false
+  Hide Right Dock: false
+  Manipulation:
+    collapsed: false
+  QMainWindow State: 000000ff00000000fd00000001000000000000033f000004fdfc0200000001fc0000003f000004fd000004a70100001efa000000000100000002fb00000018004d0061006e006900700075006c006100740069006f006e0100000000ffffffff000002c100fffffffb000000100044006900730070006c0061007900730100000000000002420000015600ffffff00000679000004fd00000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  Width: 2494
+  X: 1986
+  Y: 32

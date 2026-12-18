@@ -1,0 +1,141 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+#
+# Online camera calibration: robot-neutral template (configuration schema 2).
+#
+# Copy this file for your rig and replace base_frame_id, the cameras and the tags.
+# Every policy section is optional; the values shown are the defaults. Unknown keys
+# are rejected, so a misspelled key fails at startup instead of being ignored.
+
+schema_version: 2
+
+# Parent frame of the accepted camera transforms. The tag poses are expressed in it.
+base_frame_id: base_link
+
+processing_policy:
+  # Frames processed per camera per second while the camera calibrates.
+  calibration_rate_hz: 20.0
+  # Checks per camera per second once its calibration is accepted. At most calibration_rate_hz.
+  monitoring_rate_hz: 1.0
+
+monitoring_policy:
+  # A check drifts when the camera pose of one frame differs from the accepted pose by
+  # at least this translation (m) or this rotation (rad).
+  drift_translation_m: 0.003
+  drift_rotation_rad: 0.0087
+  # Drifted checks in a row that start a new calibration. A check without a usable tag
+  # neither counts nor resets the sequence.
+  drift_check_count: 3
+
+fusion_policy:
+  # Maximum poses kept per camera and tag. The window ends at whichever of
+  # window_capacity and window_duration_s is reached first.
+  window_capacity: 90
+  # Maximum age of a kept pose in seconds, measured from the newest pose.
+  window_duration_s: 6.0
+  # Minimum inlier poses before a window produces a fused pose. At most window_capacity.
+  minimum_inliers: 30
+  # Residual percentile used as the outlier gate. Range (0, 1].
+  outlier_percentile: 0.90
+
+quality_policy:
+  # Minimum detected tag area in square pixels.
+  minimum_pixel_area: 100.0
+  # Maximum corner reprojection RMS error of a usable tag pose, in pixels.
+  maximum_reprojection_rms_px: 2.0
+  # Minimum AprilTag decision margin.
+  minimum_decision_margin: 20.0
+
+apriltag_policy:
+  # Tag family of every configured tag: tag36h11, tag25h9, tag16h5, tagCircle21h7,
+  # tagCircle49h12, tagCustom48h12, tagStandard41h12 or tagStandard52h13.
+  family: tag36h11
+  # Image decimation before quad detection. 1.0 keeps the full resolution.
+  decimate: 1.0
+  # Gaussian blur sigma before detection. 0.0 disables it.
+  blur: 0.0
+  # Detector worker threads per camera.
+  threads: 2
+  # Refine the detected quad edges.
+  refine_edges: true
+  # Orthogonal iteration steps of the pose estimation.
+  pose_iterations: 50
+  # Smallest accepted tag span in pixels.
+  minimum_span_px: 16.0
+  # Maximum corrected bits of a decoded tag.
+  max_hamming: 0
+  # Undistort the image with the CameraInfo distortion. Set false for rectified input.
+  undistort: true
+
+input_policy:
+  # Seconds without an image before a camera reports IMAGE_STREAM_STALE.
+  dead_stream_timeout_s: 3.0
+  # Frame transport of every camera: "image" subscribes to color_topic (sensor_msgs/Image),
+  # "compressed" subscribes to its compressed transport and decodes it, and "shm" reads the
+  # rpp_camera_shm region and frame topics derived from color_topic.
+  image_transport: image
+
+stability_policy:
+  # Samples a fused window needs before its pose can be accepted. At least minimum_inliers,
+  # at most window_capacity and at most the frames window_duration_s spans at calibration_rate_hz.
+  minimum_valid_samples: 30
+  # Largest inlier deviation from the fused pose that is still accepted.
+  maximum_translation_spread_m: 0.002
+  maximum_rotation_spread_rad: 0.0035
+
+persistence:
+  # Store accepted calibrations and restore the newest one at startup.
+  enabled: false
+  # Directory of the <camera>_revision_<n>.yaml files. Required when enabled.
+  output_directory: ""
+  # Minimum change of the accepted pose before a new revision is written.
+  translation_change_threshold_m: 0.001
+  rotation_change_threshold_rad: 0.005
+  # Revisions kept per camera.
+  history_limit: 20
+
+tf_policy:
+  # Publish each usable tag observation as <optical_frame> -> observation frame.
+  observation_enabled: true
+  observation_topic: /tf
+  # Observation child frame; {family}, {id} and {camera} are substituted.
+  observation_child_template: tag_{family}_{id}_obs_{camera}
+  # Maximum observation messages per camera per second. 0.0 publishes every processed frame.
+  observation_rate_hz: 0.0
+  # Publish accepted base_frame_id -> <link_frame> transforms (latched).
+  accepted_enabled: true
+  accepted_topic: /tf_static
+
+overlay:
+  # Publish a debug image per camera on <topic_prefix>/<camera> while it has subscribers.
+  enabled: true
+  # Maximum overlay images per camera per second.
+  rate_hz: 20.0
+  # Upscaling of the overlay image. At least 1.0.
+  scale_factor: 2.0
+  topic_prefix: /online_camera_calibration/debug
+
+cameras:
+  # Unique camera name, used in topics, diagnostics and observation frames.
+  - name: camera
+    # Optional: reported as the diagnostics hardware_id.
+    # serial_number: "000000000000"
+    enabled: true
+    # Image and CameraInfo of the same stream; both use optical_frame as frame_id.
+    color_topic: /camera/color/image_raw
+    color_info_topic: /camera/color/camera_info
+    optical_frame: camera_color_optical_frame
+    # The camera driver publishes link_frame -> optical_frame. The node publishes
+    # base_frame_id -> link_frame.
+    link_frame: camera_link
+    # Optional: one encoding or a list of rgb8, bgr8, bgra8 and mono8. Omitted, all are accepted.
+    expected_encoding: [rgb8, bgr8]
+
+tags:
+  # Tag ID, black-border edge length in meters and measured pose in base_frame_id.
+  # A wrong size or pose gives a stable but wrong calibration.
+  - id: 0
+    size_m: 0.16
+    pose_in_base:
+      translation_m: [0.5, 0.0, 0.0]
+      quaternion_xyzw: [0.0, 0.0, 0.0, 1.0]

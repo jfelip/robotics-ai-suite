@@ -1,0 +1,125 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+schema_version: 1
+project: rpp-release
+qualification:
+  gpu: accepted-with-waivers
+ros:
+  domain_id: 131
+  middleware: rmw_cyclonedds_cpp
+  discovery_range: SUBNET
+  dds_config: dds.xml
+accelerators:
+  # Host accelerator devices this site relies on. `stat -c %g <device>` gives the group that owns a node.
+  # Preflight fails when a required device is missing, its group differs, or a service mounts it without that group.
+  gpu:
+    device: /dev/dri/renderD128   # Intel GPU render node (OpenVINO GPU, RViz OpenGL)
+    group: 992
+    required: true
+  npu:
+    device: /dev/accel/accel0     # Intel NPU (kernel module intel_vpu); set required: true on hosts that have one
+    group: 992
+    required: false
+user:
+  uid: 1000
+  gid: 1000
+paths:
+  config: bundle/config
+  cameras: bundle/cameras
+  camera_sockets: bundle/run/camera_shm
+  state: bundle/state
+  cache: bundle/cache
+  semantic_models: models/semantic
+  # pi05_model: models/pi05  # Required for --profile vla
+images:
+  capture: rpp-capture:0.1.0
+  control: rpp-control:0.1.0
+  calibration: rpp-calibration:0.1.0
+  perception: rpp-perception:0.1.0
+  orchestration: rpp-orchestration:0.1.0
+  ui: rpp-ui:0.1.0
+  # pi05: rpp-pi05:0.1.0  # Required for --profile vla
+services:
+  robot-hardware:
+    cpuset: 12-14
+    launch_arguments:
+      robot_ns: panda_umi
+      tf_prefix: panda_umi_
+      robot_ip: 192.0.2.1
+      robot_description_file: /opt/rpp/share/panda_umi_description/urdf/panda_umi.urdf.xacro
+      controllers_yaml: /etc/rpp/config/nodes/controllers.yaml
+      gripper_config: /etc/rpp/config/nodes/gripper.yaml
+      use_fake_hardware: false
+      start_control_controllers: false
+      ros2_control_cpu_affinity: 12,13,14
+  env-colliders:
+    cpuset: 4-11
+  constraint-control:
+    cpuset: 4-11,15
+    launch_arguments:
+      is_simulation: false
+      use_sim_time: false
+      input_mode: auto
+      joint_velocity_processing_mode: direct_joint_space
+      joint_state_topic: /panda_umi/joint_states
+      joint_velocity_input_topic: /panda_umi/arm/joint_velocity_cmd
+      joint_vel_output_topic: /panda_umi/arm_forward_velocity_controller/commands
+      base_frame: panda_umi_fr3_link0
+      ee_frame: panda_umi_panda_gripper
+      enable_esdf_subscription: true
+      enable_env_collision: true
+      enable_self_collision: true
+      rate: 1000
+      output_rate: 1000
+      cmd_timeout: 0.5
+      esdf_min_persistence_generations: 1
+      cpu_affinity: '15'
+      background_cpu_affinity: 4-11
+  semantic-perception:
+    cpuset: 0,4-11
+    accelerators: [gpu]
+    launch_arguments:
+      model_size: large
+      precision: fp16
+      device: GPU
+      imgsz: 1280
+      rgb_encoding: bgra8
+      rgb_reliable: false
+      source_profile: 1280x720x15
+      base_frame_id: panda_umi_panda_base_link
+      mesh_grid_stride: 2
+      cohort_wait_timeout_ms: 5000
+      camera_expiry_minimum_ms: 5000
+      stability_ms: 1000
+      track_confirmation_observations: 2
+      track_max_match_distance_m: 0.20
+      track_coast_timeout_ms: 3000
+  camera-capture:
+    cpuset: 0,4-11
+    groups: [44]
+  policy-cameras:
+    cpuset: 0,4-11
+    accelerators: [gpu]
+  # pi05-policy:
+  #   cpuset: 0,4-11  # Review against host topology
+  #   accelerators: [gpu]
+  online-calibration:
+    cpuset: 0,4-11
+  scene-geometry:
+    cpuset: 0,4-11
+  action-executor:
+    cpuset: 0,4-11
+  mode-manager:
+    cpuset: 0,4-11
+  manipulation:
+    cpuset: 0,4-11
+  robot-viewer:
+    cpuset: 0,4-11
+    accelerators: [gpu]
+  operator-ui:
+    cpuset: 0,4-11
+    accelerators: [gpu]
+gui:
+  display: ':0'
+  xauthority: bundle/secrets/xauthority
+  x11_socket: /tmp/.X11-unix

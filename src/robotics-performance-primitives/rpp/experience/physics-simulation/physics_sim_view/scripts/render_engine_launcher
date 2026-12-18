@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+# Copyright (c) 2025 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+"""
+Entry point script for the multi-process render engine launcher.
+"""
+
+from psv_core.render_engine_launcher import main
+
+if __name__ == '__main__':
+    main()

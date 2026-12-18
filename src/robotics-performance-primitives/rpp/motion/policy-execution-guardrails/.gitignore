@@ -1,0 +1,67 @@
+# ROS and colcon build output
+build/
+install/
+log/
+devel/
+rosbag*/
+*.bag
+*.db3
+*.mcap
+
+# Python caches, packaging, and test output
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+.eggs/
+dist/
+pip-wheel-metadata/
+.ipynb_checkpoints/
+
+# Local Python environments and env files
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# C/C++ and CMake build output
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+*.gcda
+*.gcno
+*.gcov
+*.profraw
+*.profdata
+
+# Node/frontend build output
+node_modules/
+.vite/
+
+# Editor, OS, and temporary files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.tmp/
+tmp/
+*.log

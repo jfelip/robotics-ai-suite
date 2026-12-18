@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!-- Copyright (c) 2026 Intel Corporation -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<package format="3">
+  <name>rpp_pick_and_sort_environments</name>
+  <version>0.1.0</version>
+  <description>Reference modular RPP Environment manifests composing pick_and_sort_cell, panda_umi_description, and tabletop_manipulation.</description>
+  <maintainer email="robotics@intel.com">Intel Robotics Team</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>generic_robot_description</exec_depend>
+  <exec_depend>panda_umi_description</exec_depend>
+  <exec_depend>pick_and_sort_cell</exec_depend>
+  <exec_depend>rpp_env_core</exec_depend>
+  <exec_depend>tabletop_manipulation</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

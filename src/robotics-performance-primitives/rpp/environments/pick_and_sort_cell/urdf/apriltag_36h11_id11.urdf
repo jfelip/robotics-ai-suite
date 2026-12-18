@@ -1,0 +1,11 @@
+<?xml version="1.0" ?>
+<robot name="apriltag_36h11_id11">
+  <link name="baseLink">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="apriltag_36h11_id11.obj" scale="1 1 1" />
+      </geometry>
+    </visual>
+  </link>
+</robot>

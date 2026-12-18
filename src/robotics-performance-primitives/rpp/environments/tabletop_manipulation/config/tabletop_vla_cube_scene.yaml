@@ -1,0 +1,17 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+# Tabletop props extended with a red cube for pick-and-place into the teal bowl.
+
+include:
+  - tabletop_props_scene.yaml
+
+bodies:
+- name: red_cube
+  urdf: panda_umi_description/urdf/red_cube.urdf
+  pos: [0.42, 0.0, 0.032]
+  rot: [0.0, 0.0, 0.0, 1.0]
+  fixed: false
+  agent: false
+  joint_values: []
+  joint_groups: {}
+  metadata: {type: cube, color: red, side_m: 0.06}

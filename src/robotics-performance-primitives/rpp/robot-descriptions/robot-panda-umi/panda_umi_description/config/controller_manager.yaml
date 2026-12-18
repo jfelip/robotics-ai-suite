@@ -1,0 +1,33 @@
+$(var robot_ns):
+  controller_manager:
+    ros__parameters:
+      update_rate: 250 # Hz
+
+      joint_state_broadcaster:
+        type: joint_state_broadcaster/JointStateBroadcaster
+
+      fr3_ft_sensor_broadcaster:
+        type: force_torque_sensor_broadcaster/ForceTorqueSensorBroadcaster
+
+      # Arm controllers
+      arm_joint_trajectory_controller:
+        type: joint_trajectory_controller/JointTrajectoryController
+
+      arm_forward_position_controller:
+        type: forward_command_controller/ForwardCommandController
+
+      arm_forward_velocity_controller:
+        type: policy_execution_guardrails/VelocityShapingController
+
+      joint_impedance_controller:
+        type: franka_fr3_arm_controllers/JointImpedanceController
+
+      # Gripper controllers
+      gripper_joint_trajectory_controller:
+        type: joint_trajectory_controller/JointTrajectoryController
+
+      gripper_forward_position_controller:
+        type: forward_command_controller/ForwardCommandController
+
+      gripper_action_controller:
+        type: position_controllers/GripperActionController

@@ -1,0 +1,130 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+#
+# Online camera calibration of the RPP Panda UMI cell (prod-release-v0.1 rig),
+# configuration schema 2 of the online_camera_calibration package.
+#
+# prepare_site seeds a site's calibration/online.yaml from this file; the camera
+# bundle renderer replaces each serial_number with the serial of the camera
+# registry and checks the topics and frames against it. The package template
+# (online_camera_calibration/config/online_camera_calibration.yaml) documents every key.
+
+schema_version: 2
+
+base_frame_id: panda_umi_panda_base_link
+
+processing_policy:
+  calibration_rate_hz: 20.0
+  monitoring_rate_hz: 1.0
+
+monitoring_policy:
+  drift_translation_m: 0.003
+  drift_rotation_rad: 0.0087
+  drift_check_count: 3
+
+# Gates relaxed for the cameras of this cell: fewer samples and a wider translation
+# spread than the package defaults.
+fusion_policy:
+  window_capacity: 90
+  window_duration_s: 6.0
+  minimum_inliers: 5
+  outlier_percentile: 0.95
+
+quality_policy:
+  minimum_pixel_area: 100.0
+  maximum_reprojection_rms_px: 2.0
+  minimum_decision_margin: 20.0
+
+apriltag_policy:
+  family: tag36h11
+  decimate: 1.0
+  blur: 0.0
+  threads: 2
+  refine_edges: true
+  pose_iterations: 50
+  minimum_span_px: 16.0
+  max_hamming: 0
+  undistort: true
+
+input_policy:
+  dead_stream_timeout_s: 10.0
+
+stability_policy:
+  minimum_valid_samples: 10
+  maximum_translation_spread_m: 0.005
+  maximum_rotation_spread_rad: 0.0035
+
+persistence:
+  # The online-calibration service mounts the site state directory at /var/lib/rpp.
+  enabled: false
+  output_directory: /var/lib/rpp/online-calibration
+  translation_change_threshold_m: 0.001
+  rotation_change_threshold_rad: 0.005
+  history_limit: 20
+
+tf_policy:
+  observation_enabled: true
+  observation_topic: /tf
+  observation_child_template: tag_{family}_{id}_obs_{camera}
+  observation_rate_hz: 0.0
+  accepted_enabled: true
+  accepted_topic: /tf_static
+
+overlay:
+  enabled: true
+  rate_hz: 20.0
+  scale_factor: 2.0
+  topic_prefix: /online_camera_calibration/debug
+
+cameras:
+  - name: front_yn
+    serial_number: "260922305697"
+    color_topic: /front_yn/color/image_raw
+    color_info_topic: /front_yn/color/camera_info
+    optical_frame: front_yn_color_optical_frame
+    link_frame: front_yn_link
+    expected_encoding: bgra8
+
+  - name: back_yn
+    serial_number: "260922300408"
+    color_topic: /back_yn/color/image_raw
+    color_info_topic: /back_yn/color/camera_info
+    optical_frame: back_yn_color_optical_frame
+    link_frame: back_yn_link
+    expected_encoding: bgra8
+
+  - name: back_yp
+    serial_number: "260922306446"
+    color_topic: /back_yp/color/image_raw
+    color_info_topic: /back_yp/color/camera_info
+    optical_frame: back_yp_color_optical_frame
+    link_frame: back_yp_link
+    expected_encoding: bgra8
+
+  - name: front_yp
+    serial_number: "260922300948"
+    color_topic: /front_yp/color/image_raw
+    color_info_topic: /front_yp/color/camera_info
+    optical_frame: front_yp_color_optical_frame
+    link_frame: front_yp_link
+    expected_encoding: bgra8
+
+# Measured tag poses of the cell, in base_frame_id.
+tags:
+  - id: 0
+    size_m: 0.216
+    pose_in_base:
+      translation_m: [0.247, 0.0, 0.004]
+      quaternion_xyzw: [0.0, 1.0, 0.0, 0.0]
+
+  - id: 11
+    size_m: 0.128
+    pose_in_base:
+      translation_m: [0.0, -0.280, 0.002]
+      quaternion_xyzw: [0.0, 1.0, 0.0, 0.0]
+
+  - id: 10
+    size_m: 0.128
+    pose_in_base:
+      translation_m: [0.0, 0.280, 0.002]
+      quaternion_xyzw: [0.0, 1.0, 0.0, 0.0]

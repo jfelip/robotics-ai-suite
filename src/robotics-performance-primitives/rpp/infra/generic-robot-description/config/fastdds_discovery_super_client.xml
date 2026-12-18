@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright (c) 2026 Intel Corporation -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
+<!--
+  FastDDS Discovery Server — Super Client Profile
+
+  This XML profile configures ROS 2 CLI tools (ros2 topic list, ros2 node list,
+  etc.) to work with the FastDDS Discovery Server.
+
+  When ROS_DISCOVERY_SERVER is set, regular DDS participants can only see topics
+  they subscribe to. A "Super Client" can see ALL topics and services in the
+  network — which is exactly what CLI introspection tools need.
+
+  Usage:
+    export FASTRTPS_DEFAULT_PROFILES_FILE=<path-to-this-file>
+    export ROS_DISCOVERY_SERVER=127.0.0.1:11811
+    ros2 topic list   # now shows all topics
+
+  See: https://docs.ros.org/en/humble/Tutorials/Advanced/Discovery-Server/
+       Discovery-Server.html
+-->
+<dds>
+    <profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+
+        <!-- Default participant profile: Super Client mode -->
+        <participant profile_name="super_client_profile" is_default_profile="true">
+            <rtps>
+                <builtin>
+                    <discovery_config>
+                        <discoveryProtocol>SUPER_CLIENT</discoveryProtocol>
+                        <discoveryServersList>
+                            <RemoteServer prefix="44.53.00.5f.45.50.52.4f.53.49.4d.41">
+                                <metatrafficUnicastLocatorList>
+                                    <locator>
+                                        <udpv4>
+                                            <address>127.0.0.1</address>
+                                            <port>11811</port>
+                                        </udpv4>
+                                    </locator>
+                                </metatrafficUnicastLocatorList>
+                            </RemoteServer>
+                        </discoveryServersList>
+                    </discovery_config>
+                </builtin>
+            </rtps>
+        </participant>
+
+    </profiles>
+</dds>

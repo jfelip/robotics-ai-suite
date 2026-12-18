@@ -1,0 +1,5 @@
+# pip constraints for the system Python in the RPP dev images.
+# ROS 2 Jazzy binaries (pinocchio, eigenpy, coal, cv_bridge, ...) are built
+# against Ubuntu 24.04's NumPy 1.26; a pip NumPy 2 breaks their ABI.
+# Revisit with the Ubuntu 26.04 / next ROS 2 LTS images.
+numpy<2

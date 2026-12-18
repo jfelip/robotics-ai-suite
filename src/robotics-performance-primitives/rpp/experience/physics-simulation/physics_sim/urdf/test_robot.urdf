@@ -1,0 +1,259 @@
+<?xml version="1.0"?>
+<!-- Copyright (c) 2026 Intel Corporation -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
+<robot name="simple7dof">
+  <!--
+    A minimal 7-DoF serial arm built from boxes.
+    Link convention:
+      - base_link: cube pedestal
+      - link1..link7: rectangular prisms (length along +Z)
+      - tool_link: small cube as end-effector
+    Each link's frame is at its LOWER end; visuals/inertials are centered and offset by L/2.
+    Each joint is located at the TOP of its parent link (origin xyz="0 0 L").
+  -->
+
+  <!-- ===== Materials ===== -->
+  <material name="gray"><color rgba="0.7 0.7 0.7 1"/></material>
+  <material name="blue"><color rgba="0.2 0.4 0.9 1"/></material>
+  <material name="orange"><color rgba="0.9 0.5 0.2 1"/></material>
+
+  <!-- ===== Common dimensions ===== -->
+  <!-- Arm link box: 0.05 x 0.05 x 0.30 (x,y,z). Mass=1.0 kg -->
+  <!-- Inertia for box (m=1.0): Ixx = Iyy = 1/12*m*(0.05^2+0.30^2) = 0.0077083, Izz = 1/12*m*(0.05^2+0.05^2) = 0.0004167 -->
+  <!-- Base cube: 0.20 x 0.20 x 0.20, mass=2.0 kg, I = 1/6*m*(0.20^2) = 0.0133333 -->
+  <!-- Tool cube: 0.06 x 0.06 x 0.06, mass=0.5 kg, I = 0.0003 -->
+
+  <!-- ===== Links ===== -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0.1" rpy="0 0 0"/>
+      <mass value="2.0"/>
+      <inertia ixx="0.0133333" ixy="0" ixz="0" iyy="0.0133333" iyz="0" izz="0.0133333"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.1" rpy="0 0 0"/>
+      <geometry><box size="0.20 0.20 0.20"/></geometry>
+      <material name="gray"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.1" rpy="0 0 0"/>
+      <geometry><box size="0.20 0.20 0.20"/></geometry>
+    </collision>
+  </link>
+
+  <!-- Helper macro idea (not using xacro to keep pure URDF): L=0.30 for links 1..7 -->
+  
+  <link name="link1">
+    <inertial>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.0077083" ixy="0" ixz="0" iyy="0.0077083" iyz="0" izz="0.0004167"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <geometry><box size="0.05 0.05 0.30"/></geometry>
+      <material name="blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <geometry><box size="0.05 0.05 0.30"/></geometry>
+    </collision>
+  </link>
+
+  <link name="link2">
+    <inertial>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.0077083" ixy="0" ixz="0" iyy="0.0077083" iyz="0" izz="0.0004167"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <geometry><box size="0.05 0.05 0.30"/></geometry>
+      <material name="gray"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <geometry><box size="0.05 0.05 0.30"/></geometry>
+    </collision>
+  </link>
+
+  <link name="link3">
+    <inertial>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.0077083" ixy="0" ixz="0" iyy="0.0077083" iyz="0" izz="0.0004167"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <geometry><box size="0.05 0.05 0.30"/></geometry>
+      <material name="blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <geometry><box size="0.05 0.05 0.30"/></geometry>
+    </collision>
+  </link>
+
+  <link name="link4">
+    <inertial>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.0077083" ixy="0" ixz="0" iyy="0.0077083" iyz="0" izz="0.0004167"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <geometry><box size="0.05 0.05 0.30"/></geometry>
+      <material name="gray"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <geometry><box size="0.05 0.05 0.30"/></geometry>
+    </collision>
+  </link>
+
+  <link name="link5">
+    <inertial>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.0077083" ixy="0" ixz="0" iyy="0.0077083" iyz="0" izz="0.0004167"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <geometry><box size="0.05 0.05 0.30"/></geometry>
+      <material name="blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <geometry><box size="0.05 0.05 0.30"/></geometry>
+    </collision>
+  </link>
+
+  <link name="link6">
+    <inertial>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.0077083" ixy="0" ixz="0" iyy="0.0077083" iyz="0" izz="0.0004167"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <geometry><box size="0.05 0.05 0.30"/></geometry>
+      <material name="gray"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <geometry><box size="0.05 0.05 0.30"/></geometry>
+    </collision>
+  </link>
+
+  <link name="link7">
+    <inertial>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.0077083" ixy="0" ixz="0" iyy="0.0077083" iyz="0" izz="0.0004167"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <geometry><box size="0.05 0.05 0.30"/></geometry>
+      <material name="blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <geometry><box size="0.05 0.05 0.30"/></geometry>
+    </collision>
+  </link>
+
+  <link name="tool_link">
+    <inertial>
+      <origin xyz="0 0 0.03" rpy="0 0 0"/>
+      <mass value="0.5"/>
+      <inertia ixx="0.0003" ixy="0" ixz="0" iyy="0.0003" iyz="0" izz="0.0003"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.03" rpy="0 0 0"/>
+      <geometry><box size="0.06 0.06 0.06"/></geometry>
+      <material name="orange"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.03" rpy="0 0 0"/>
+      <geometry><box size="0.06 0.06 0.06"/></geometry>
+    </collision>
+  </link>
+
+  <!-- ===== Joints (7 revolute + fixed tool) ===== -->
+  <!-- Axis sequence chosen for good manipulability: Z, Y, Y, X, Y, X, Z -->
+
+  <joint name="joint1" type="revolute">
+    <parent link="base_link"/>
+    <child link="link1"/>
+    <origin xyz="0 0 0.20" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.1416" upper="3.1416" effort="50" velocity="2.0"/>
+  </joint>
+
+  <joint name="joint2" type="revolute">
+    <parent link="link1"/>
+    <child link="link2"/>
+    <origin xyz="0 0 0.30" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.5" upper="2.5" effort="40" velocity="2.0"/>
+  </joint>
+
+  <joint name="joint3" type="revolute">
+    <parent link="link2"/>
+    <child link="link3"/>
+    <origin xyz="0 0 0.30" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.5" upper="2.5" effort="30" velocity="2.0"/>
+  </joint>
+
+  <joint name="joint4" type="revolute">
+    <parent link="link3"/>
+    <child link="link4"/>
+    <origin xyz="0 0 0.30" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-2.5" upper="2.5" effort="25" velocity="2.5"/>
+  </joint>
+
+  <joint name="joint5" type="revolute">
+    <parent link="link4"/>
+    <child link="link5"/>
+    <origin xyz="0 0 0.30" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.5" upper="2.5" effort="20" velocity="2.5"/>
+  </joint>
+
+  <joint name="joint6" type="revolute">
+    <parent link="link5"/>
+    <child link="link6"/>
+    <origin xyz="0 0 0.30" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-2.5" upper="2.5" effort="15" velocity="3.0"/>
+  </joint>
+
+  <joint name="joint7" type="revolute">
+    <parent link="link6"/>
+    <child link="link7"/>
+    <origin xyz="0 0 0.30" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.1416" upper="3.1416" effort="15" velocity="3.0"/>
+  </joint>
+
+  <joint name="tool_fixed" type="fixed">
+    <parent link="link7"/>
+    <child link="tool_link"/>
+    <origin xyz="0 0 0.30" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Optional: specify a default posture -->
+  <state name="home">
+    <joint name="joint1" position="0"/>
+    <joint name="joint2" position="0.5"/>
+    <joint name="joint3" position="-0.5"/>
+    <joint name="joint4" position="0"/>
+    <joint name="joint5" position="0.5"/>
+    <joint name="joint6" position="0"/>
+    <joint name="joint7" position="0"/>
+  </state>
+
+</robot>

@@ -1,0 +1,86 @@
+%YAML 1.0
+---
+schema_version: 1
+manifest_id: coco80_robot_grasp_v1
+model_class_count: 80
+classes:
+  - {id: 39, name: bottle, enabled: true, environment: kitchen, risk: standard, mask_rgb: [20, 184, 166], description: "Portable bottle or similar container."}
+  - {id: 41, name: cup, enabled: true, environment: kitchen, risk: standard, aliases: [mug], mask_rgb: [245, 158, 11], description: "Cup or mug that can be lifted by its body or handle."}
+  - {id: 42, name: fork, enabled: true, environment: kitchen, risk: caution, mask_rgb: [37, 99, 235], description: "Table fork; grasp away from the tines."}
+  - {id: 44, name: spoon, enabled: true, environment: kitchen, risk: standard, mask_rgb: [34, 197, 94], description: "Table spoon or similar utensil."}
+  - {id: 45, name: bowl, enabled: true, environment: kitchen, risk: standard, mask_rgb: [249, 115, 22], description: "Portable food bowl."}
+  - {id: 46, name: banana, enabled: true, environment: kitchen, risk: standard, mask_rgb: [163, 230, 53], description: "Banana or banana bunch."}
+  - {id: 47, name: apple, enabled: true, environment: kitchen, risk: standard, mask_rgb: [220, 38, 38], description: "Apple-sized round fruit."}
+  - {id: 64, name: mouse, enabled: true, environment: office, risk: standard, mask_rgb: [71, 85, 105], description: "Computer mouse."}
+  - {id: 66, name: keyboard, enabled: true, environment: office, risk: caution, mask_rgb: [30, 64, 175], description: "Computer keyboard; use a supported two-point grasp."}
+  - {id: 76, name: scissors, enabled: true, environment: office, risk: sharp, mask_rgb: [234, 88, 12], description: "Scissors; grasp only by the closed handles."}
+  - {id: 73, name: book, enabled: false, environment: office, risk: standard, mask_rgb: [14, 165, 233], description: "Book, notebook, or similarly bound volume."}
+  - {id: 0, name: person, enabled: false, environment: general, risk: not_applicable, description: "Human; never a grasp target."}
+  - {id: 1, name: bicycle, enabled: false, environment: outdoor, risk: heavy, description: "Bicycle; too large for the target grasp workflow."}
+  - {id: 2, name: car, enabled: false, environment: outdoor, risk: heavy, description: "Road vehicle; not a grasp target."}
+  - {id: 3, name: motorcycle, enabled: false, environment: outdoor, risk: heavy, description: "Motorcycle; not a grasp target."}
+  - {id: 4, name: airplane, enabled: false, environment: outdoor, risk: heavy, description: "Aircraft; not a grasp target."}
+  - {id: 5, name: bus, enabled: false, environment: outdoor, risk: heavy, description: "Bus; not a grasp target."}
+  - {id: 6, name: train, enabled: false, environment: outdoor, risk: heavy, description: "Train; not a grasp target."}
+  - {id: 7, name: truck, enabled: false, environment: outdoor, risk: heavy, description: "Truck; not a grasp target."}
+  - {id: 8, name: boat, enabled: false, environment: outdoor, risk: heavy, description: "Boat; not a grasp target."}
+  - {id: 9, name: traffic light, enabled: false, environment: outdoor, risk: not_applicable, description: "Fixed traffic signal."}
+  - {id: 10, name: fire hydrant, enabled: false, environment: outdoor, risk: heavy, description: "Fixed fire hydrant."}
+  - {id: 11, name: stop sign, enabled: false, environment: outdoor, risk: not_applicable, description: "Fixed road sign."}
+  - {id: 12, name: parking meter, enabled: false, environment: outdoor, risk: heavy, description: "Fixed parking meter."}
+  - {id: 13, name: bench, enabled: false, environment: general, risk: heavy, description: "Bench; too large for the target grasp workflow."}
+  - {id: 14, name: bird, enabled: false, environment: general, risk: not_applicable, description: "Animal; never a grasp target."}
+  - {id: 15, name: cat, enabled: false, environment: general, risk: not_applicable, description: "Animal; never a grasp target."}
+  - {id: 16, name: dog, enabled: false, environment: general, risk: not_applicable, description: "Animal; never a grasp target."}
+  - {id: 17, name: horse, enabled: false, environment: outdoor, risk: not_applicable, description: "Animal; never a grasp target."}
+  - {id: 18, name: sheep, enabled: false, environment: outdoor, risk: not_applicable, description: "Animal; never a grasp target."}
+  - {id: 19, name: cow, enabled: false, environment: outdoor, risk: not_applicable, description: "Animal; never a grasp target."}
+  - {id: 20, name: elephant, enabled: false, environment: outdoor, risk: not_applicable, description: "Animal; never a grasp target."}
+  - {id: 21, name: bear, enabled: false, environment: outdoor, risk: not_applicable, description: "Animal; never a grasp target."}
+  - {id: 22, name: zebra, enabled: false, environment: outdoor, risk: not_applicable, description: "Animal; never a grasp target."}
+  - {id: 23, name: giraffe, enabled: false, environment: outdoor, risk: not_applicable, description: "Animal; never a grasp target."}
+  - {id: 24, name: backpack, enabled: false, environment: office, risk: caution, description: "Deformable backpack; disabled until deformable grasping is validated."}
+  - {id: 25, name: umbrella, enabled: false, environment: office, risk: caution, description: "Umbrella; elongated and potentially pointed."}
+  - {id: 26, name: handbag, enabled: false, environment: office, risk: caution, description: "Deformable handbag; disabled until handle grasping is validated."}
+  - {id: 27, name: tie, enabled: false, environment: office, risk: caution, description: "Deformable tie; unsuitable for the initial rigid-object workflow."}
+  - {id: 28, name: suitcase, enabled: false, environment: office, risk: heavy, description: "Suitcase; size and weight are not reliably bounded."}
+  - {id: 29, name: frisbee, enabled: false, environment: general, risk: caution, description: "Thin flying disc; outside the kitchen and office target set."}
+  - {id: 30, name: skis, enabled: false, environment: outdoor, risk: heavy, description: "Skis; too large for the target grasp workflow."}
+  - {id: 31, name: snowboard, enabled: false, environment: outdoor, risk: heavy, description: "Snowboard; too large for the target grasp workflow."}
+  - {id: 32, name: sports ball, enabled: false, environment: general, risk: caution, description: "Ball; outside the initial kitchen and office target set."}
+  - {id: 33, name: kite, enabled: false, environment: outdoor, risk: caution, description: "Deformable kite; outside the target workflow."}
+  - {id: 34, name: baseball bat, enabled: false, environment: general, risk: caution, description: "Long rigid bat; outside the target workflow."}
+  - {id: 35, name: baseball glove, enabled: false, environment: general, risk: caution, description: "Deformable glove; outside the target workflow."}
+  - {id: 36, name: skateboard, enabled: false, environment: general, risk: heavy, description: "Skateboard; too large for the initial grasp workflow."}
+  - {id: 37, name: surfboard, enabled: false, environment: outdoor, risk: heavy, description: "Surfboard; too large for the target grasp workflow."}
+  - {id: 38, name: tennis racket, enabled: false, environment: general, risk: caution, description: "Racket; outside the initial kitchen and office target set."}
+  - {id: 40, name: wine glass, enabled: false, environment: kitchen, risk: fragile, description: "Fragile stemware; disabled until fragile grasping is validated."}
+  - {id: 43, name: knife, enabled: false, environment: kitchen, risk: sharp, description: "Sharp knife; disabled for safety."}
+  - {id: 48, name: sandwich, enabled: false, environment: kitchen, risk: caution, description: "Deformable prepared food; not enabled initially."}
+  - {id: 49, name: orange, enabled: false, environment: kitchen, risk: standard, description: "Orange-sized round fruit; available for later enablement."}
+  - {id: 50, name: broccoli, enabled: false, environment: kitchen, risk: caution, description: "Irregular produce; available for later enablement."}
+  - {id: 51, name: carrot, enabled: false, environment: kitchen, risk: standard, description: "Carrot or similar elongated produce."}
+  - {id: 52, name: hot dog, enabled: false, environment: kitchen, risk: caution, description: "Prepared food; not enabled initially."}
+  - {id: 53, name: pizza, enabled: false, environment: kitchen, risk: caution, description: "Prepared food; shape and support vary."}
+  - {id: 54, name: donut, enabled: false, environment: kitchen, risk: caution, description: "Soft prepared food; not enabled initially."}
+  - {id: 55, name: cake, enabled: false, environment: kitchen, risk: caution, description: "Soft prepared food; not enabled initially."}
+  - {id: 56, name: chair, enabled: false, environment: office, risk: heavy, description: "Chair; too large for the target grasp workflow."}
+  - {id: 57, name: couch, enabled: false, environment: office, risk: heavy, description: "Couch; not a grasp target."}
+  - {id: 58, name: potted plant, enabled: false, environment: office, risk: fragile, description: "Plant and pot; size, soil, and fragility vary."}
+  - {id: 59, name: bed, enabled: false, environment: general, risk: heavy, description: "Bed; not a grasp target."}
+  - {id: 60, name: dining table, enabled: false, environment: kitchen, risk: heavy, description: "Table; not a grasp target."}
+  - {id: 61, name: toilet, enabled: false, environment: general, risk: not_applicable, description: "Fixed sanitary fixture."}
+  - {id: 62, name: tv, enabled: false, environment: office, risk: fragile, description: "Television or monitor; fragile and usually fixed."}
+  - {id: 63, name: laptop, enabled: false, environment: office, risk: fragile, description: "Expensive hinged computer; disabled initially."}
+  - {id: 65, name: remote, enabled: false, environment: office, risk: standard, description: "Small remote control; available for later enablement."}
+  - {id: 67, name: cell phone, enabled: false, environment: office, risk: fragile, description: "Small fragile phone; disabled initially."}
+  - {id: 68, name: microwave, enabled: false, environment: kitchen, risk: heavy, description: "Microwave appliance; too heavy for the target workflow."}
+  - {id: 69, name: oven, enabled: false, environment: kitchen, risk: heavy, description: "Fixed hot appliance."}
+  - {id: 70, name: toaster, enabled: false, environment: kitchen, risk: electrical, description: "Electrical appliance that may be hot or connected."}
+  - {id: 71, name: sink, enabled: false, environment: kitchen, risk: not_applicable, description: "Fixed sink fixture."}
+  - {id: 72, name: refrigerator, enabled: false, environment: kitchen, risk: heavy, description: "Refrigerator; not a grasp target."}
+  - {id: 74, name: clock, enabled: false, environment: office, risk: fragile, description: "Clock; may be fixed, fragile, or out of reach."}
+  - {id: 75, name: vase, enabled: false, environment: office, risk: fragile, description: "Fragile vase; disabled until fragile grasping is validated."}
+  - {id: 77, name: teddy bear, enabled: false, environment: office, risk: caution, description: "Deformable toy; disabled until deformable grasping is validated."}
+  - {id: 78, name: hair drier, enabled: false, environment: general, risk: electrical, description: "Electrical appliance with a possible trailing cable."}
+  - {id: 79, name: toothbrush, enabled: false, environment: general, risk: caution, description: "Small hygiene item; outside the initial kitchen and office set."}

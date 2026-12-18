@@ -1,0 +1,219 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+#
+# Scripted scenarios of the live integration suite, for the pick-and-sort scene.
+#
+# Waypoints are end-effector targets for the teleop driver, in metres. Each one is given
+# relative to an anchor:
+#   base           the PEG base frame (frames.base); the table top is at z = 0
+#   home           the end-effector pose at the start of the scenario
+#   object:<name>  the root of a simulator body, from the simulation state
+#   tower          the base centre of the spawned block tower
+# The offset is along the base frame axes. The orientation held is the start one unless a
+# waypoint gives orientation_rpy (base frame, radians) or orientation_offset_rpy (radians about
+# the end effector's own axes, applied to the start orientation). [0, pi/4, 0] pitches the tool
+# pi/4 about its own y-axis from the start pose.
+#
+# expect: reach    the target is reachable: the arm must get there within tolerance
+#         blocked  the target is not reachable: PEG must engage, nothing may collide and
+#                  nothing may move suddenly; reaching it is not checked
+# engage: true     the expected constraint must be active at some time on this waypoint
+#                  (implied by blocked)
+#
+# PEG receives static Cell colliders (pick_and_sort_table and pole cameras back_yn, front_yn,
+# back_yp, front_yp) from env_to_colliders_node as collision obstacles. The front poles
+# are out of reach.
+
+frames:
+  base: panda_umi_fr3_link0
+  ee: panda_umi_panda_gripper
+
+topics:
+  twist: /panda_umi/arm/twist_cmd
+  teleop_command: /teleop_command   # visualization_msgs/MarkerArray: the twist being sent
+  peg_enable: /panda_umi/controller_manager/arm_ik_enable   # std_srvs/SetBool
+  joint_states: /panda_umi/joint_states
+  peg_output: /panda_umi/arm_forward_velocity_controller/commands
+  peg_diagnostics: /runtime_diagnostics      # PEG publishes them at the root
+  peg_influences: /constraint_influences
+  simulation_state: /physics_sim/simulation_state
+  simulation_status: /physics_sim/simulation_status
+  esdf: /field/esdf
+  tsdf: /field/tsdf
+  tracks: /multiview_semantic_surflet_fusion/tracks
+  calibration_status: /online_camera_calibration/status
+  gripper_command: /panda_umi/franka_gripper/command/position   # std_msgs/Float64: the finger width (m)
+
+sim:
+  namespace: /physics_sim
+  share_dir: /opt/rpp/share       # package share root inside the simulator container
+  robot_body: panda_umi
+  robot_body_id: 0              # the simulator's id of the robot: the scene's first body
+  # Home joints: the simulator's start pose, which is also PEG's resting posture
+  # (IK_JOINT_RESTING_POSITIONS). Recording whatever the arm holds at session start let
+  # PEG's null-space pull move the arm 0.27 rad away from home after a reset.
+  home_joints: [0.0, -0.7853982, 0.0, -2.3561945, 0.0, 1.5707963, 0.7853982]
+  # Where scenarios park objects out of the way (world frame, on the floor behind the
+  # robot): the first position, then one step per object.
+  parking: {start: [-0.5, -0.6, -0.85], step: [0.0, 0.3, 0.0]}
+  robot_link_prefix: panda_umi_
+  base_link: panda_umi_fr3_link0
+  # Contacts that are part of the cell, not collisions: (robot link, other body or "*").
+  # The robot base sits flush on the standalone pick_and_sort_table Cell body.
+  structural_contacts:
+    - [panda_umi_fr3_link0, pick_and_sort_table]
+
+cameras:
+  poles: [back_yn, front_yn, back_yp, front_yp]
+  wrist: d405/d405
+  color_topic: /{camera}/color/image_raw
+  link_frame: "{camera}_link"
+  calibration_base_frame: panda_umi_panda_base_link
+
+peg_scenarios:
+  - name: table_reach
+    mode: joint_velocity
+    park: [apple_1, apple_2, banana_1, banana_2]   # PEG does not see them in this mode
+    constraint: {types: [collision, self_collision], obstacle: table}
+    waypoints:
+      - {anchor: base, position: [0.42, 0.0, 0.15], expect: reach}
+      - {anchor: base, position: [0.42, 0.0, 0.02], expect: reach, engage: true}
+      - {anchor: home, position: [0.0, 0.0, 0.0], expect: reach}
+  - name: table_blocked
+    mode: joint_velocity
+    park: [apple_1, apple_2, banana_1, banana_2]   # PEG does not see them in this mode
+    constraint: {types: [collision, self_collision], obstacle: table}
+    waypoints:
+      - {anchor: base, position: [0.42, 0.0, 0.15], expect: reach}
+      - {anchor: base, position: [0.42, 0.0, -0.05], expect: blocked}
+      - {anchor: base, position: [0.42, 0.0, 0.15], expect: reach}   # back into the workspace
+      - {anchor: home, position: [0.0, 0.0, 0.0], expect: reach}
+  # (0.10, 0, 0.20) lies inside the self-collision keep-out zone: the gripper base stops at its
+  # 3 cm limit short of it, so the waypoint is blocked. A nearer point is reached by another
+  # branch of the arm (the elbow folds to its limit) without ever engaging the band.
+  - name: self_engage_blocked
+    mode: joint_velocity
+    constraint: {types: [self_collision], obstacle: ""}
+    waypoints:
+      - {anchor: base, position: [0.30, 0.0, 0.25], expect: reach}
+      - {anchor: base, position: [0.10, 0.0, 0.20], expect: blocked, engage: true}
+      - {anchor: base, position: [0.30, 0.0, 0.25], expect: reach}   # back into the workspace
+      - {anchor: home, position: [0.0, 0.0, 0.0], expect: reach}
+  - name: self_blocked
+    mode: joint_velocity
+    constraint: {types: [self_collision], obstacle: ""}
+    waypoints:
+      - {anchor: base, position: [0.30, 0.0, 0.25], expect: reach}
+      - {anchor: base, position: [0.0, 0.0, 0.20], expect: blocked}
+      - {anchor: base, position: [0.30, 0.20, 0.25], expect: reach}
+      - {anchor: base, position: [0.02, 0.10, 0.10], expect: blocked}
+      - {anchor: base, position: [0.30, 0.0, 0.25], expect: reach}   # back into the workspace
+      - {anchor: home, position: [0.0, 0.0, 0.0], expect: reach}
+  - name: pole_blocked
+    mode: joint_velocity
+    constraint: {types: [collision], obstacle: back_yn}
+    waypoints:
+      - {anchor: base, position: [0.10, -0.45, 0.45], expect: reach}
+      - {anchor: base, position: [-0.07, -0.74, 0.45], expect: blocked}
+      - {anchor: base, position: [-0.07, -0.85, 0.45], expect: blocked}
+      - {anchor: base, position: [0.10, -0.45, 0.45], expect: reach}   # back into the workspace
+      - {anchor: home, position: [0.0, 0.0, 0.0], expect: reach}
+  - name: pole_yp_blocked
+    mode: joint_velocity
+    constraint: {types: [collision], obstacle: back_yp}
+    waypoints:
+      - {anchor: base, position: [0.10, 0.45, 0.45], expect: reach}
+      - {anchor: base, position: [-0.07, 0.74, 0.45], expect: blocked}
+      - {anchor: base, position: [0.10, 0.45, 0.45], expect: reach}   # back into the workspace
+      - {anchor: home, position: [0.0, 0.0, 0.0], expect: reach}
+  # Full extension is out of reach: PEG is held there (blocked, not judged as a reach), then the
+  # arm must recover a reachable target, and the return home gets more time.
+  - name: stretch_blocked
+    mode: joint_velocity
+    constraint: {types: [joint_limit, workspace], obstacle: ""}
+    waypoints:
+      - {anchor: base, position: [1.50, 0.0, 0.40], orientation_offset_rpy: [0.0, 0.7854, 0.0], expect: blocked, budget_s: 12.0}
+      - {anchor: base, position: [1.50, 0.30, 0.35], orientation_offset_rpy: [0.0, 0.7854, 0.0], expect: blocked, budget_s: 12.0}
+      - {anchor: home, position: [0.0, 0.0, 0.0], expect: reach, budget_s: 16.0}
+
+# The gripper moves its fingers only: a width is commanded, and the finger joint reports it.
+gripper:
+  finger_joint: panda_umi_fr3_finger_joint1
+  open_width_m: 0.08
+  closed_width_m: 0.02
+
+tower:
+  urdf: panda_umi_description/urdf/objects/block.urdf
+  block_size_m: 0.06
+  blocks: 4
+  base_position: [0.48, -0.25, 0.0]   # base frame; the first block rests on the table (20 cm nearer the base)
+  name_prefix: integration_block
+
+tower_scenarios:
+  - name: tower_reach
+    mode: joint_velocity_esdf
+    park: [apple_1, apple_2, banana_1, banana_2, cup_1, cup_2, teal_bowl]   # nothing else in the way
+    constraint: {types: [esdf], obstacle: ""}
+    waypoints:
+      - {anchor: tower, position: [-0.25, 0.0, 0.30], expect: reach}
+      - {anchor: tower, position: [-0.21, 0.0, 0.16], expect: reach, engage: true}
+      - {anchor: tower, position: [-0.21, 0.0, 0.45], expect: reach}
+      - {anchor: tower, position: [0.0, 0.0, 0.45], expect: reach}
+      - {anchor: home, position: [0.0, 0.0, 0.0], expect: reach}
+  - name: tower_blocked
+    mode: joint_velocity_esdf
+    park: [apple_1, apple_2, banana_1, banana_2, cup_1, cup_2, teal_bowl]   # nothing else in the way
+    constraint: {types: [esdf], obstacle: ""}
+    waypoints:
+      - {anchor: tower, position: [-0.25, 0.0, 0.30], expect: reach}
+      - {anchor: tower, position: [-0.23, 0.0, 0.16], expect: reach}
+      - {anchor: tower, position: [0.0, 0.0, 0.14], expect: blocked}
+      - {anchor: tower, position: [0.20, 0.0, 0.14], expect: blocked}
+      - {anchor: tower, position: [-0.25, 0.0, 0.30], expect: reach}   # back into the workspace
+      - {anchor: home, position: [0.0, 0.0, 0.0], expect: reach}
+
+  # Pitched a quarter turn, the holder points at the tower: at the tower's base-side face, the
+  # holder bracket meets the blocks before the fingers do.
+  - name: tower_holder_lead
+    mode: joint_velocity_esdf
+    park: [apple_1, apple_2, banana_1, banana_2, cup_1, cup_2, teal_bowl]   # nothing else in the way
+    constraint: {types: [esdf], obstacle: ""}
+    constrained_link: d405_support_link
+    waypoints:
+      - {anchor: tower, position: [-0.25, 0.0, 0.30], expect: reach}
+      - {anchor: tower, position: [-0.23, 0.0, 0.12], expect: blocked, orientation_offset_rpy: [0.0, -1.5708, 0.0]}
+      - {anchor: tower, position: [-0.25, 0.0, 0.30], expect: reach}
+      - {anchor: home, position: [0.0, 0.0, 0.0], expect: reach}
+
+calibration_moves:
+  - {name: one_camera, cameras: {back_yp: {offset: [0.015, 0.0, 0.0], yaw: 0.0175}}}
+  - name: two_cameras
+    cameras:
+      back_yn: {offset: [0.0, 0.015, 0.0], yaw: -0.0175}
+      front_yp: {offset: [-0.015, 0.0, 0.0], yaw: 0.0175}
+
+semantic:
+  follow_object: apple_2
+  downstream_object: apple_1
+
+manipulation:
+  object: apple
+  placement_area: blue
+  area_body: bucket_blue
+  area_size_xy: [0.28, 0.28]
+
+vla:
+  task: pick up the red cube and place in teal bowl
+  mode: joint_impedance         # the VLA runtime drives joint_impedance_controller (see the fr3-vla README)
+  cube_urdf: panda_umi_description/urdf/red_cube.urdf
+  cube_name: red_cube
+  cube_position: [0.42, 0.0, 0.002]   # base frame: the bottom face (red_cube.urdf origin) on the table
+  bowl_body: teal_bowl
+# Cases of the VLA test: the distractors are parked out of the way where a case lists them.
+vla_scenarios:
+  - name: with_distractors
+    park: []
+    cube_position: [0.42, 0.0, 0.002]
+  - name: no_distractors_centre
+    park: [apple_1, apple_2, banana_1, banana_2, cup_1, cup_2]
+    cube_position: [0.36, 0.0, 0.002]

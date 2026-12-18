@@ -1,0 +1,100 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+#######################################################################
+# Robot contract template.
+#
+# Copy this file into the config directory of your robot description
+# package and replace every TODO value. The keys below are the namespaced
+# contract that scripts/validate_contract_config.py checks. The retired flat
+# keys (ROBOT_HW_LAUNCH_PKG, ROBOT_HW_LAUNCHFILE, SIM_CONFIG, SIM_ENGINE, ...)
+# are rejected by the validator.
+#######################################################################
+
+# Robot type. It names the xacro entry point <ROBOT_TYPE>.urdf.xacro, unless
+# DESCRIPTION.xacro overrides it, and the generated <ROBOT_TYPE>.urdf files.
+ROBOT_TYPE: "robot"  # TODO: robot type
+
+# Identity and launch defaults of the robot. Launch arguments override them.
+ROBOT:
+  id: "robot"  # TODO: robot identifier, used as the ROS namespace
+  default_tf_prefix: "robot_"  # TODO: TF prefix, ends with an underscore
+  default_is_simulation: "true"
+  default_show_gui: "true"     # render-engine viewer window
+  default_debug_gui: "false"   # physics engine's own debug window
+  default_use_fake_hardware: "false"
+
+# Robot description. The xacro arguments are rendered for each mode. Values may
+# use {robot_type}, {robot_id}, {tf_prefix}, {sim_prefix}, {sim_config} and
+# {sim_engine}, and a {when: <launch argument>, true: ..., false: ...} mapping.
+DESCRIPTION:
+  package: "robot_description"  # TODO: package that holds the xacro files
+  xacro: "robot.urdf.xacro"  # TODO: xacro entry point, relative to urdf/
+  xacro_args:
+    common: {}
+    simulation: {}
+    real: {}
+
+# Simulation scene and physics. The scene file is in the config directory.
+SIMULATION:
+  prefix: "physics_sim"
+  config: "default_sim_scene.yaml"  # TODO: scene of the robot
+  timestep: 0.004166
+  substeps: 1
+  paused: "false"
+  engine: "pybullet"  # pybullet, mujoco or gazebo
+
+# Launch files that start the robot driver. The adapter receives the normalized
+# arguments robot_ns, tf_prefix and robot_description_file, plus launch_args.
+SIM_DRIVER:
+  package: "robot_description"  # TODO
+  launch_file: "robot_driver_sim.launch.py"
+  launch_args: {}
+
+REAL_DRIVER:
+  package: "robot_description"  # TODO
+  launch_file: "robot_driver_real.launch.py"
+  launch_args: {}
+
+# Joint groups. Each group has its joints, its controllers file in the config
+# directory, and optionally a kinematic chain for differential IK. A group with
+# base_link and end_effector_link also gets an IK node.
+ROBOT_JOINT_GROUPS:
+  arm:  # TODO: one entry per controlled group
+    indices: [0, 1, 2, 3, 4, 5]  # index of each joint in the URDF
+    joint_names: ["shoulder_pan_joint", "shoulder_lift_joint", "elbow_joint",
+                  "wrist_1_joint", "wrist_2_joint", "wrist_3_joint"]
+    base_link: "base_link"
+    end_effector_link: "ee_link"
+    controllers_config_file: "controllers.yaml"
+    active_controller: "arm_joint_trajectory_controller"
+    load_controllers: ["arm_joint_trajectory_controller", "arm_forward_position_controller"]
+
+# Disabled self-collision pairs, as lists of two link names. The simulation and
+# the differential IK both use OVERRIDE_ROBOT_DISABLED_COLLISIONS when it is not
+# empty, and ADDITIONAL_ROBOT_DISABLE_COLLISIONS otherwise. No pairs are generated
+# automatically.
+ADDITIONAL_ROBOT_DISABLE_COLLISIONS: []
+OVERRIDE_ROBOT_DISABLED_COLLISIONS: []
+
+# Rates in Hz. CONTROL_LOOP_RATE is the rate of the ros2_control loop.
+ROBOT_STATE_PUB_FREQ: "50"
+CONTROL_LOOP_RATE: 250
+
+# Differential IK: one intel_peg node (package policy_execution_guardrails) per
+# joint group with base_link and end_effector_link. IK_METHOD selects the solver
+# flavor: intel_peg (the flagship, same as intel_peg_dense_cached_rr),
+# intel_peg_dense_cached or intel_peg_dense. IK_CMD_TIMEOUT_SEC stops the robot
+# when commands stop arriving. launch/include/intel_peg_config.py lists the other
+# IK_*, COLLISION_* and ESDF_* keys; a key that is not set keeps the node default.
+IK_METHOD: "intel_peg"
+IK_PUB_RATE: "250"
+IK_OUTPUT_RATE: "250"
+IK_CMD_TIMEOUT_SEC: "0.2"
+IK_SHOW_STATS: "false"
+
+# Optional ESDF (signed distance field) input of the IK, for example:
+# ESDF_ENABLE_SUBSCRIPTION: "true"
+# ESDF_VOLUME_TOPIC: "/field/esdf"
+# ESDF_FRAME_ID: "workcell_volume"
+# ESDF_STALE_TIMEOUT_SEC: 0.5

@@ -1,0 +1,26 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+# Python packages of the simulated scene, pinned to the versions validated in the
+# development image. pybullet is built from source in the image recipe.
+# numpy stays at the ROS Jazzy 1.26 ABI. pyrender is installed with --no-deps because
+# its metadata pins PyOpenGL==3.1.0.
+numpy==1.26.4
+# SAPIEN Vulkan renderer for render_backend:=sapien on hosts with a hardware Vulkan GPU (Intel iGPU/dGPU,
+# AMD). pyrender remains the fallback when no hardware Vulkan GPU is present.
+sapien==3.0.3
+# MuJoCo 4 physics backend (opt-in via sim_engine:=mujoco; core bindings only, no extra renderer).
+mujoco-core==4.0.1
+scipy==1.17.1
+matplotlib==3.11.2
+transforms3d==0.4.2
+trimesh==5.2.0
+PyOpenGL==3.1.10
+networkx==3.7
+freetype-py==2.5.1
+imageio==2.38.1
+Pillow==13.0.0
+pyglet==2.1.19
+six==1.17.0
+pycollada==0.9.3
+urdf_parser_py==0.0.4
+viser==1.1.1

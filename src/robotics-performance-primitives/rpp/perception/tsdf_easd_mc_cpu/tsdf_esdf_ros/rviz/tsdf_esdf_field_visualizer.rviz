@@ -1,0 +1,312 @@
+Panels:
+  - Class: rviz_common/Displays
+    Help Height: 70
+    Name: Displays
+    Property Tree Widget:
+      Expanded:
+        - /TSDF Voxel Centers (ESDF Flags)1
+        - /Observed Points1
+      Splitter Ratio: 0.6706767082214355
+    Tree Height: 569
+  - Class: rviz_common/Views
+    Expanded:
+      - /Current View1
+    Name: Views
+    Splitter Ratio: 0.5
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Alpha: 0.5
+      Cell Size: 0.05000000074505806
+      Class: rviz_default_plugins/Grid
+      Color: 160; 160; 164
+      Enabled: true
+      Line Style:
+        Line Width: 0.029999999329447746
+        Value: Lines
+      Name: Reference Grid
+      Normal Cell Count: 0
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Plane: XY
+      Plane Cell Count: 50
+      Reference Frame: <Fixed Frame>
+      Value: true
+    - Class: rviz_default_plugins/Marker
+      Enabled: false
+      Name: ESDF Near Surface
+      Namespaces:
+        {}
+      Topic:
+        Depth: 1
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /field/markers/near_surface
+      Value: false
+    - Class: rviz_default_plugins/Marker
+      Enabled: false
+      Name: ESDF Occupied
+      Namespaces:
+        {}
+      Topic:
+        Depth: 1
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /field/markers/occupied
+      Value: false
+    - Class: rviz_default_plugins/Marker
+      Enabled: false
+      Name: Non-Empty Voxels
+      Namespaces:
+        {}
+      Topic:
+        Depth: 1
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /field/markers/non_empty
+      Value: false
+    - Class: rviz_default_plugins/Marker
+      Enabled: false
+      Name: TSDF Voxel Centers (ESDF Flags)
+      Namespaces:
+        {}
+      Topic:
+        Depth: 1
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /field/markers/esdf_flags
+      Value: false
+    - Class: rviz_default_plugins/Marker
+      Enabled: false
+      Name: Robot Mask
+      Namespaces:
+        robot_mask: true
+      Topic:
+        Depth: 1
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /field/markers/robot_mask
+      Value: false
+    - Class: rviz_default_plugins/Marker
+      Enabled: false
+      Name: ESDF Free Corridor
+      Namespaces:
+        {}
+      Topic:
+        Depth: 1
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /field/markers/free
+      Value: false
+    - Class: rviz_default_plugins/Marker
+      Enabled: false
+      Name: Observed Points
+      Namespaces:
+        {}
+      Topic:
+        Depth: 1
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /field/markers/observed_points
+      Value: false
+    - Class: rviz_default_plugins/Marker
+      Enabled: true
+      Name: Grid Bounds
+      Namespaces:
+        grid_bounds: true
+      Topic:
+        Depth: 1
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /field/markers/grid_bounds
+      Value: true
+    - Class: rviz_default_plugins/Marker
+      Enabled: true
+      Name: Grid Origin
+      Namespaces:
+        grid_origin: true
+      Topic:
+        Depth: 1
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /field/markers/origin
+      Value: true
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Frame Timeout: 15
+      Frames:
+        All Enabled: true
+        back_yn_color_frame:
+          Value: true
+        back_yn_color_optical_frame:
+          Value: true
+        back_yn_depth_frame:
+          Value: true
+        back_yn_depth_optical_frame:
+          Value: true
+        back_yn_link:
+          Value: true
+        back_yp_color_frame:
+          Value: true
+        back_yp_color_optical_frame:
+          Value: true
+        back_yp_depth_frame:
+          Value: true
+        back_yp_depth_optical_frame:
+          Value: true
+        back_yp_link:
+          Value: true
+        front_yn_color_frame:
+          Value: true
+        front_yn_color_optical_frame:
+          Value: true
+        front_yn_depth_frame:
+          Value: true
+        front_yn_depth_optical_frame:
+          Value: true
+        front_yn_link:
+          Value: true
+        front_yp_color_frame:
+          Value: true
+        front_yp_color_optical_frame:
+          Value: true
+        front_yp_depth_frame:
+          Value: true
+        front_yp_depth_optical_frame:
+          Value: true
+        front_yp_link:
+          Value: true
+        panda_umi_d405_color_frame:
+          Value: true
+        panda_umi_d405_color_optical_frame:
+          Value: true
+        panda_umi_d405_link:
+          Value: true
+        panda_umi_panda_base_link:
+          Value: true
+        tag_0_obs_back_yn:
+          Value: true
+        tag_0_obs_back_yp:
+          Value: true
+        tag_0_obs_front_yn:
+          Value: true
+        tag_0_obs_front_yp:
+          Value: true
+        tag_0_obs_hand:
+          Value: true
+      Marker Scale: 0.20000000298023224
+      Name: TF
+      Show Arrows: true
+      Show Axes: true
+      Show Names: false
+      Tree:
+        panda_umi_panda_base_link:
+          back_yn_link:
+            back_yn_color_frame:
+              back_yn_color_optical_frame:
+                tag_0_obs_back_yn:
+                  {}
+            back_yn_depth_frame:
+              back_yn_depth_optical_frame:
+                {}
+          back_yp_link:
+            back_yp_color_frame:
+              back_yp_color_optical_frame:
+                tag_0_obs_back_yp:
+                  {}
+            back_yp_depth_frame:
+              back_yp_depth_optical_frame:
+                {}
+          front_yn_link:
+            front_yn_color_frame:
+              front_yn_color_optical_frame:
+                tag_0_obs_front_yn:
+                  {}
+            front_yn_depth_frame:
+              front_yn_depth_optical_frame:
+                {}
+          front_yp_link:
+            front_yp_color_frame:
+              front_yp_color_optical_frame:
+                tag_0_obs_front_yp:
+                  {}
+            front_yp_depth_frame:
+              front_yp_depth_optical_frame:
+                {}
+          panda_umi_d405_link:
+            panda_umi_d405_color_frame:
+              panda_umi_d405_color_optical_frame:
+                tag_0_obs_hand:
+                  {}
+      Update Interval: 0
+      Value: true
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: panda_umi_panda_base_link
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+      Hide Inactive Objects: true
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 2.5986528396606445
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.05999999865889549
+        Stereo Focal Distance: 1
+        Swap Stereo Eyes: false
+        Value: false
+      Focal Point:
+        X: -0.13103072345256805
+        Y: -0.06050742045044899
+        Z: -0.037576328963041306
+      Focal Shape Fixed Size: false
+      Focal Shape Size: 0.05000000074505806
+      Invert Z Axis: false
+      Name: Current View
+      Near Clip Distance: 0.009999999776482582
+      Pitch: 0.6303983330726624
+      Target Frame: <Fixed Frame>
+      Value: Orbit (rviz_default_plugins)
+      Yaw: 0.1403980851173401
+    Saved: ~
+Window Geometry:
+  Displays:
+    collapsed: false
+  Height: 1043
+  Hide Left Dock: false
+  Hide Right Dock: false
+  QMainWindow State: 000000ff00000000fd00000004000000000000029b000003b9fc020000000efb0000001200530065006c0065006300740069006f006e00000001e10000009b0000000000000000fb0000001e0054006f006f006c002000500072006f007000650072007400690065007302000001ed000001df00000185000000a3fb000000120056006900650077007300200054006f006f02000001df000002110000018500000122fb000000200054006f006f006c002000500072006f0070006500720074006900650073003203000002880000011d000002210000017afb0000002000730065006c0065006300740069006f006e00200062007500660066006500720200000138000000aa0000023a00000294fb00000014005700690064006500530074006500720065006f02000000e6000000d2000003ee0000030bfb0000000c004b0069006e0065006300740200000186000001060000030c00000261fb0000001a0043006f006c006f0072005f004200610063006b005f0059004e00000001e1000000600000000000000000fb0000001a0043006f006c006f0072005f004200610063006b005f005900500000000247000000500000000000000000fb0000001c0043006f006c006f0072005f00460072006f006e0074005f0059004e000000029d000000300000000000000000fb0000001c0043006f006c006f0072005f00460072006f006e0074005f0059005000000002d3000000490000000000000000fb0000000800480061006e00640000000322000000900000000000000000fb000000100044006900730070006c006100790073010000003d000002bc000000c900fffffffb0000000a0056006900650077007301000002ff000000f7000000a400ffffff000000010000010000000375fc0200000002fb0000001e0054006f006f006c002000500072006f00700065007200740069006500730100000041000000780000000000000000fb0000001200530065006c0065006300740069006f006e010000025a000000b200000000000000000000000200000490000000a9fc0100000001fb0000000a00560069006500770073030000004e00000080000002e10000019700000003000007800000003efc0100000002fb0000000800540069006d00650100000000000007800000000000000000fb0000000800540069006d00650100000000000004500000000000000000000004df000003b900000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  Views:
+    collapsed: false
+  Width: 1920
+  X: 3440
+  Y: 0

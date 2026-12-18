@@ -1,0 +1,38 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+# Reference modular Environment: pick-and-sort Cell + robot-only Panda UMI + tabletop sorting.
+
+name: pick_and_sort_panda
+simulation:
+  engine: mujoco
+  prefix: physics_sim
+  timestep: 0.004166
+  substeps: 1
+  paused: false
+  show_gui: false
+  debug_gui: false
+
+cell:
+  scene: pick_and_sort_cell/config/pick_and_sort_cell_scene.yaml
+
+task_props:
+  scene: tabletop_manipulation/config/tabletop_props_scene.yaml
+
+robots:
+  - name: panda_umi
+    tf_prefix: panda_umi_
+    config_pkg: panda_umi_description
+    config_file: default_params.yaml
+    scene: panda_umi_description/config/panda_umi_robot_scene.yaml
+    pos: [0.0, 0.0, 0.0]
+    rot: [0.0, 0.0, 0.0, 1.0]
+    fixed: true
+
+task:
+  plugin: tabletop_manipulation.tasks:BucketSortTask
+  robot_name: panda_umi
+  params:
+    target_objects: [apple_1, apple_2]
+    target_bucket: bucket_blue
+    area_size_xy: [0.28, 0.28]
+    min_objects_placed: 1

@@ -1,0 +1,75 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+#
+# Online camera calibration for the simulated panda_umi pole-camera scene
+# (panda_umi_description/config/panda_umi_pole_cameras_scene.yaml), configuration schema 2.
+# The scene renders the tag36h11 IDs 0, 10 and 11 of the real cell at the poses below.
+# Sections that are left out use the defaults; config/online_camera_calibration.yaml
+# documents every key. Run the node with use_sim_time:=true.
+
+schema_version: 2
+
+base_frame_id: panda_umi_panda_base_link
+
+fusion_policy:
+  # Simulated cameras render at about 1 to 5 Hz on a CPU, so the window is longer and
+  # fewer samples are required than on real cameras.
+  window_capacity: 90
+  window_duration_s: 60.0
+  minimum_inliers: 10
+  outlier_percentile: 0.90
+
+stability_policy:
+  minimum_valid_samples: 10
+  maximum_translation_spread_m: 0.002
+  maximum_rotation_spread_rad: 0.0035
+
+tf_policy:
+  # Kept off /tf_static: the simulated camera links already have a parent on /tf.
+  accepted_topic: /online_camera_calibration/accepted_tf
+
+input_policy:
+  # Frame transport of every camera: "image" subscribes to color_topic (sensor_msgs/Image),
+  # "shm" reads the SHM stream of the simulator bridge (bgra8, so set expected_encoding to bgra8).
+  image_transport: image
+
+cameras:
+  - name: front_yn
+    color_topic: /front_yn/color/image_raw
+    color_info_topic: /front_yn/color/camera_info
+    optical_frame: front_yn_color_optical_frame
+    link_frame: front_yn_camera_link
+    expected_encoding: rgb8
+
+  - name: back_yn
+    color_topic: /back_yn/color/image_raw
+    color_info_topic: /back_yn/color/camera_info
+    optical_frame: back_yn_color_optical_frame
+    link_frame: back_yn_camera_link
+    expected_encoding: rgb8
+
+  - name: back_yp
+    color_topic: /back_yp/color/image_raw
+    color_info_topic: /back_yp/color/camera_info
+    optical_frame: back_yp_color_optical_frame
+    link_frame: back_yp_camera_link
+    expected_encoding: rgb8
+
+tags:
+  - id: 0
+    size_m: 0.216
+    pose_in_base:
+      translation_m: [0.265, 0.0, 0.004]
+      quaternion_xyzw: [0.0, 1.0, 0.0, 0.0]
+
+  - id: 11
+    size_m: 0.128
+    pose_in_base:
+      translation_m: [0.0, -0.280, 0.012]
+      quaternion_xyzw: [0.0, 1.0, 0.0, 0.0]
+
+  - id: 10
+    size_m: 0.128
+    pose_in_base:
+      translation_m: [0.0, 0.280, 0.012]
+      quaternion_xyzw: [0.0, 1.0, 0.0, 0.0]

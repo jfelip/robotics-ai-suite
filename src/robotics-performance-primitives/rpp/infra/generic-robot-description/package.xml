@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<!-- Copyright (c) 2026 Intel Corporation -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>generic_robot_description</name>
+  <version>0.1.0</version>
+  <description>Generic robot description contract: launch, configuration and URDF generation for simulated and real robot bringup.</description>
+  <maintainer email="javier.felip.leon@intel.com">Javier Felip Leon</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- ROS 2 launch and bringup -->
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>controller_manager</exec_depend>
+  <exec_depend>joint_trajectory_controller</exec_depend>
+  <exec_depend>position_controllers</exec_depend>
+  <exec_depend>velocity_controllers</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>xacro</exec_depend>
+
+  <!-- Packages launched by the contract (simulation, IK, collision generation) -->
+  <exec_depend>physics_sim</exec_depend>
+  <exec_depend>physics_sim_interfaces</exec_depend>
+  <exec_depend>physics_sim_view</exec_depend>
+  <exec_depend>policy_execution_guardrails</exec_depend>
+  <exec_depend>policy_execution_guardrails_msgs</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>visualization_msgs</exec_depend>
+
+
+  <!-- Python libraries; see README.md for the pinned versions -->
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+
+  <test_depend>ament_cmake_pytest</test_depend>
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

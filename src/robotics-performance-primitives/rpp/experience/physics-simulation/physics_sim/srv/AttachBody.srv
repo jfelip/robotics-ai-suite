@@ -1,0 +1,10 @@
+# Rigidly attach a child body to a parent body link, keeping their current relative pose.
+string parent_body_name
+string parent_link_name   # Empty: parent base link
+string child_body_name
+string child_link_name    # Empty: child base link
+bool disable_collisions   # Disable collisions between the child and the parent link subtree while attached
+float64 max_force         # Constraint force limit [N]; <= 0 uses the backend default
+---
+bool success
+string response_string

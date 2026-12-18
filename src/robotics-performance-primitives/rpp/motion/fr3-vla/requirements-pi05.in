@@ -1,0 +1,14 @@
+# Candidate supported pair: retain the POC PhysicalAI API, satisfy its OpenVINO pin.
+physicalai==0.1.1
+openvino==2026.1.0
+openvino-tokenizers==2026.1.0.0
+numpy==2.2.6
+opencv-python-headless==4.13.0.92
+# viser (physics viewer, pulled in by the simulator) requires rich < 15.
+rich>=13.8,<15
+PyYAML==6.0.3
+# GemmaTokenizer reads the SentencePiece tokenizer.model of the exported model.
+sentencepiece
+# ROS colcon-core requires setuptools < 80.
+setuptools==79.0.1
+torch @ https://download.pytorch.org/whl/cpu/torch-2.10.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl

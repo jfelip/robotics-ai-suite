@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="panda_umi_camera">
+
+    <xacro:include filename="$(find realsense2_description)/urdf/_d405.urdf.xacro" />
+
+    <!-- ============================================================= -->
+    <!--  Intel RealSense D405 + Panda camera support bracket          -->
+    <!--                                                                -->
+    <!--  Attaches to panda_gripper_base with zero offset (geometry is  -->
+    <!--  baked into mesh coordinates).                                  -->
+    <!--                                                                -->
+    <!--  Collision shapes are axis-aligned bounding boxes computed     -->
+    <!--  from the OBJ meshes using trimesh.                            -->
+    <!--                                                                -->
+    <!--  Parameters:                                                   -->
+    <!--    parent_link   : link to attach the camera assembly to       -->
+    <!--    prefix        : joint/link name prefix                      -->
+    <!--    is_simulation : when true, add the full RealSense frame     -->
+    <!--                    tree because no external driver publishes   -->
+    <!--                    it in simulation                            -->
+    <!-- ============================================================= -->
+
+    <xacro:macro name="panda_umi_camera" params="parent_link prefix:='' is_simulation:='false'">
+
+        <xacro:property name="cam_mesh_base" value="package://panda_umi_description/meshes/cameras" />
+
+        <material name="d405_support_material">
+            <color rgba="0.6 0.6 0.6 1" />
+        </material>
+
+        <!-- ============================================================= -->
+        <!--  Camera support bracket                                       -->
+        <!--  Mesh bbox (trimesh): 0.0356 × 0.0500 × 0.0284 m            -->
+        <!--           center:     (0.0325, −0.0001, 0.0141)              -->
+        <!-- ============================================================= -->
+        <link name="${prefix}d405_support_link">
+            <visual>
+                <origin rpy="0 0 0" xyz="0 0 0" />
+                <!-- <geometry><mesh filename="${cam_mesh_base}/d405_panda_support.obj" /></geometry> -->
+                <geometry><mesh filename="${cam_mesh_base}/RS405_RS415_RS435_Camera_support_grid.STL" /></geometry>
+                <material name="d405_support_material" />
+            </visual>
+            <collision>
+                <origin rpy="0 0 0" xyz="0.0325 -0.0001 0.0141" />
+                <geometry>
+                    <box size="0.0356 0.0500 0.0284" />
+                </geometry>
+            </collision>
+            <inertial>
+                <origin rpy="0 0 0" xyz="0.0325 -0.0001 0.0141" />
+                <mass value="0.020" />
+                <inertia ixx="0.00001" ixy="0.0" ixz="0.0"
+                         iyy="0.00001" iyz="0.0" izz="0.00001" />
+            </inertial>
+        </link>
+
+        <joint name="${prefix}d405_support_joint" type="fixed">
+            <parent link="${parent_link}" />
+            <child  link="${prefix}d405_support_link" />
+            <origin rpy="0 0 0" xyz="0 0 0" />
+        </joint>
+
+        <xacro:sensor_d405
+            parent="${parent_link}"
+            name="${prefix}d405"
+            use_nominal_extrinsics="${str(is_simulation).lower() == 'true'}">
+            <origin rpy="3.14 -1.64806279 0" xyz="0.046269 0 0.036346" />
+            <!-- CAD pitch is -95° -> -1.65806279 rad, the number used is hand tuned -->
+        </xacro:sensor_d405>
+
+    </xacro:macro>
+</robot>

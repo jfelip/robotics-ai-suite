@@ -1,0 +1,143 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+schema_version: 1
+object_id: cube
+aliases: [yellow_cube]
+bounding_box:
+  center:
+    position_m: [0.0, 0.0, 0.0]
+    orientation_xyzw: [0.0, 0.0, 0.0, 1.0]
+  size_m: [0.05, 0.05, 0.05]
+grasps:
+- grasp_id: top_01
+  pose:
+    position_m: [0.0, 0.0, 0.0]
+    orientation_xyzw: [0.0, 0.0, 0.0, 1.0]
+  end_effector_profile: panda_umi
+  gripper_width_m: 0.05
+  gripper_open_width_m: 0.07
+  gripper_closed_width_m: 0.0
+  skills: [pick, place]
+  priority: 0
+  approach_vector: [0.0, 0.0, -1.0]
+  pregrasp_distance_m: 0.08
+  retreat_distance_m: 0.10
+  clearance_m: 0.01
+- grasp_id: top_01_rot90
+  pose:
+    position_m: [0.0, 0.0, 0.0]
+    orientation_xyzw: [0.0, 0.0, 0.70710678, 0.70710678]
+  end_effector_profile: panda_umi
+  gripper_width_m: 0.05
+  gripper_open_width_m: 0.07
+  gripper_closed_width_m: 0.0
+  skills: [pick, place]
+  priority: 1
+  approach_vector: [0.0, 0.0, -1.0]
+  pregrasp_distance_m: 0.08
+  retreat_distance_m: 0.10
+  clearance_m: 0.01
+- grasp_id: side_xp
+  pose: {position_m: [0.0, 0.0, 0.0], orientation_xyzw: [0.0, 0.70710678, 0.0, 0.70710678]}
+  end_effector_profile: panda_umi
+  gripper_width_m: 0.05
+  gripper_open_width_m: 0.07
+  gripper_closed_width_m: 0.0
+  skills: [pick, place]
+  priority: 0
+  approach_vector: [1.0, 0.0, 0.0]
+  retreat_vector: [0.0, 0.0, -1.0]
+  pregrasp_distance_m: 0.08
+  retreat_distance_m: 0.10
+  clearance_m: 0.01
+- grasp_id: side_xp_roll180
+  pose: {position_m: [0.0, 0.0, 0.0], orientation_xyzw: [0.70710678, 0.0, 0.70710678, 0.0]}
+  end_effector_profile: panda_umi
+  gripper_width_m: 0.05
+  gripper_open_width_m: 0.07
+  gripper_closed_width_m: 0.0
+  skills: [pick, place]
+  priority: 1
+  approach_vector: [1.0, 0.0, 0.0]
+  retreat_vector: [0.0, 0.0, -1.0]
+  pregrasp_distance_m: 0.08
+  retreat_distance_m: 0.10
+  clearance_m: 0.01
+- grasp_id: side_xn
+  pose: {position_m: [0.0, 0.0, 0.0], orientation_xyzw: [0.0, -0.70710678, 0.0, 0.70710678]}
+  end_effector_profile: panda_umi
+  gripper_width_m: 0.05
+  gripper_open_width_m: 0.07
+  gripper_closed_width_m: 0.0
+  skills: [pick, place]
+  priority: 0
+  approach_vector: [-1.0, 0.0, 0.0]
+  retreat_vector: [0.0, 0.0, -1.0]
+  pregrasp_distance_m: 0.08
+  retreat_distance_m: 0.10
+  clearance_m: 0.01
+- grasp_id: side_xn_roll180
+  pose: {position_m: [0.0, 0.0, 0.0], orientation_xyzw: [0.70710678, 0.0, -0.70710678, 0.0]}
+  end_effector_profile: panda_umi
+  gripper_width_m: 0.05
+  gripper_open_width_m: 0.07
+  gripper_closed_width_m: 0.0
+  skills: [pick, place]
+  priority: 1
+  approach_vector: [-1.0, 0.0, 0.0]
+  retreat_vector: [0.0, 0.0, -1.0]
+  pregrasp_distance_m: 0.08
+  retreat_distance_m: 0.10
+  clearance_m: 0.01
+- grasp_id: side_yp
+  pose: {position_m: [0.0, 0.0, 0.0], orientation_xyzw: [-0.70710678, 0.0, 0.0, 0.70710678]}
+  end_effector_profile: panda_umi
+  gripper_width_m: 0.05
+  gripper_open_width_m: 0.07
+  gripper_closed_width_m: 0.0
+  skills: [pick, place]
+  priority: 0
+  approach_vector: [0.0, 1.0, 0.0]
+  retreat_vector: [0.0, 0.0, -1.0]
+  pregrasp_distance_m: 0.08
+  retreat_distance_m: 0.10
+  clearance_m: 0.01
+- grasp_id: side_yp_roll180
+  pose: {position_m: [0.0, 0.0, 0.0], orientation_xyzw: [0.0, -0.70710678, 0.70710678, 0.0]}
+  end_effector_profile: panda_umi
+  gripper_width_m: 0.05
+  gripper_open_width_m: 0.07
+  gripper_closed_width_m: 0.0
+  skills: [pick, place]
+  priority: 1
+  approach_vector: [0.0, 1.0, 0.0]
+  retreat_vector: [0.0, 0.0, -1.0]
+  pregrasp_distance_m: 0.08
+  retreat_distance_m: 0.10
+  clearance_m: 0.01
+- grasp_id: side_yn
+  pose: {position_m: [0.0, 0.0, 0.0], orientation_xyzw: [0.70710678, 0.0, 0.0, 0.70710678]}
+  end_effector_profile: panda_umi
+  gripper_width_m: 0.05
+  gripper_open_width_m: 0.07
+  gripper_closed_width_m: 0.0
+  skills: [pick, place]
+  priority: 0
+  approach_vector: [0.0, -1.0, 0.0]
+  retreat_vector: [0.0, 0.0, -1.0]
+  pregrasp_distance_m: 0.08
+  retreat_distance_m: 0.10
+  clearance_m: 0.01
+- grasp_id: side_yn_roll180
+  pose: {position_m: [0.0, 0.0, 0.0], orientation_xyzw: [0.0, 0.70710678, 0.70710678, 0.0]}
+  end_effector_profile: panda_umi
+  gripper_width_m: 0.05
+  gripper_open_width_m: 0.07
+  gripper_closed_width_m: 0.0
+  skills: [pick, place]
+  priority: 1
+  approach_vector: [0.0, -1.0, 0.0]
+  retreat_vector: [0.0, 0.0, -1.0]
+  pregrasp_distance_m: 0.08
+  retreat_distance_m: 0.10
+  clearance_m: 0.01

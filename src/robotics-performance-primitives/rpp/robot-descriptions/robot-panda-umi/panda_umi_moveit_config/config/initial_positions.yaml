@@ -1,0 +1,22 @@
+# Default initial positions for panda_umi ros2_control mock system
+# These positions represent the standard Panda "home" pose
+# Joint limits (in radians):
+# - fr3_joint1: [-2.8973, 2.8973]
+# - fr3_joint2: [-1.7628, 1.7628]
+# - fr3_joint3: [-2.8973, 2.8973]
+# - fr3_joint4: [-3.0718, -0.0698]
+# - fr3_joint5: [-2.8973, 2.8973]
+# - fr3_joint6: [-0.0175, 3.7525]
+# - fr3_joint7: [-2.8973, 2.8973]
+# - fr3_finger_joint1: [0.0, 0.04]
+
+initial_positions:
+  fr3_joint1: 0.0
+  fr3_joint2: -0.785
+  fr3_joint3: 0.0
+  fr3_joint4: -2.356
+  fr3_joint5: 0.0
+  fr3_joint6: 1.571
+  fr3_joint7: 0.785
+  fr3_finger_joint1: 0.04
+  fr3_finger_joint2: 0.04

@@ -1,0 +1,71 @@
+Robotics Performance Primitives
+Copyright (c) 2026 Intel Corporation
+
+Intel Corporation licenses this repository under the Apache License, Version 2.0.
+See LICENSE for the license text.
+
+This repository includes third-party source code and mesh assets. Each keeps its
+original copyright and license. Component NOTICE files remain next to their
+packages for standalone reuse.
+
+Third-party source code
+=======================
+
+1. franka_fr3_arm_controllers
+   Location:  rpp/motion/fr3-vla/src/franka_fr3_arm_controllers/
+   Details:   rpp/motion/fr3-vla/src/franka_fr3_arm_controllers/NOTICE
+   Source:    https://github.com/frankarobotics
+   Copyright: Copyright 2023, 2025 Franka Robotics GmbH
+   License:   Apache-2.0
+   Notes:     Intel Corporation modified the joint impedance controller and
+              added the spawn launch file.
+
+2. panda_umi_fr3.ros2_control.xacro
+   Location:  rpp/robot-descriptions/robot-panda-umi/panda_umi_description/urdf/panda_umi_fr3.ros2_control.xacro
+   Source:    https://github.com/frankarobotics/franka_description
+              robots/common/franka_arm.ros2_control.xacro
+   Copyright: Copyright Franka Robotics GmbH
+   License:   Apache-2.0
+   Notes:     Intel Corporation added the estimated external wrench sensor
+              exported by franka_hardware.
+
+3. qslerp in tf_utils
+   Location:  rpp/infra/tf-utils/tf_utils/tf_utils.py
+   Details:   rpp/infra/tf-utils/NOTICE
+   Source:    https://github.com/petercorke/spatialmath-python
+              spatialmath/base/quaternions.py
+   Copyright: Copyright (c) 2020 Peter Corke
+   License:   MIT
+
+Third-party mesh assets
+=======================
+
+1. Apple mesh
+   Location:  rpp/experience/physics-simulation/physics_sim/meshes/food/apple/
+   Details:   rpp/experience/physics-simulation/NOTICE
+   Source:    https://polyhaven.com/a/food_apple_01
+   Author:    Oliver Harries
+   License:   CC0-1.0
+   File:      rpp/experience/physics-simulation/physics_sim/meshes/food/LICENSE.txt
+
+2. Banana mesh
+   Location:  rpp/experience/physics-simulation/physics_sim/meshes/food/banana/
+   Details:   rpp/experience/physics-simulation/NOTICE
+   Source:    https://polyhaven.com/a/bananas
+   Author:    Alexander Shulha
+   License:   CC0-1.0
+   File:      rpp/experience/physics-simulation/physics_sim/meshes/food/LICENSE.txt
+
+Component and runtime notices
+=============================
+
+Binary and container image distributors must satisfy the attribution terms of
+linked system libraries. The component file
+rpp/perception/online-camera-calibration/NOTICE records attribution terms for
+AprilTag under BSD-2-Clause, and rpp/perception/semantic-vision/NOTICE records
+attribution terms for Qhull under the Qhull license.
+
+This repository does not include YOLO26 model weights. The script
+deployment/scripts/generate_semantic_models.sh downloads optional YOLO26
+checkpoints under AGPL-3.0 only when the operator passes
+--accept-model-license=AGPL-3.0.

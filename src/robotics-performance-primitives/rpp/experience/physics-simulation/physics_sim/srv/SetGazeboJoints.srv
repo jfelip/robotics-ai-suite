@@ -1,0 +1,10 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+string body_name
+string[] joint_names
+float64[] positions
+float64[] velocities
+---
+bool success
+string message

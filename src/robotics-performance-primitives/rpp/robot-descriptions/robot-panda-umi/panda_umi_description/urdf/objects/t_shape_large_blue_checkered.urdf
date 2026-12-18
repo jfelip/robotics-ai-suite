@@ -1,0 +1,436 @@
+<?xml version="1.0" ?>
+<!-- Copyright (c) 2026 Intel Corporation -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
+<robot name="t_shape_large_blue_checkered">
+  <!-- MuJoCo URDF extension: stable contact defaults -->
+  <mujoco>
+    <compiler fusestatic="false" discardvisual="false"/>
+    <default>
+      <geom condim="4"
+            friction="1.0 0.005 0.0001"
+            solref="0.02 1"
+            solimp="0.9 0.95 0.001 0.5 2"/>
+    </default>
+  </mujoco>
+
+  <link name="baseLink">
+    <!-- PyBullet contact parameters -->
+    <contact>
+      <lateral_friction value="1.0"/>
+      <spinning_friction value="0.001"/>
+      <rolling_friction value="0.001"/>
+      <restitution value="0.0"/>
+      <contact_cfm value="1e-5"/>
+      <contact_erp value="0.9"/>
+    </contact>
+    <inertial>
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+      <mass value="0.278437"/>
+      <inertia ixx="0.00037589" ixy="0" ixz="0"
+               iyy="0.00037589" iyz="0" izz="0.00037589"/>
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="../../meshes/objects/t_shape_large_blue_checkered.obj" scale="1 1 1"/>
+      </geometry>
+    </visual>
+        <collision>
+          <origin rpy="0 0 0" xyz="-0.040909 -0.037500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="-0.040909 -0.022500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="-0.040909 -0.007500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="-0.040909 0.007500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="-0.040909 0.022500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="-0.040909 0.037500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="-0.025909 -0.037500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="-0.025909 -0.022500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="-0.025909 -0.007500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="-0.025909 0.007500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="-0.025909 0.022500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="-0.025909 0.037500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="-0.010909 -0.037500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="-0.010909 -0.022500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="-0.010909 -0.007500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="-0.010909 0.007500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="-0.010909 0.022500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="-0.010909 0.037500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 -0.037500 -0.054545"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 -0.037500 -0.039545"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 -0.037500 -0.024545"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 -0.037500 -0.009545"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 -0.037500 0.005455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 -0.037500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 -0.022500 -0.054545"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 -0.022500 -0.039545"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 -0.022500 -0.024545"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 -0.022500 -0.009545"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 -0.022500 0.005455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 -0.022500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 -0.007500 -0.054545"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 -0.007500 -0.039545"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 -0.007500 -0.024545"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 -0.007500 -0.009545"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 -0.007500 0.005455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 -0.007500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 0.007500 -0.054545"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 0.007500 -0.039545"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 0.007500 -0.024545"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 0.007500 -0.009545"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 0.007500 0.005455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 0.007500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 0.022500 -0.054545"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 0.022500 -0.039545"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 0.022500 -0.024545"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 0.022500 -0.009545"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 0.022500 0.005455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 0.022500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 0.037500 -0.054545"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 0.037500 -0.039545"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 0.037500 -0.024545"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 0.037500 -0.009545"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 0.037500 0.005455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.004091 0.037500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.019091 -0.037500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.019091 -0.022500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.019091 -0.007500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.019091 0.007500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.019091 0.022500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.019091 0.037500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.034091 -0.037500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.034091 -0.022500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.034091 -0.007500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.034091 0.007500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.034091 0.022500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+        <collision>
+          <origin rpy="0 0 0" xyz="0.034091 0.037500 0.020455"/>
+          <geometry>
+            <box size="0.015000 0.015000 0.015000"/>
+          </geometry>
+        </collision>
+      </link>
+    </robot>

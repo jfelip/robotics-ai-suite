@@ -1,0 +1,121 @@
+<?xml version="1.0"?>
+<!-- Copyright (c) 2026 Intel Corporation -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="pole_with_cam_macro">
+  <material name="pole_aluminum">
+    <color rgba="0.72 0.74 0.76 1.0"/>
+  </material>
+  <material name="realsense_d455_aluminum">
+    <color rgba="0.48 0.50 0.52 1.0"/>
+  </material>
+
+  <!-- Intel RealSense D455 mesh (mm-scaled STL from realsense2_description) and
+       pole mount geometry. With rpy=(pi/2, 0, pi/2) and scale=0.001, the mesh
+       front glass sits at x=0 facing +X and extends to x=-0.026 m. Placing the
+       origin at x=d455_front_x (0.009 m) in camera_link keeps the front glass
+       2.5 mm behind color_optical_frame (0.0115 m), clear of the 0.001 m near
+       clip plane. -->
+  <xacro:property name="d455_mesh_uri"
+                  value="package://realsense2_description/meshes/d455.stl"/>
+  <xacro:property name="d455_mesh_scale" value="0.001 0.001 0.001"/>
+  <xacro:property name="d455_cam_depth" value="0.026"/>
+  <xacro:property name="d455_cam_width" value="0.124"/>
+  <xacro:property name="d455_cam_height" value="0.029"/>
+  <xacro:property name="d455_front_x" value="0.009"/>
+  <xacro:property name="d455_collision_center_x" value="${d455_front_x - d455_cam_depth / 2.0}"/>
+  <xacro:property name="d455_mount_x" value="0.01"/>
+  <xacro:property name="d455_mount_z" value="0.55"/>
+  <xacro:property name="d455_mount_angle" value="${pi / 4.0}"/>
+  <xacro:property name="d455_optical_x" value="0.0115"/>
+  <!-- Exact T(camera_mount_joint) * T(d455_in_camera_link) for static poles
+       that render the D455 mesh on base_link without camera TF frames. -->
+  <xacro:property name="d455_base_x" value="${d455_mount_x + d455_front_x * 0.5}"/>
+  <xacro:property name="d455_base_y" value="${d455_front_x * 0.5}"/>
+  <xacro:property name="d455_base_z" value="${d455_mount_z - d455_front_x * cos(d455_mount_angle)}"/>
+  <xacro:property name="d455_col_base_x" value="${d455_mount_x + d455_collision_center_x * 0.5}"/>
+  <xacro:property name="d455_col_base_y" value="${d455_collision_center_x * 0.5}"/>
+  <xacro:property name="d455_col_base_z" value="${d455_mount_z - d455_collision_center_x * cos(d455_mount_angle)}"/>
+
+  <xacro:macro name="pole_with_cam" params="prefix:='' is_simulation:='false'">
+    <link name="${prefix}base_link">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="1.6"/>
+        <inertia ixx="0.1335467" ixy="0" ixz="0"
+                 iyy="0.1335467" iyz="0" izz="0.0004267"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.04 0.04 1.0"/>
+        </geometry>
+        <material name="pole_aluminum"/>
+      </visual>
+      <xacro:unless value="${str(is_simulation).lower() == 'true'}">
+        <visual>
+          <origin xyz="${d455_base_x} ${d455_base_y} ${d455_base_z}"
+                  rpy="${3.0 * pi / 4.0} 0 ${3.0 * pi / 4.0}"/>
+          <geometry>
+            <mesh filename="${d455_mesh_uri}" scale="${d455_mesh_scale}"/>
+          </geometry>
+          <material name="realsense_d455_aluminum"/>
+        </visual>
+      </xacro:unless>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.04 0.04 1.0"/>
+        </geometry>
+      </collision>
+      <xacro:unless value="${str(is_simulation).lower() == 'true'}">
+        <collision>
+          <origin xyz="${d455_col_base_x} ${d455_col_base_y} ${d455_col_base_z}"
+                  rpy="0 ${d455_mount_angle} ${d455_mount_angle}"/>
+          <geometry>
+            <box size="${d455_cam_depth} ${d455_cam_width} ${d455_cam_height}"/>
+          </geometry>
+        </collision>
+      </xacro:unless>
+    </link>
+
+    <xacro:if value="${str(is_simulation).lower() == 'true'}">
+      <link name="${prefix}camera_link">
+        <inertial>
+          <origin xyz="0 0 0" rpy="0 0 0"/>
+          <mass value="0.072"/>
+          <inertia ixx="0.000021168" ixy="0" ixz="0"
+                   iyy="0.000013758" iyz="0" izz="0.000013758"/>
+        </inertial>
+        <visual>
+          <origin xyz="${d455_front_x} 0 0" rpy="${pi / 2.0} 0 ${pi / 2.0}"/>
+          <geometry>
+            <mesh filename="${d455_mesh_uri}" scale="${d455_mesh_scale}"/>
+          </geometry>
+          <material name="realsense_d455_aluminum"/>
+        </visual>
+        <collision>
+          <origin xyz="${d455_collision_center_x} 0 0" rpy="0 0 0"/>
+          <geometry>
+            <box size="${d455_cam_depth} ${d455_cam_width} ${d455_cam_height}"/>
+          </geometry>
+        </collision>
+      </link>
+
+      <joint name="${prefix}camera_mount_joint" type="fixed">
+        <origin xyz="${d455_mount_x} 0 ${d455_mount_z}"
+                rpy="0 ${d455_mount_angle} ${d455_mount_angle}"/>
+        <parent link="${prefix}base_link"/>
+        <child link="${prefix}camera_link"/>
+      </joint>
+
+      <link name="${prefix}color_optical_frame"/>
+      <joint name="${prefix}color_optical_joint" type="fixed">
+        <origin xyz="${d455_optical_x} 0 0"
+                rpy="${-pi / 2.0} 0 ${-pi / 2.0}"/>
+        <parent link="${prefix}camera_link"/>
+        <child link="${prefix}color_optical_frame"/>
+      </joint>
+    </xacro:if>
+  </xacro:macro>
+</robot>

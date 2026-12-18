@@ -1,0 +1,35 @@
+/**:
+  ros__parameters:
+    state_rate: 100.0
+
+    position_speed: 0.10
+    position_tolerance: 0.0005
+
+    max_velocity: 0.10
+    velocity_deadband: 0.001
+    velocity_change_threshold: 0.003
+
+    effort_grasp_speed: 0.10
+    effort_release_speed: 0.10
+    effort_grasp_width: 0.0
+    effort_deadband: 1.0
+    effort_change_threshold: 1.0
+    max_effort: 35.0
+    epsilon_inner: 0.005
+    # Wide outer tolerance so a grasp to width 0 succeeds and holds force on any
+    # object up to the hardware max, instead of releasing objects thicker than 5 mm.
+    epsilon_outer: 0.08
+
+    velocity_filter_alpha: 0.2
+
+    command_timeout: 0.25
+    position_watchdog_enabled: false
+    velocity_watchdog_enabled: true
+    effort_watchdog_enabled: true
+
+    # Recover the libfranka connection automatically if state reads keep failing
+    # or return corrupted values. Reconnect fires after this many consecutive
+    # failures, retried no more often than the backoff interval.
+    reconnect_after_failures: 10
+    reconnect_backoff_s: 1.0
+    home_on_start: false

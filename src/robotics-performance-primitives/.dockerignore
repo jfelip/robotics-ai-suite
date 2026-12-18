@@ -1,0 +1,53 @@
+# ─────────────────────────────────────────────────────────────────────
+# .dockerignore — keep Docker build context small
+# ─────────────────────────────────────────────────────────────────────
+# The build context is the workspace root so that Dockerfiles can COPY
+# rpp.repos. Exclude everything that the build does not need.
+# ─────────────────────────────────────────────────────────────────────
+
+# Cloned repos (bind-mounted at runtime)
+rpp/
+!rpp/
+rpp/*
+!rpp/third_party/
+rpp/third_party/*
+!rpp/third_party/drake/
+!rpp/third_party/drake/**
+
+# YOLO26 generator inputs for the optional model build step (no binaries).
+!rpp/perception/
+rpp/perception/*
+!rpp/perception/semantic-vision/
+rpp/perception/semantic-vision/*
+!rpp/perception/semantic-vision/models/
+rpp/perception/semantic-vision/models/*
+!rpp/perception/semantic-vision/models/yolo26_sources.lock.json
+!rpp/perception/semantic-vision/models/model_generation.requirements.txt
+!rpp/perception/semantic-vision/models/scripts/
+
+# Keep the custom Drake source checkout, but not local metadata, caches, or
+# Bazel build outputs from a developer tree.
+rpp/third_party/drake/.git/
+rpp/third_party/drake/.github/
+rpp/third_party/drake/.vscode/
+rpp/third_party/drake/.tmp/
+rpp/third_party/drake/.cache/
+rpp/third_party/drake/.pytest_cache/
+rpp/third_party/drake/bazel-*
+rpp/third_party/drake/build/
+rpp/third_party/drake/install/
+rpp/third_party/drake/log/
+
+# VCS / editor metadata
+.git/
+.github/
+
+# Colcon output (container-local)
+build/
+install/
+log/
+
+# Docs and meta-files not needed during build
+*.md
+LICENSE
+.gitignore

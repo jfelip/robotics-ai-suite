@@ -1,0 +1,14 @@
+case_name=sphere_centered_noiseless
+scenario_version=1
+scene=sphere(center=(0,0,2),radius=0.5)
+camera_count=1
+image_size=640x360
+intrinsics=fx:80,fy:80,cx:319.5,cy:179.5
+optical_to_base=identity
+depth_scale_m=0.001
+invalid_value=0
+near_m=0.1
+far_m=5.0
+rounding=nearest_integer
+depth_semantics=axial_optical_z
+canonical_image_fnv1a64=6377792731482720047

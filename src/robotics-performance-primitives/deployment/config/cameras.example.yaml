@@ -1,0 +1,44 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+schema_version: 1
+deployment_id: panda-umi-workstation
+container_config_dir: /etc/rpp/cameras
+inputs:
+  online_calibration: calibration/online.yaml
+cameras:
+  - role: front_yp
+    serial: '260922300948'
+    transport: usb
+    model: D455
+    color_profile: 1280x720x15
+    depth_profile: 1280x720x15
+  - role: back_yp
+    serial: '260922306446'
+    transport: usb
+    model: D455
+    color_profile: 1280x720x15
+    depth_profile: 1280x720x15
+  - role: front_yn
+    serial: '260922305697'
+    transport: usb
+    model: D455
+    color_profile: 1280x720x15
+    depth_profile: 1280x720x15
+  - role: back_yn
+    serial: '260922300408'
+    transport: usb
+    model: D455
+    color_profile: 1280x720x15
+    depth_profile: 1280x720x15
+  - role: wrist
+    serial: '353322271619'
+    transport: usb
+    model: D405
+    color_profile: 424x240x30
+    enable_depth: false
+policy:
+  exterior_roles: [back_yn, back_yp]
+  output_width: 320
+  output_height: 180
+  png_compression: 3
+  d405_parent_frame: panda_umi_d405_link

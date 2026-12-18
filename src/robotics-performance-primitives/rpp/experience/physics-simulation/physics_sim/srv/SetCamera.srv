@@ -1,0 +1,6 @@
+float64[] pos   # Camera look at target position
+float64 dist    # Distance from the camera to the target position
+float64 pitch   # Camera pitch angle
+float64 yaw     # Camera yaw angle
+---
+string response_string

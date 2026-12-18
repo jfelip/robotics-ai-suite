@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>panda_umi_description</name>
+  <version>1.0.0</version>
+  <description>Robot description and launch package for the Franka Panda with the UMI gripper, in the generic_robot_description layout.</description>
+  <maintainer email="javier.felip.leon@intel.com">Javier Felip Leon</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>xacro</depend>
+
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>joint_state_publisher</exec_depend>
+  <exec_depend>topic_tools</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>controller_manager</exec_depend>
+  <exec_depend>controller_manager_msgs</exec_depend>
+  <exec_depend>joint_state_broadcaster</exec_depend>
+  <exec_depend>joint_trajectory_controller</exec_depend>
+  <exec_depend>forward_command_controller</exec_depend>
+  <exec_depend>force_torque_sensor_broadcaster</exec_depend>
+  <exec_depend>admittance_controller</exec_depend>
+  <exec_depend>kinematics_interface_kdl</exec_depend>
+  <exec_depend>franka_fr3_arm_controllers</exec_depend>
+  <exec_depend>franka_robot_state_broadcaster</exec_depend>
+  <exec_depend>policy_execution_guardrails</exec_depend>
+  <exec_depend>mock_components</exec_depend>
+  <exec_depend>physics_sim</exec_depend>
+  <exec_depend>franka_hardware</exec_depend>
+  <exec_depend>franka_msgs</exec_depend>
+  <exec_depend>franka_description</exec_depend>
+  <exec_depend>franka_continuous_gripper</exec_depend>
+  <exec_depend>franka_continuous_gripper_msgs</exec_depend>
+  <exec_depend>realsense2_description</exec_depend>
+  <exec_depend>rpp_camera_shm</exec_depend>
+  <exec_depend>rpp_render_publisher</exec_depend>
+  <exec_depend>image_transport</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>action_msgs</exec_depend>
+  <exec_depend>lifecycle_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+  <exec_depend>generic_robot_description</exec_depend>
+  <exec_depend>pick_and_sort_cell</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

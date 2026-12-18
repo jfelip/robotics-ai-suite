@@ -1,0 +1,233 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+# Single source of external third-party pins and image build sources for this monorepo.
+# `repositories` lists only external upstream repositories (imported into `rpp/third_party/`).
+# A revision is a full 40-character commit SHA or a branch name that resolves to origin.
+# Sources without `repository` live in this monorepo (resolved at `HEAD` under `root`).
+# `files` entries are relative to `directory`; omitting `files` exports the whole `directory`.
+# `python3 -m deployment.render.repo_manifests` emits the vcstool import list on demand.
+schema_version: 1
+root: ..
+repositories:
+  franka_description:
+    path: rpp/third_party/franka_description
+    url: https://github.com/frankarobotics/franka_description.git
+    revision: 7aeeddc449edf8d62b594f9e36a81da53e7796f9
+  franka-ros2:
+    path: rpp/third_party/franka-ros2
+    url: https://github.com/frankarobotics/franka_ros2.git
+    revision: ee1b79b77e473751852b4f884d1f7ce86041dfff
+sources:
+  perception:
+    directory: rpp/perception/semantic-vision
+    files:
+    - semantic_vision_core
+    - semantic_vision_msgs
+    - semantic_vision_ros
+  online_calibration:
+    directory: rpp/perception/online-camera-calibration
+    files:
+    - CMakeLists.txt
+    - package.xml
+    - include
+    - src
+    - config
+    - launch
+    - README.md
+    - LICENSE
+    - NOTICE
+  robot:
+    directory: rpp/robot-descriptions/robot-panda-umi
+    files:
+    - franka_continuous_gripper_msgs
+    - franka_continuous_gripper
+    - panda_umi_description
+    - panda_umi_demo.rviz
+  executor:
+    directory: rpp/motion/action_chunk_execution
+    files:
+    - action_chunk_executor
+  manipulation:
+    directory: rpp/motion/object-manipulation-primitives
+    files:
+    - object-manipulation-primitives
+    - object-manipulation-primitives-rviz
+  camera_shm:
+    directory: rpp/infra/camera-shm
+  render_publisher:
+    directory: rpp/experience/render-publisher
+  camera_capture:
+    directory: rpp/perception/rpp-camera-capture
+  # Only the FR3 arm controllers: the control stack loads franka_fr3_arm_controllers.
+  vla:
+    directory: rpp/motion/fr3-vla
+    files:
+    - src/franka_fr3_arm_controllers
+  vla_runtime:
+    directory: rpp/motion/fr3-vla
+    files:
+    - src/fr3_vla
+    - requirements-pi05.lock
+  geometry:
+    directory: rpp/perception/robot-geometry-filter
+    files:
+    - robot_geometry_mask_msgs
+    - rpp_robot_geometry_mask
+  tsdf:
+    directory: rpp/perception/tsdf_easd_mc_cpu
+    files:
+    - tsdf_esdf_cpu
+    - tsdf_esdf_msgs
+    - tsdf_esdf_ros
+  control:
+    directory: rpp/motion/policy-execution-guardrails
+    files:
+    - policy_execution_guardrails
+    - policy_execution_guardrails_msgs
+    - LICENSE
+    - NOTICE
+  physics:
+    directory: rpp/experience/physics-simulation
+    files:
+    - physics_sim
+    - physics_sim_pybullet
+    - physics_sim_mujoco
+    - physics_sim_interfaces
+    - physics_sim_view
+    - LICENSE
+    - NOTICE
+  tf_utils:
+    directory: rpp/infra/tf-utils
+    files:
+    - CMakeLists.txt
+    - package.xml
+    - tf_utils
+    - LICENSE
+  generic_robot:
+    directory: rpp/infra/generic-robot-description
+    files:
+    - CMakeLists.txt
+    - package.xml
+    - config
+    - launch
+    - scripts
+    - LICENSE
+    - README.md
+  cell:
+    directory: rpp/environments/pick_and_sort_cell
+  environments:
+    directory: rpp/environments
+    files:
+    - rpp_env_core
+    - tabletop_manipulation
+    - rpp_pick_and_sort_environments
+  franka_description:
+    repository: franka_description
+    files:
+    - CMakeLists.txt
+    - package.xml
+    - accessories
+    - robots
+    - meshes
+    - end_effectors
+    - launch
+    - rviz
+    - LICENSE
+    - NOTICE
+    - README.rst
+  franka_ros:
+    repository: franka-ros2
+    files:
+    - franka_msgs
+    - franka_hardware
+    - franka_semantic_components
+    - franka_robot_state_broadcaster
+    - LICENSE
+    - NOTICE
+families:
+  orchestration:
+    dockerfile: images/applications.Dockerfile
+    target: orchestration
+    sources:
+    - perception
+    - robot
+    - executor
+    - manipulation
+  calibration:
+    dockerfile: images/applications.Dockerfile
+    target: calibration
+    sources:
+    - camera_shm
+    - online_calibration
+  ui:
+    dockerfile: images/applications.Dockerfile
+    target: ui
+    sources:
+    - perception
+    - robot
+    - executor
+    - manipulation
+    - franka_description
+  capture:
+    dockerfile: images/perception.Dockerfile
+    target: capture
+    sources:
+    - camera_shm
+    - camera_capture
+    - robot
+    - franka_description
+  perception:
+    dockerfile: images/perception.Dockerfile
+    target: perception-runtime
+    sources:
+    - camera_shm
+    - geometry
+    - tsdf
+    - perception
+    - robot
+    - franka_description
+  pi05:
+    dockerfile: images/pi05.Dockerfile
+    target: runtime
+    sources:
+    - vla_runtime
+    - franka_ros
+    - robot
+    images:
+      base: perception
+  control:
+    dockerfile: images/control.Dockerfile
+    target: control-runtime
+    sources:
+    - control
+    - franka_ros
+    - robot
+    - franka_description
+    - tsdf
+    - vla
+    - generic_robot
+    - cell
+  simulation:
+    dockerfile: images/control.Dockerfile
+    target: simulation-runtime
+    sources:
+    - control
+    - franka_ros
+    - robot
+    - franka_description
+    - tsdf
+    - vla
+    - camera_shm
+    - render_publisher
+    - physics
+    - generic_robot
+    - cell
+    - environments
+    - tf_utils
+  dev:
+    dockerfile: images/dev.Dockerfile
+    target: dev
+    sources: []
+    images:
+      base: perception
+      franka: control

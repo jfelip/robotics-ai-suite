@@ -1,0 +1,46 @@
+<?xml version="1.0" ?>
+<!-- Copyright (c) 2026 Intel Corporation -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Mesh: one banana of Poly Haven "Bananas" (CC0), see ../LICENSE.txt. Frame: bounding-box centre, length along X. -->
+<robot name="banana">
+  <link name="baseLink">
+    <contact>
+      <lateral_friction value="1.0"/>
+      <spinning_friction value="0.001"/>
+      <rolling_friction value="0.001"/>
+      <restitution value="0.0"/>
+      <contact_cfm value="1e-5"/>
+      <contact_erp value="0.9"/>
+    </contact>
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <mass value="0.12"/>
+      <inertia ixx="0.000106" ixy="0" ixz="0" iyy="0.000341" iyz="0" izz="0.000413"/>
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="banana.obj" scale="1 1 1"/>
+      </geometry>
+    </visual>
+    <!-- Convex pieces keep the curve of the banana. -->
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="banana_collision_0.obj" scale="1 1 1"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="banana_collision_1.obj" scale="1 1 1"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="banana_collision_2.obj" scale="1 1 1"/>
+      </geometry>
+    </collision>
+  </link>
+</robot>

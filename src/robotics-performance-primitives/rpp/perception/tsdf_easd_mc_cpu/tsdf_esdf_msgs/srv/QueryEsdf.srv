@@ -1,0 +1,21 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+# Query one immutable active ESDF product.
+float32 x
+float32 y
+float32 z
+string<=128 frame_id
+uint64 requested_product_sequence
+uint64 requested_configuration_id
+---
+bool accepted
+uint8 status
+float32 distance_m
+geometry_msgs/Vector3 gradient_m_inv
+uint64 product_sequence
+builtin_interfaces/Time product_stamp
+uint64 configuration_id
+uint64 cache_generation
+string<=128 frame_id
+string<=256 message

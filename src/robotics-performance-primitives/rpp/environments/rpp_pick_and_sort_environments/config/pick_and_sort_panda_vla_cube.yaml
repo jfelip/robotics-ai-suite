@@ -1,0 +1,37 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+# Reference modular Environment: pick-and-sort Cell + robot-only Panda UMI + VLA red cube to teal bowl.
+
+name: pick_and_sort_panda_vla_cube
+simulation:
+  engine: mujoco
+  prefix: physics_sim
+  timestep: 0.004166
+  substeps: 1
+  paused: false
+  show_gui: false
+  debug_gui: false
+
+cell:
+  scene: pick_and_sort_cell/config/pick_and_sort_cell_scene.yaml
+
+task_props:
+  scene: tabletop_manipulation/config/tabletop_vla_cube_scene.yaml
+
+robots:
+  - name: panda_umi
+    tf_prefix: panda_umi_
+    config_pkg: panda_umi_description
+    config_file: default_params.yaml
+    scene: panda_umi_description/config/panda_umi_robot_scene.yaml
+    pos: [0.0, 0.0, 0.0]
+    rot: [0.0, 0.0, 0.0, 1.0]
+    fixed: true
+
+task:
+  plugin: tabletop_manipulation.tasks:CubeInBowlTask
+  robot_name: panda_umi
+  params:
+    object_body: red_cube
+    bowl_body: teal_bowl
+    instruction: "pick up the red cube and place in teal bowl"

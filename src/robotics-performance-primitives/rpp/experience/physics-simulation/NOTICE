@@ -1,0 +1,18 @@
+RPP Experience – Physics Simulation
+====================================
+
+This product includes third-party mesh assets. Their license and provenance
+status is recorded below. The repository's Apache-2.0 license does not
+relicense these assets.
+
+────────────────────────────────────────────────────────────────────
+
+1. Apple mesh  (physics_sim/meshes/food/apple/*)
+   Origin   : https://polyhaven.com/a/food_apple_01 (Poly Haven)
+   Author   : Oliver Harries
+   License  : CC0-1.0 (physics_sim/meshes/food/LICENSE.txt)
+
+2. Banana mesh  (physics_sim/meshes/food/banana/*)
+   Origin   : https://polyhaven.com/a/bananas (Poly Haven, one banana of the bunch)
+   Author   : Alexander Shulha
+   License  : CC0-1.0 (physics_sim/meshes/food/LICENSE.txt)

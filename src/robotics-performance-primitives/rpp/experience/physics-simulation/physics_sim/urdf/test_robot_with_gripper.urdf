@@ -1,0 +1,271 @@
+<?xml version="1.0"?>
+<!-- Copyright (c) 2026 Intel Corporation -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
+<robot name="simple7dof_with_gripper">
+  <!--
+    7-DoF robot arm with a simple parallel jaw gripper.
+    Links have more realistic dimensions:
+      - arm links: 0.08 x 0.08 x 0.25 m
+      - base: 0.25 x 0.25 x 0.20 m
+      - gripper palm: 0.10 x 0.06 x 0.04 m
+      - gripper fingers: 0.02 x 0.04 x 0.10 m
+  -->
+
+  <!-- ===== Materials ===== -->
+  <material name="gray"><color rgba="0.7 0.7 0.7 1"/></material>
+  <material name="blue"><color rgba="0.2 0.4 0.9 1"/></material>
+  <material name="orange"><color rgba="0.9 0.5 0.2 1"/></material>
+  <material name="black"><color rgba="0.1 0.1 0.1 1"/></material>
+
+  <!-- ===== Links ===== -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.1"/>
+      <geometry><box size="0.25 0.25 0.20"/></geometry>
+      <material name="gray"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.1"/>
+      <geometry><box size="0.25 0.25 0.20"/></geometry>
+    </collision>
+  </link>
+
+  <!-- Arm links -->
+  <!-- Each link: 0.08 x 0.08 x 0.25 -->
+  <link name="link1">
+    <visual>
+      <origin xyz="0 0 0.125"/>
+      <geometry><box size="0.08 0.08 0.25"/></geometry>
+      <material name="blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125"/>
+      <geometry><box size="0.08 0.08 0.25"/></geometry>
+    </collision>
+  </link>
+
+  <link name="link2">
+    <visual>
+      <origin xyz="0 0 0.125"/>
+      <geometry><box size="0.08 0.08 0.25"/></geometry>
+      <material name="gray"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125"/>
+      <geometry><box size="0.08 0.08 0.25"/></geometry>
+    </collision>
+  </link>
+
+  <link name="link3">
+    <visual>
+      <origin xyz="0 0 0.125"/>
+      <geometry><box size="0.08 0.08 0.25"/></geometry>
+      <material name="blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125"/>
+      <geometry><box size="0.08 0.08 0.25"/></geometry>
+    </collision>
+  </link>
+
+  <link name="link4">
+    <visual>
+      <origin xyz="0 0 0.125"/>
+      <geometry><box size="0.08 0.08 0.25"/></geometry>
+      <material name="gray"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125"/>
+      <geometry><box size="0.08 0.08 0.25"/></geometry>
+    </collision>
+  </link>
+
+  <link name="link5">
+    <visual>
+      <origin xyz="0 0 0.125"/>
+      <geometry><box size="0.08 0.08 0.25"/></geometry>
+      <material name="blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125"/>
+      <geometry><box size="0.08 0.08 0.25"/></geometry>
+    </collision>
+  </link>
+
+  <link name="link6">
+    <visual>
+      <origin xyz="0 0 0.125"/>
+      <geometry><box size="0.08 0.08 0.25"/></geometry>
+      <material name="gray"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125"/>
+      <geometry><box size="0.08 0.08 0.25"/></geometry>
+    </collision>
+  </link>
+
+  <link name="link7">
+    <visual>
+      <origin xyz="0 0 0.125"/>
+      <geometry><box size="0.08 0.08 0.25"/></geometry>
+      <material name="blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.125"/>
+      <geometry><box size="0.08 0.08 0.25"/></geometry>
+    </collision>
+  </link>
+
+  <!-- Palm of gripper -->
+  <link name="gripper_palm">
+    <visual>
+      <origin xyz="0 0 0.02"/>
+      <geometry><box size="0.10 0.2 0.04"/></geometry>
+      <material name="orange"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.02"/>
+      <geometry><box size="0.10 0.06 0.04"/></geometry>
+    </collision>
+  </link>
+
+  <!-- Left finger -->
+  <link name="left_finger">
+    <visual>
+      <origin xyz="0 0 0.05"/>
+      <geometry><box size="0.04 0.02 0.10"/></geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.05"/>
+      <geometry><box size="0.04 0.02 0.10"/></geometry>
+    </collision>
+  </link>
+
+  <!-- Right finger -->
+  <link name="right_finger">
+    <visual>
+      <origin xyz="0 0 0.05"/>
+      <geometry><box size="0.04 0.02 0.10"/></geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.05"/>
+      <geometry><box size="0.04 0.02 0.10"/></geometry>
+    </collision>
+  </link>
+
+  <!-- ===== Joints ===== -->
+  <!-- Axis sequence: Z, Y, Y, X, Y, X, Z -->
+  <joint name="joint1" type="revolute">
+    <parent link="base_link"/>
+    <child link="link1"/>
+    <origin xyz="0 0 0.20"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14" upper="3.14" effort="50" velocity="2.0"/>
+  </joint>
+
+  <joint name="joint2" type="revolute">
+    <parent link="link1"/>
+    <child link="link2"/>
+    <origin xyz="0 0 0.25"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.5" upper="2.5" effort="40" velocity="2.0"/>
+  </joint>
+
+  <joint name="joint3" type="revolute">
+    <parent link="link2"/>
+    <child link="link3"/>
+    <origin xyz="0 0 0.25"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.5" upper="2.5" effort="30" velocity="2.0"/>
+  </joint>
+
+  <joint name="joint4" type="revolute">
+    <parent link="link3"/>
+    <child link="link4"/>
+    <origin xyz="0 0 0.25"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-2.5" upper="2.5" effort="25" velocity="2.5"/>
+  </joint>
+
+  <joint name="joint5" type="revolute">
+    <parent link="link4"/>
+    <child link="link5"/>
+    <origin xyz="0 0 0.25"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.5" upper="2.5" effort="20" velocity="2.5"/>
+  </joint>
+
+  <joint name="joint6" type="revolute">
+    <parent link="link5"/>
+    <child link="link6"/>
+    <origin xyz="0 0 0.25"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-2.5" upper="2.5" effort="15" velocity="3.0"/>
+  </joint>
+
+  <joint name="joint7" type="revolute">
+    <parent link="link6"/>
+    <child link="link7"/>
+    <origin xyz="0 0 0.25"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14" upper="3.14" effort="15" velocity="3.0"/>
+  </joint>
+
+  <!-- Fixed joint from link7 to gripper palm -->
+  <joint name="gripper_mount" type="fixed">
+    <parent link="link7"/>
+    <child link="gripper_palm"/>
+    <origin xyz="0 0 0.25"/>
+  </joint>
+
+  <!-- Prismatic joints for fingers (move along Y) -->
+  <joint name="left_finger_slide" type="prismatic">
+    <parent link="gripper_palm"/>
+    <child link="left_finger"/>
+    <origin xyz="0 0.03 0.04"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.02" upper="0.06" effort="10" velocity="0.02"/>
+  </joint>
+
+  <joint name="right_finger_slide" type="prismatic">
+    <parent link="gripper_palm"/>
+    <child link="right_finger"/>
+    <origin xyz="0 -0.03 0.04"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-0.02" upper="0.06" effort="10" velocity="0.02"/>
+  </joint>
+
+  <!-- Camera placeholder link -->
+  <link name="camera_link">
+    <visual>
+      <origin xyz="0 0 0"/> <!-- slightly forward and above the palm -->
+      <geometry><box size="0.04 0.04 0.01"/></geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0"/>
+      <geometry><box size="0.04 0.04 0.01"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="camera_mount" type="fixed">
+    <parent link="gripper_palm"/>
+    <child link="camera_link"/>
+    <origin xyz="0.08 0 0.03" rpy="0 -0.1 0"/>
+  </joint>
+
+  <!-- Camera optical frame -->
+  <link name="camera_optical_frame"/>
+
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_optical_frame"/>
+    <!-- Rotate so that Z forward, X right, Y down -->
+    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+  </joint>
+
+
+</robot>

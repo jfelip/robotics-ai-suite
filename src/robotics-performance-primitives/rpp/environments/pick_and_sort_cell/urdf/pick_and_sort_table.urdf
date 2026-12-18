@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!-- Copyright (c) 2026 Intel Corporation -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Standalone pick-and-sort worktable for modular RPP Environments.
+     Root link inertial origin is at z=0 so physics_sim places the table top flush at z=0.0.
+     Collision uses a single fitted primitive box so env_to_colliders_node registers
+     it directly with intel_peg for any robot arm. -->
+<robot name="pick_and_sort_table">
+  <link name="pick_and_sort_table_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="50.0"/>
+      <inertia ixx="5.0" ixy="0.0" ixz="0.0" iyy="5.0" iyz="0.0" izz="5.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 1.5707963267948966"/>
+      <geometry>
+        <mesh filename="package://pick_and_sort_cell/meshes/intent_prediction_table/intent_prediction_table_panda.obj"/>
+      </geometry>
+      <material name="table_gray">
+        <color rgba="0.5 0.5 0.5 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.45735 -0.0122 -0.46465" rpy="0 0 0"/>
+      <geometry>
+        <box size="1.0725 1.558 0.9293"/>
+      </geometry>
+    </collision>
+  </link>
+</robot>

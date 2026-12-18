@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!-- Copyright (c) 2026 Intel Corporation -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<library path="velocity_shaping_controller">
+  <class name="policy_execution_guardrails/VelocityShapingController"
+         type="policy_execution_guardrails::VelocityShapingController"
+         base_class_type="controller_interface::ControllerInterface">
+    <description>
+      Shapes joint-velocity targets at the ros2_control update rate under velocity,
+      acceleration, and jerk limits.
+    </description>
+  </class>
+</library>

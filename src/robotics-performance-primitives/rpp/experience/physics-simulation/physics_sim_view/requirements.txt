@@ -1,0 +1,11 @@
+pytest
+numpy>=1.26
+scipy
+trimesh
+viser
+pycollada
+# pyrender 0.1.45 pins PyOpenGL==3.1.0, which conflicts with PyOpenGL>=3.1.7
+# (needed for OSMesa). Install both outside of this file:
+#   pip install --no-deps 'pyrender>=0.1.45' && pip install 'PyOpenGL>=3.1.7'
+# Optional: SAPIEN Vulkan renderer for the sapien backend (requires a Vulkan driver)
+# sapien==3.0.3

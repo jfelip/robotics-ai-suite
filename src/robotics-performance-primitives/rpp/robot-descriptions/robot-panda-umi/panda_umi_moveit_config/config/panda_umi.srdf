@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--This does not replace URDF, and is not an extension of URDF.
+    This is a format for representing semantic information about the robot structure.
+    A URDF file must exist for this robot as well, where the joints and the links that are referenced are defined
+-->
+<robot name="panda_umi">
+    <!--GROUPS: Representation of a set of joints and links. This can be useful for specifying DOF to plan for, defining arms, end effectors, etc-->
+    <!--CHAINS: When a chain is specified, all the links along the chain (including endpoints) are included in the group. Additionally, all the joints that are parents to included links are also included.-->
+    <group name="arm_chain">
+        <chain base_link="fr3_link0" tip_link="panda_gripper"/>
+    </group>
+    <group name="arm">
+        <group name="arm_chain"/>
+        <joint name="fr3_finger_joint1"/>
+    </group>
+    <!--GROUP STATES: Define named positions for groups (e.g., home, ready, tucked)-->
+    <group_state name="home" group="arm">
+        <joint name="fr3_joint1" value="0.0"/>
+        <joint name="fr3_joint2" value="-0.785"/>
+        <joint name="fr3_joint3" value="0.0"/>
+        <joint name="fr3_joint4" value="-2.356"/>
+        <joint name="fr3_joint5" value="0.0"/>
+        <joint name="fr3_joint6" value="1.571"/>
+        <joint name="fr3_joint7" value="0.785"/>
+        <joint name="fr3_finger_joint1" value="0.04"/>
+    </group_state>
+    <group_state name="ready" group="arm">
+        <joint name="fr3_joint1" value="0.0"/>
+        <joint name="fr3_joint2" value="-0.785"/>
+        <joint name="fr3_joint3" value="0.0"/>
+        <joint name="fr3_joint4" value="-1.571"/>
+        <joint name="fr3_joint5" value="0.0"/>
+        <joint name="fr3_joint6" value="0.785"/>
+        <joint name="fr3_joint7" value="0.785"/>
+        <joint name="fr3_finger_joint1" value="0.04"/>
+    </group_state>
+    <!--PASSIVE JOINTS: Joints that are not actuated (mimic joints)-->
+    <passive_joint name="fr3_finger_joint2"/>
+    <!--DISABLE COLLISIONS: By default it is assumed that any link of the robot could potentially come into collision with any other link in the robot. This tag disables collision checking between a specified pair of links.-->
+    <disable_collisions link1="fr3_link0" link2="fr3_link1" reason="Adjacent"/>
+    <disable_collisions link1="fr3_link0" link2="fr3_link2" reason="Never"/>
+    <disable_collisions link1="fr3_link0" link2="fr3_link3" reason="Never"/>
+    <disable_collisions link1="fr3_link0" link2="fr3_link4" reason="Never"/>
+    <disable_collisions link1="fr3_link1" link2="fr3_link2" reason="Adjacent"/>
+    <disable_collisions link1="fr3_link1" link2="fr3_link3" reason="Never"/>
+    <disable_collisions link1="fr3_link1" link2="fr3_link4" reason="Never"/>
+    <disable_collisions link1="fr3_link2" link2="fr3_link3" reason="Adjacent"/>
+    <disable_collisions link1="fr3_link2" link2="fr3_link4" reason="Never"/>
+    <disable_collisions link1="fr3_link3" link2="fr3_link4" reason="Adjacent"/>
+    <disable_collisions link1="fr3_link3" link2="fr3_link5" reason="Never"/>
+    <disable_collisions link1="fr3_link3" link2="fr3_link6" reason="Never"/>
+    <disable_collisions link1="fr3_link4" link2="fr3_link5" reason="Adjacent"/>
+    <disable_collisions link1="fr3_link4" link2="fr3_link6" reason="Never"/>
+    <disable_collisions link1="fr3_link4" link2="fr3_link7" reason="Never"/>
+    <disable_collisions link1="fr3_link5" link2="fr3_link6" reason="Adjacent"/>
+    <disable_collisions link1="fr3_link5" link2="fr3_link7" reason="Never"/>
+    <disable_collisions link1="fr3_link6" link2="fr3_link7" reason="Adjacent"/>
+    <disable_collisions link1="fr3_link7" link2="panda_gripper_base" reason="Adjacent"/>
+    <disable_collisions link1="fr3_link7" link2="panda_gripper" reason="Adjacent"/>
+    <disable_collisions link1="fr3_link7" link2="d405_support_link" reason="Adjacent"/>
+    <disable_collisions link1="panda_gripper_base" link2="panda_umi_gripper_left_finger" reason="Adjacent"/>
+    <disable_collisions link1="panda_gripper_base" link2="panda_umi_gripper_right_finger" reason="Adjacent"/>
+    <disable_collisions link1="panda_gripper_base" link2="panda_gripper" reason="Never"/>
+    <disable_collisions link1="panda_gripper_base" link2="d405_link" reason="Never"/>
+    <disable_collisions link1="panda_gripper_base" link2="d405_support_link" reason="Never"/>
+    <disable_collisions link1="panda_umi_gripper_left_finger" link2="panda_umi_gripper_right_finger" reason="Adjacent"/>
+    <disable_collisions link1="fr3_link4" link2="panda_umi_gripper_left_finger" reason="Never"/>
+    <disable_collisions link1="fr3_link5" link2="panda_gripper_base" reason="Never"/>
+    <disable_collisions link1="fr3_link5" link2="panda_umi_gripper_left_finger" reason="Never"/>
+    <disable_collisions link1="fr3_link6" link2="panda_gripper_base" reason="Never"/>
+    <disable_collisions link1="fr3_link5" link2="panda_gripper" reason="Never"/>
+    <disable_collisions link1="fr3_link6" link2="panda_gripper" reason="Never"/>
+    <disable_collisions link1="fr3_link6" link2="panda_umi_gripper_left_finger" reason="Never"/>
+    <disable_collisions link1="fr3_link6" link2="panda_umi_gripper_right_finger" reason="Never"/>
+    <disable_collisions link1="fr3_link7" link2="panda_umi_gripper_left_finger" reason="Never"/>
+    <disable_collisions link1="fr3_link7" link2="panda_umi_gripper_right_finger" reason="Never"/>
+    <disable_collisions link1="d405_link" link2="d405_support_link" reason="Adjacent"/>
+</robot>

@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "deployment_id", "container_config_dir", "inputs", "cameras", "policy"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "deployment_id": {"type": "string", "pattern": "^[a-zA-Z0-9_-]+$"},
+    "container_config_dir": {"type": "string", "minLength": 2},
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["online_calibration"],
+      "properties": {
+        "online_calibration": {"type": "string", "minLength": 1}
+      }
+    },
+    "cameras": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["role", "serial", "transport"],
+            "properties": {
+              "role": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$",
+                "not": {"const": "wrist"}
+              },
+              "serial": {"type": "string", "pattern": "^[0-9]+$"},
+              "transport": {"const": "usb"},
+              "model": {"const": "D455"},
+              "color_profile": {
+                "type": "string",
+                "pattern": "^[1-9][0-9]*x[1-9][0-9]*x[1-9][0-9]*$"
+              },
+              "depth_profile": {
+                "type": "string",
+                "pattern": "^[1-9][0-9]*x[1-9][0-9]*x[1-9][0-9]*$"
+              },
+              "enable_depth": {"type": "boolean"}
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["role", "serial", "transport", "color_profile"],
+            "properties": {
+              "role": {"const": "wrist"},
+              "serial": {"type": "string", "pattern": "^[0-9]+$"},
+              "transport": {"const": "usb"},
+              "model": {"const": "D405"},
+              "color_profile": {
+                "type": "string",
+                "pattern": "^[1-9][0-9]*x[1-9][0-9]*x[1-9][0-9]*$"
+              },
+              "depth_profile": {
+                "type": "string",
+                "pattern": "^[1-9][0-9]*x[1-9][0-9]*x[1-9][0-9]*$"
+              },
+              "enable_depth": {"type": "boolean"}
+            }
+          }
+        ]
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["exterior_roles", "output_width", "output_height", "png_compression", "d405_parent_frame"],
+      "properties": {
+        "exterior_roles": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}
+        },
+        "output_width": {"type": "integer", "minimum": 1},
+        "output_height": {"type": "integer", "minimum": 1},
+        "png_compression": {"type": "integer", "minimum": 0, "maximum": 9},
+        "d405_parent_frame": {"type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_/]*$"}
+      }
+    }
+  }
+}

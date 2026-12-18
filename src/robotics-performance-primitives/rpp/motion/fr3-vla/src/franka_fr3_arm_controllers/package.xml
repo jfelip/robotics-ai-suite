@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>franka_fr3_arm_controllers</name>
+  <version>0.2.0</version>
+  <description>
+    Joint impedance controller for the Franka FR3 arm. It follows the joint positions of a
+    leader (a GELLO device or a policy runtime) published as sensor_msgs/JointState.
+  </description>
+  <maintainer email="smoehrl@intel.com">Sebastian Moehrl</maintainer>
+  <license>Apache-2.0</license>
+  <author email="support@franka.de">Franka Robotics GmbH</author>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>controller_interface</depend>
+  <depend>eigen</depend>
+  <depend>hardware_interface</depend>
+  <depend>pluginlib</depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_lifecycle</depend>
+  <depend>sensor_msgs</depend>
+
+  <exec_depend>controller_manager</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

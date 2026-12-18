@@ -1,0 +1,8 @@
+Robotics Performance Primitives — policy-execution-guardrails
+Copyright (c) 2026 Intel Corporation
+SPDX-License-Identifier: Apache-2.0
+
+This repository contains only Intel-authored source code (C++, Python, CMake,
+launch files, messages and documentation), licensed under Apache-2.0. It ships
+no third-party source code or assets. Third-party dependencies are installed
+separately and are listed in DEPENDENCIES.md with their licenses.

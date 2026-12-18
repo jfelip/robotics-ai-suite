@@ -1,0 +1,37 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+/**:
+  ros__parameters:
+    camera_names: [front_yp, back_yp, front_yn, back_yn, wrist]
+    socket_dir: /run/rpp/camera_shm
+    publish_image_raw: true
+    shm_slots: 16
+    frame_timeout_ms: 10000
+    reconnect_attempts: 3
+    # Replace placeholders using: ros2 run rpp_camera_capture camera_capture_node --list-devices
+    cameras:
+      front_yp:
+        serial: '000000000001'
+        model: D455
+        color_profile: 1280x720x15
+        depth_profile: 1280x720x15
+      back_yp:
+        serial: '000000000002'
+        model: D455
+        color_profile: 1280x720x15
+        depth_profile: 1280x720x15
+      front_yn:
+        serial: '000000000003'
+        model: D455
+        color_profile: 1280x720x15
+        depth_profile: 1280x720x15
+      back_yn:
+        serial: '000000000004'
+        model: D455
+        color_profile: 1280x720x15
+        depth_profile: 1280x720x15
+      wrist:
+        serial: '000000000005'
+        model: D405
+        color_profile: 424x240x30
+        enable_depth: false

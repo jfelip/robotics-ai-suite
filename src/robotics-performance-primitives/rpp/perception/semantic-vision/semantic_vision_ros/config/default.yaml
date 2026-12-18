@@ -1,0 +1,22 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+semantic_vision_infer:
+  ros__parameters:
+    input_topic: /camera/camera/color/image_raw
+    output_topic: /camera/vision_instances
+    stream_id: camera
+    model_size: nano
+    precision: fp16
+    device: CPU
+    allow_cpu_fallback: false
+    inference_request_count: 1
+    minimum_inference_interval_ms: 0
+    scheduling_policy: fresh_round_robin
+    cohort_max_capture_span_ms: 50.0
+    cohort_wait_timeout_ms: 1000
+    imgsz: 640
+    confidence_threshold: 0.25
+    mask_threshold: 0.5
+    mask_erosion_pixels: 0
+    enable_masks: true

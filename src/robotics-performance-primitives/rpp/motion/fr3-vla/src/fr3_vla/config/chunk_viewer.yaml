@@ -1,0 +1,36 @@
+# Visualization-only action-chunk executor for the VLA. It draws the predicted chunks of
+# the runtime (topic chunk_view.topic in pi05_runtime.yaml) with the executor's RViz
+# markers. Every command output goes to a sink topic that nothing subscribes to, and no
+# controller is managed, so the arm is driven only by the VLA runtime.
+vla_chunk_viewer:
+  ros__parameters:
+    action_topic: /vla/action_chunk
+    action_mode: joint_velocity
+    action_dimension: 8
+    action_qos_reliability: best_effort
+    joint_velocity_input_topic: /vla_chunk_viewer/joint_velocity_sink
+    twist_topic: /vla_chunk_viewer/twist_sink
+    publish_gripper_commands: false
+    gripper_command_topic: /vla_chunk_viewer/gripper_sink
+    manage_controllers: false
+    # The executor's default service and topic names are shared with the action executor.
+    prepare_service: /vla_chunk_viewer/prepare
+    stop_service: /vla_chunk_viewer/stop
+    ready_topic: /vla_chunk_viewer/ready
+    prepare_on_start: false
+    diff_ik_feedback_topic: ""
+    velocity_shaping_feedback_topic: ""
+    joint_state_topic: /panda_umi/joint_states
+    robot_urdf: ""
+    robot_model_ee_frame: panda_umi_panda_gripper
+    base_frame: panda_umi_fr3_link0
+    end_effector_frame: panda_umi_panda_gripper
+    marker_topic: /action_trajectory
+    visualization_rate_hz: 30.0
+    trajectory_rate_hz: 15.0
+    execution_timestamp_mode: reception
+    blend_time_s: 0.0
+    max_future_timestamp_s: 0.05
+    zero_hold_time_s: 0.02
+    publish_zero_on_completion: false
+    release_controllers_on_completion: false

@@ -1,0 +1,15 @@
+string name                             # Body name, used as a prefix to all body related topics
+string urdf_file                        # URDF description for the body to spawn
+float64[] position                      # Initial spawning base link position
+float64[] orientation                   # Initial spawning base link orientation
+float64[] joint_values                  # Initial spawning joint angles
+physics_sim/JointGroup[] joint_groups  # Joint groups used to provide individual control topics
+string custom_options                   # Custom options to be passed in JSON format to the body spawning service
+string sensors                          # Json description with a list of the sensors attached to the body
+string frame_prefix                     # TF frame prefix for multi-robot support (e.g., 'r1_')
+
+bool fixed_base                         # Flag to fix the base to the spawning initial pose
+bool agent                              # Flag to allow control topics to control the body joints
+---
+int8 body_id                            # Body ID, used for other external operations
+string response_string

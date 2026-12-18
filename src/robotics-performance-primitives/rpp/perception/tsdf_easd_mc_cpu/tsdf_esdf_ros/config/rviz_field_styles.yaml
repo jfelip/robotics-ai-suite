@@ -1,0 +1,47 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+# RViz semantic layer styles. RGB and alpha use 0..255.
+# Restart the visualizer after editing this file.
+layers:
+  grid_bounds:
+    style: wireframe
+    rgb: [26, 166, 242]
+    alpha: 140
+    line_width_m: 0.0025
+    enabled: true
+  near_surface:
+    style: cubes
+    rgb: [255, 220, 0]
+    alpha: 191
+    scale: 0.5
+    enabled: true
+  occupied:
+    style: cubes
+    rgb: [255, 35, 35]
+    alpha: 166
+    scale: 0.75
+    enabled: true
+  non_empty:
+    style: cubes
+    rgb: [26, 110, 242]
+    alpha: 191
+    scale: 0.9
+    enabled: true
+  robot_mask:
+    style: cubes
+    rgb: [230, 0, 204]
+    alpha: 115
+    scale: 0.9
+    enabled: true
+  free_corridor:
+    style: wireframe
+    rgb: [26, 217, 64]
+    alpha: 65
+    line_width_m: 0.0008125
+    enabled: true
+  observed:
+    style: points
+    rgb: [255, 140, 0]
+    alpha: 242
+    enabled: false

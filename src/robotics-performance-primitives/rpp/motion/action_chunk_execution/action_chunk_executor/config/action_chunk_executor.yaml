@@ -1,0 +1,80 @@
+action_chunk_executor:
+  ros__parameters:
+    # I/O
+    action_topic: /action_chunk
+    action_mode: cartesian_delta_pose
+    action_dimension: 10
+    twist_topic: /panda_umi/arm/twist_cmd
+    joint_velocity_input_topic: /panda_umi/arm/joint_velocity_cmd
+    joint_state_topic: /panda_umi/joint_states
+    # URDF file and end-effector link for joint_velocity-mode marker FK. Without
+    # robot_urdf, joint_velocity mode runs with markers disabled.
+    robot_urdf: ""
+    robot_model_ee_frame: "panda_umi_panda_gripper"
+    gripper_command_topic: /panda_umi/franka_gripper/command/position
+    gripper_command_message_type: float64
+    gripper_command_mode: position
+    publish_gripper_commands: true
+    gripper_effort_n: 5.0
+    marker_topic: /action_trajectory
+    base_frame: panda_umi_fr3_link0
+    end_effector_frame: panda_umi_panda_gripper
+    gripper_closed_position: 0.0
+    # Total finger aperture (m). command/position feeds libfranka move() width.
+    gripper_open_position: 0.08
+    gripper_quantization_m: 0.001
+    debug: true
+
+    # Model/execution timing
+    trajectory_rate_hz: 15.0
+    # Start delayed inference chunks when received so the full horizon remains
+    # available. Observation timestamps are still used for ordering/rejection.
+    execution_timestamp_mode: reception
+    visualization_rate_hz: 30.0
+    blend_time_s: 0.1
+
+    # Timestamp validation. Producer and executor must use the same ROS clock.
+    max_future_timestamp_s: 0.05
+
+    # Optional policy-input watchdog. 0.0 preserves the full final trajectory.
+    # For a ~4 Hz producer, consider ~0.75 after validating inference jitter.
+    input_timeout_s: 0.0
+
+    # Publish zero at 250 Hz for this long before completion handoff.
+    zero_hold_time_s: 0.02
+    # Keep the command path available for another node, such as teleop, after
+    # this trajectory ends. Shutdown still publishes a final zero command.
+    publish_zero_on_completion: false
+    release_controllers_on_completion: false
+
+    # Optional reject-on-violation safety bounds. 0.0 disables each check.
+    # Set these to robot/application-specific validated limits before deployment
+    # if equivalent limits are not already enforced downstream.
+    max_linear_speed_mps: 0.0
+    max_angular_speed_rad_s: 0.0
+
+    # Latest-only policy data normally benefits from BEST_EFFORT. Use reliable
+    # only when the policy publisher also offers RELIABLE QoS.
+    action_qos_reliability: best_effort
+
+    # ros2_control lifecycle management. Controllers must already be loaded and
+    # configured; this node only activates/deactivates them. Diff-IK is left
+    # untouched at startup and is claimed only while executing a chunk.
+    # Downstream providers can publish authoritative state here. When set,
+    # service acknowledgements alone do not imply that a component remains active.
+    diff_ik_feedback_topic: /panda_umi/arm_ik_state
+    velocity_shaping_feedback_topic: /panda_umi/arm_forward_velocity_controller/state
+    manage_controllers: true
+    motion_controllers:
+      - arm_forward_velocity_controller
+    conflicting_controllers:
+      - arm_joint_trajectory_controller
+      - arm_forward_position_controller
+    controller_manager_name: /panda_umi/controller_manager
+    diff_ik_enable_service: /panda_umi/controller_manager/arm_ik_enable
+    velocity_shaping_enable_service: /panda_umi/arm_forward_velocity_controller/enable
+    recovery_service: /panda_umi/recover_hardware
+    controller_switch_timeout_s: 10.0
+    recovery_timeout_s: 30.0
+    controller_state_refresh_s: 5.0
+    recovery_settle_s: 5.0

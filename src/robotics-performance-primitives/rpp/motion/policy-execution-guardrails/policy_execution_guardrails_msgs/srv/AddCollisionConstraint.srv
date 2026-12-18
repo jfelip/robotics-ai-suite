@@ -1,0 +1,18 @@
+# Adds a collision obstacle, given as a JSON object, to the IK node. An obstacle
+# with the same name replaces the previous one.
+#
+# Fields, in the base_frame of the IK node:
+#   name         string, identifies the obstacle (default "obstacle")
+#   type         "sphere", "box", "cylinder" or "capsule"
+#   position     [x, y, z] in metres
+#   orientation  [qx, qy, qz, qw], optional (default identity)
+#   radius       sphere, cylinder and capsule
+#   half_extents [x, y, z] in metres, box
+#   length       cylinder and capsule, along the local z axis
+#
+# Example: {"name": "post", "type": "cylinder", "position": [0.5, 0.0, 0.3],
+#           "radius": 0.05, "length": 0.6}
+string json_data
+---
+bool success
+string message

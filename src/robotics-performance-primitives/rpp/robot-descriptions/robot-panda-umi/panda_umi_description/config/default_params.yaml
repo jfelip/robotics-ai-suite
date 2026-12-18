@@ -1,0 +1,281 @@
+#######################################################
+# GENERIC PARAMETERS
+# You MUST modify these parameters to fit your robot.
+#######################################################
+ROBOT_TYPE: "panda_umi"
+
+ROBOT:
+  id: "panda_umi"
+  default_tf_prefix: "panda_umi_"
+  default_is_simulation: "true"
+  default_show_gui: "true"
+  default_use_fake_hardware: "false"
+
+DESCRIPTION:
+  package: "panda_umi_description"
+  xacro: "panda_umi.urdf.xacro"
+  xacro_args:
+    real:
+      use_upstream_franka: "true"
+    simulation: {}
+
+SIM_DRIVER:
+  package: "panda_umi_description"
+  launch_file: "robot_driver_sim.launch.py"
+
+REAL_DRIVER:
+  package: "panda_umi_description"
+  launch_file: "robot_driver_real.launch.py"
+  launch_args:
+    use_fake_hardware: "{use_fake_hardware}"
+    ros2_control_cpu_affinity: "1,2,3"
+    start_gripper_node:
+      when: "use_fake_hardware"
+      true: "false"
+      false: "true"
+    start_robot_state_publisher: "true"
+    start_control_controllers: "true"
+    active_controller: "arm_forward_velocity_controller"
+    load_controllers: "arm_forward_velocity_controller,joint_impedance_controller"
+
+PLANNING:
+  launch_args:
+    real:
+      use_upstream_franka: "true"
+
+MANIPULATION:
+  end_effector_profile: "panda_umi"
+  base_frame: "panda_umi_fr3_link0"
+  robot_name: "panda_umi"
+  robot_base_link: "panda_umi_fr3_link0"
+  robot_ee_link: "panda_umi_panda_gripper"
+  joint_states_topic: "/panda_umi/joint_states"
+  robot_description_topic: "/panda_umi/robot_description"
+  joint_vel_control_topic: "/panda_umi/arm_forward_velocity_controller/commands"
+  task_vel_control_topic: "/panda_umi/arm/twist_cmd"
+  traj_exec_action_name: "/panda_umi/arm_joint_trajectory_controller/follow_joint_trajectory"
+  controller_manager_ns: "/panda_umi/controller_manager"
+  arm_forward_position_controller: "arm_forward_position_controller"
+  arm_forward_velocity_controller: "arm_forward_velocity_controller"
+  arm_joint_trajectory_controller: "arm_joint_trajectory_controller"
+  ik_enable_srv: "arm_ik_enable"
+  initialize_moveit: false
+  gripper_action_name: "/panda_umi/gripper_action_controller/gripper_cmd"
+  controlled_joint_names:
+    - "panda_umi_fr3_joint1"
+    - "panda_umi_fr3_joint2"
+    - "panda_umi_fr3_joint3"
+    - "panda_umi_fr3_joint4"
+    - "panda_umi_fr3_joint5"
+    - "panda_umi_fr3_joint6"
+    - "panda_umi_fr3_joint7"
+
+####################################
+# Robot joint groups and controllers
+####################################
+# Robot joint groups. Define here the joint groups available on your robot.
+# Each robot group that defines base and end effector links will create
+# an IK solver controller and a moveit group to control the group.
+ROBOT_JOINT_GROUPS:
+  arm:
+    indices: [ 0, 1, 2, 3, 4, 5, 6 ]
+    joint_names:
+    - "fr3_joint1"
+    - "fr3_joint2"
+    - "fr3_joint3"
+    - "fr3_joint4"
+    - "fr3_joint5"
+    - "fr3_joint6"
+    - "fr3_joint7"
+    base_link: "fr3_link0"
+    end_effector_link: "panda_gripper"
+    robot_urdf:
+      when: "enable_real_robot_control"
+      true: "panda_umi_real_ik.urdf"
+      false: "panda_umi_sim.urdf"
+    # fr3_controllers.yaml is the FR3 driver config; it needs arm_prefix.
+    controllers_config_file:
+      when: "enable_real_robot_control"
+      true: "fr3_controllers.yaml"
+      false: "arm_controllers.yaml"
+    active_controller: "arm_forward_velocity_controller"
+    load_controllers: [ "arm_forward_velocity_controller", "joint_impedance_controller" ]
+    spawn_on_real: true
+  gripper:
+    indices: [ 7, 8 ]
+    joint_names:
+    - "fr3_finger_joint1"
+    - "fr3_finger_joint2"
+    controllers_config_file: "gripper_controllers.yaml"
+    active_controller: "gripper_forward_position_controller"
+    load_controllers: [ "gripper_joint_trajectory_controller", "gripper_forward_position_controller", "gripper_action_controller" ]
+    spawn_on_real: false
+
+#################################################
+# Self-collision configuration
+#   For simulation and optimization-based diff IK
+#################################################
+ADDITIONAL_ROBOT_DISABLE_COLLISIONS:
+  - ["panda_gripper_base", "fr3_link7"]
+  - ["panda_gripper_base", "fr3_link6"]
+  - ["panda_gripper_base", "fr3_link5"]
+  # Rigidly mounted pairs that touch at every pose: the D405 bracket against link 7 and its
+  # own camera body.
+  - ["d405_support_link", "fr3_link7"]
+  - ["d405_link", "d405_support_link"]
+
+####################
+# Controller manager
+####################
+ROBOT_STATE_PUB_FREQ: "1000"
+CONTROL_LOOP_RATE: 1000
+
+#################################
+# Differential Inverse Kinematics
+#################################
+# The intel_peg node (policy_execution_guardrails) solves a primary Cartesian
+# task, then applies a collision-avoidance (CBF) safety filter. Parameters are
+# grouped by the solver path that uses them: common, QP, DLS, shared by QP and
+# DLS, and safety filter.
+#
+#   Path | Primary task          | Secondary objectives
+#   -----+-----------------------+--------------------------
+#   QP   | dense QP (default)    | soft costs, not projected
+#   DLS  | damped least squares  | none
+#   PINV | pseudoinverse         | none
+
+# --- Common: all solver paths -------------------------------------------------
+# intel_peg is the flagship flavor (round-robin collision refresh with cached rows).
+IK_METHOD: "intel_peg"
+IK_PUB_RATE: "1000"
+IK_CMD_TIMEOUT_SEC: "0.3"
+IK_SHOW_STATS: "false"
+IK_MAX_CONSECUTIVE_SAFETY_ERRORS: 30
+IK_DEACTIVATION_ZERO_DURATION_SEC: 0.5
+IK_DEACTIVATION_RAMP_DURATION_SEC: 0.09
+# Maximum time to keep recovery active when no valid escape velocity is available.
+IK_RECOVERY_TIMEOUT_SEC: 0.5
+IK_RECOVERY_MIN_ESCAPE_SCALE: 0.25
+IK_RECOVERY_EXIT_CLEARANCE: 0.005
+# Per-joint cap of the recovery command (rad/s). The escape is capped without a ramp: a
+# ramp delays the escape and lets the arm reach obstacles.
+IK_RECOVERY_MAX_JOINT_SPEED: 0.15
+# Damping shell and one-sided hard stop of the joint limits.
+IK_JOINT_LIMIT_DAMPING_RANGE: 0.1
+IK_JOINT_LIMIT_DAMPING_GAIN: 0.1
+IK_JOINT_LIMIT_HARD_STOP_MARGIN: 0.02
+IK_MAX_JOINT_ACCELERATION_LIMITS: [7.0, 7.0, 7.0, 7.0, 7.5, 7.5, 7.5]
+IK_MAX_JOINT_JERK_LIMITS: [1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0, 1000.0]
+# Posture the secondary objectives pull toward (QP and DLS paths).
+IK_JOINT_RESTING_POSITIONS: [0.0, -0.785, 0.0, -2.356, 0.0, 1.571, 0.785]
+
+# --- Primary solver selection --------------------------------------------------
+# qp, dls, or pinv. The dense QP also feeds the CBF safety filter below.
+IK_PEG_PRIMARY_SOLVER: "qp"
+
+# --- QP path only (IK_PEG_PRIMARY_SOLVER: qp) ----------------------------
+# Weight of the soft posture pull toward IK_JOINT_RESTING_POSITIONS. It is a cost
+# on the joint velocities, not a projection, so it competes with the Cartesian
+# task far from the resting pose. 1e-2 stalled descents to the table; keep small.
+IK_QP_NULL_SPACE_WEIGHT: 0.01
+# Largest joint speed of a PEG command (rad/s). A faster command is scaled down as a whole,
+# keeping its direction; this damps the base and elbow swing of the DiffIK moves.
+IK_PEG_JOINT_SPEED_LIMIT: 0.4
+# Positive diagonal regularization of the primary QP Hessian.
+IK_QP_REGULARISATION: 0.000001
+
+# --- DLS path only (IK_PEG_PRIMARY_SOLVER: dls) --------------------------
+# Damping of the DLS primary solve.
+IK_DLS_DAMPING: 0.001
+
+# --- QP path: secondary objective targets --------------------------------------
+# Gain of the centering velocity -gain * (q - IK_JOINT_RESTING_POSITIONS), the
+# target of the soft cost weighted by IK_QP_NULL_SPACE_WEIGHT. 0.0 disables it.
+# 0.6 pulled the elbow low and let the centering compete with the Cartesian task during the
+# apple pick and place (recoveries with no active rows); 0.1 keeps the posture pull a bias only.
+IK_PEG_NULL_SPACE_GAIN: 0.1
+# Joint-limit gradient gain, applied like the centering velocity above.
+IK_PEG_JOINT_LIMIT_GAIN: 0.1
+
+# --- Safety filter: runs after every primary solver ----------------------------
+# The ADMM parameters serve the primary QP and the CBF filter QP.
+IK_PEG_QP_RHO: 1.0
+IK_PEG_QP_SIGMA: 0.000001
+IK_PEG_QP_EPS_ABS: 0.0001
+IK_PEG_QP_EPS_REL: 0.0001
+# ADMM iterations per primary solve; 10 left stretched poses unconverged.
+IK_PEG_QP_MAX_ITERATIONS: 50
+IK_PEG_CBF_ALPHA: 0.5
+IK_PEG_CBF_ESCAPE_VELOCITY: 0.01
+IK_PEG_CBF_ESCAPE_ALPHA: 0.5
+IK_PEG_CBF_MAX_AVOIDANCE_VELOCITY: 0.2
+IK_PEG_SAFETY_FILTER_ENABLED: "true"
+IK_PEG_ENABLE_JOINT_POSITION_LIMITS: "true"
+IK_PEG_ENABLE_JOINT_VELOCITY_LIMITS: "true"
+IK_PEG_ENABLE_ACCELERATION_LIMITS: "false"
+IK_PEG_ENABLE_JERK_LIMITS: "false"
+
+# --- Diagnostics ---------------------------------------------------------------
+# Passive asynchronous command-path trace for diagnosing oscillation.
+IK_PEG_TRACE_ENABLED: "false"
+IK_PEG_TRACE_RATE: 100.0
+IK_PEG_TRACE_QUEUE_CAPACITY: 4096
+COLLISION_INFLUENCE_DISTANCE: 0.05
+COLLISION_MIN_DISTANCE: 0.02
+SELF_COLLISION_INFLUENCE_DISTANCE: 0.05
+SELF_COLLISION_MIN_DISTANCE: 0.03
+COLLISION_VELOCITY_MODULATION_ENABLED: "false"
+COLLISION_VELOCITY_JOINT_SPEED_SCALE: 0.2
+COLLISION_VELOCITY_REACTION_TIME: 0.2
+COLLISION_VELOCITY_BRAKING_ACCELERATION: 1.0
+COLLISION_VELOCITY_MIN_DISTANCE_TIME: 0.05
+COLLISION_VELOCITY_MAX_INFLUENCE_DISTANCE: 0.2
+COLLISION_VELOCITY_MAX_MIN_DISTANCE: 0.06
+COLLISION_VELOCITY_SEARCH_BANDS: 3
+
+###############################
+# ESDF collision checking
+###############################
+ESDF_ENABLE_SUBSCRIPTION: "false"
+ESDF_INFLUENCE_DISTANCE: 0.15
+ESDF_MIN_DISTANCE: 0.08
+ESDF_VOLUME_TOPIC: "/field/esdf"
+ESDF_FRAME_ID: "panda_umi_panda_base_link"
+ESDF_REQUIRE_MASK_APPLIED: "true"
+ESDF_MIN_PERSISTENCE_GENERATIONS: 2
+ESDF_STALE_TIMEOUT_SEC: 0.5
+ESDF_MESH_MAX_WITNESSES: 64
+# Closest witnesses reserved for each high-priority link (camera, holder, gripper) under the cap.
+ESDF_MESH_PRIORITY_WITNESSES_PER_LINK: 4
+ESDF_MESH_VERTEX_BUDGET: 512
+ESDF_MESH_HIGH_PRIORITY_LINKS:
+  - "panda_gripper"
+  - "panda_gripper_base"
+  - "panda_umi_gripper_left_finger"
+  - "panda_umi_gripper_right_finger"
+  - "d405_link"
+  - "d405_support_link"
+ESDF_MESH_MAX_CACHE_AGE: 20
+ESDF_MESH_MAX_CACHE_AGE_STEPS: 20
+ESDF_EMPTY_CLEAR_SAMPLES: 2
+# Link names excluded only from ESDF collision-mesh vertex queries.
+ESDF_COLLISION_EXCLUDED_LINKS:
+  - "fr3_link0"
+  - "fr3_link1"
+  - "fr3_link2"
+###############################
+# Simulation control parameters
+###############################
+SIMULATION:
+  prefix: "physics_sim"
+  config: "pick_and_sort_scene.yaml"
+  robot_scene: "panda_umi_robot_scene.yaml"
+  timestep: 0.0041666667
+  substeps: 1
+  paused: "false"
+  engine: "pybullet"
+
+CELL:
+  scene: "pick_and_sort_cell/config/pick_and_sort_cell_scene.yaml"
+  real_body_z_offsets:
+    pick_and_sort_table: -0.0205

@@ -1,0 +1,3 @@
+mujoco-core==4.0.1
+pycollada
+trimesh

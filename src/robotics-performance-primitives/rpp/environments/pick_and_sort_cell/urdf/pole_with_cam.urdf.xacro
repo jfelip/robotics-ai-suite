@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!-- Copyright (c) 2026 Intel Corporation -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="pole_with_cam">
+  <xacro:arg name="prefix" default=""/>
+  <xacro:arg name="is_simulation" default="false"/>
+
+  <xacro:include filename="pole_with_cam_macro.xacro"/>
+
+  <xacro:pole_with_cam
+    prefix="$(arg prefix)"
+    is_simulation="$(arg is_simulation)"/>
+</robot>

@@ -1,0 +1,52 @@
+<?xml version="1.0" ?>
+<!-- Copyright (c) 2026 Intel Corporation -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Placement bucket of the manipulation "blue" area: 0.28 x 0.28 m footprint, 0.10 m high.
+     Frame at the centre of the underside. -->
+<robot name="placement_bucket_blue">
+  <link name="baseLink">
+    <contact>
+      <lateral_friction value="1.0"/>
+      <spinning_friction value="0.001"/>
+      <rolling_friction value="0.001"/>
+      <restitution value="0.0"/>
+      <contact_cfm value="1e-5"/>
+      <contact_erp value="0.9"/>
+    </contact>
+    <inertial>
+      <origin rpy="0 0 0" xyz="0 0 0.05"/>
+      <mass value="0.8"/>
+      <inertia ixx="0.0100" ixy="0" ixz="0" iyy="0.0100" iyz="0" izz="0.0160"/>
+    </inertial>
+    <!-- Bottom plate -->
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry><mesh filename="../../meshes/objects/placement_bucket_blue.obj"/></geometry>
+      <material name="placement_bucket_blue"/>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0.0025"/>
+      <geometry><box size="0.28 0.28 0.005"/></geometry>
+    </collision>
+    <!-- +X wall -->
+    <collision>
+      <origin rpy="0 0 0" xyz="0.1375 0 0.05"/>
+      <geometry><box size="0.005 0.28 0.10"/></geometry>
+    </collision>
+    <!-- -X wall -->
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.1375 0 0.05"/>
+      <geometry><box size="0.005 0.28 0.10"/></geometry>
+    </collision>
+    <!-- +Y wall -->
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0.1375 0.05"/>
+      <geometry><box size="0.27 0.005 0.10"/></geometry>
+    </collision>
+    <!-- -Y wall -->
+    <collision>
+      <origin rpy="0 0 0" xyz="0 -0.1375 0.05"/>
+      <geometry><box size="0.27 0.005 0.10"/></geometry>
+    </collision>
+  </link>
+</robot>

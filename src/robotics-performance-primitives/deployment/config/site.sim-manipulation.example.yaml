@@ -1,0 +1,113 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+# Demo site: the Panda UMI simulator with the classic perception, IK and manipulation stack.
+# scripts/rpp_setup.py --site sim-manipulation copies this file to sites/sim-manipulation/site.yaml, seeds
+# sites/sim-manipulation/bundle and imports only the repositories this site runs from.
+# Paths are relative to the site file. Host values (display, devices, groups, user IDs) must match
+# your machine: use `stat -c %g /dev/dri/renderD128`, `id -u`, `id -g` and your $DISPLAY.
+# Render and run from the workspace root:
+#   python3 -m deployment.render.compose --config sites/sim-manipulation/site.yaml \
+#       --output sites/sim-manipulation/rendered
+#   python3 -m deployment.operate.bringup --compose sites/sim-manipulation/rendered/compose.yaml
+schema_version: 1
+project: rpp-sim-manipulation
+hardware: simulated
+profiles: [sim-manipulation, robot-viewer]
+qualification:
+  gpu: skipped
+ros:
+  domain_id: 131
+  middleware: rmw_cyclonedds_cpp
+  discovery_range: LOCALHOST
+  dds_config: dds.xml
+accelerators:
+  # Host accelerator devices this site relies on. `stat -c %g <device>` gives the group that owns a node.
+  # On multi-GPU hosts, check `ls -la /dev/dri/by-path/` so `device` points to the desired Intel render node.
+  # Preflight fails when a required device is missing, its group differs, or a service mounts it without that group.
+  gpu:
+    device: /dev/dri/renderD128   # Intel GPU render node (SAPIEN Vulkan, OpenVINO GPU, RViz OpenGL)
+    group: 992
+    required: true
+  npu:
+    device: /dev/accel/accel0     # Intel NPU (kernel module intel_vpu); set required: true on hosts that have one
+    group: 992
+    required: false
+user:
+  uid: 1000
+  gid: 1000
+paths:
+  config: bundle/config
+  cameras: bundle/cameras
+  camera_sockets: bundle/run/camera_shm
+  state: bundle/state
+  cache: bundle/cache
+  semantic_models: models/semantic
+  # pi05_model: models/pi05        # Required when combining with --profile vla
+images:
+  simulation: rpp-simulation:0.1.0
+  control: rpp-control:0.1.0
+  perception: rpp-perception:0.1.0
+  orchestration: rpp-orchestration:0.1.0
+  ui: rpp-ui:0.1.0
+  capture: rpp-capture:0.1.0
+  calibration: rpp-calibration:0.1.0
+  # pi05: rpp-pi05:0.1.0           # Required when combining with --profile vla (use simulation + vla or vla)
+services:
+  robot-viewer:
+    accelerators: [gpu]              # Intel iGPU: hardware OpenGL for RViz
+  operator-ui:
+    accelerators: [gpu]
+  # pi05-policy:
+  #   accelerators: [gpu]            # Intel iGPU for OpenVINO; add vla to profiles (with simulation for UI)
+  sim-scene:
+    accelerators: [gpu]           # Intel GPU render node for SAPIEN Vulkan rendering
+    launch_arguments:
+      sim_engine: pybullet        # physics backend: pybullet (default) or mujoco
+      show_gui: false             # simulator viewer: orbit, Ctrl+drag forces, contacts
+      viewer_rate: 30.0           # viewer window refresh (Hz); 60 takes more of the render loop shared with the cameras
+      debug_gui: false            # physics debug window; halves the physics rate on this host
+      scene: /etc/rpp/config/scene/pick_and_sort_scene.yaml
+  constraint-control:
+    # Simulated IK: the sim URDF carries the simulated table height, so the IK uses the
+    # real-robot model for its clearance, as on the robot.
+    launch_arguments:
+      is_simulation: true
+      robot_urdf: /opt/rpp/share/panda_umi_description/urdf/panda_umi_sim.urdf
+      input_mode: auto
+      joint_velocity_processing_mode: direct_joint_space
+      # Joint 4 stays on the joint-space side of its singular configuration: the elbow may not
+      # stretch past -0.3 rad. The caps are per joint; 0 leaves a joint's URDF limit.
+      peg_joint_upper_limit_caps: "0,0,0,-0.3,0,0,0"
+      joint_state_topic: /panda_umi/joint_states
+      joint_velocity_input_topic: /panda_umi/arm/joint_velocity_cmd
+      joint_vel_output_topic: /panda_umi/arm_forward_velocity_controller/commands
+      base_frame: panda_umi_fr3_link0
+      ee_frame: panda_umi_panda_gripper
+      enable_esdf_subscription: true
+      enable_env_collision: true
+      enable_self_collision: true
+      rate: 1000
+      output_rate: 1000
+      cmd_timeout: 0.5
+  semantic-perception:
+    accelerators: [gpu]              # Intel iGPU for OpenVINO
+    launch_arguments:
+      model_size: xlarge
+      precision: fp16
+      device: GPU
+      imgsz: 1280
+      rgb_encoding: bgra8
+      rgb_reliable: false
+      source_profile: 848x480x15
+      base_frame_id: panda_umi_panda_base_link
+      mesh_grid_stride: 2
+      cohort_wait_timeout_ms: 5000
+      camera_expiry_minimum_ms: 5000
+      stability_ms: 1000
+      track_confirmation_observations: 2
+      track_max_match_distance_m: 0.20
+      track_coast_timeout_ms: 3000
+gui:
+  display: ':0'                      # the desktop session's DISPLAY
+  xauthority: bundle/secrets/xauthority
+  x11_socket: /tmp/.X11-unix

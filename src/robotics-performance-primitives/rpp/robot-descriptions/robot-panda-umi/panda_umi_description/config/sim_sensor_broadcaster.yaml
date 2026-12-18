@@ -1,0 +1,5 @@
+/**:
+  fr3_ft_sensor_broadcaster:
+    ros__parameters:
+      sensor_name: $(var robot_ns)_fr3_tcp
+      frame_id: $(var robot_ns)_ft_frame

@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<!-- Copyright (c) 2026 Intel Corporation -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="panda_umi_real_robot">
+
+    <xacro:include filename="$(find franka_description)/robots/common/franka_robot.xacro" />
+    <xacro:include filename="panda_umi_fr3.ros2_control.xacro" />
+    <xacro:include filename="panda_umi_end_effector.xacro" />
+
+    <xacro:macro name="panda_umi_real_robot"
+                 params="connected_to:='' prefix:='' xyz:='0 0 0' rpy:='0 0 0'
+                         robot_ip:='' use_fake_hardware:='false'
+                     fake_sensor_commands:='false' ros2_control:='true'
+                     with_sc:='false'">
+        <link name="${prefix}panda_base_link">
+            <inertial>
+                <mass value="0.0075" />
+                <inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001" />
+            </inertial>
+        </link>
+
+        <xacro:unless value="${connected_to == ''}">
+            <joint name="${prefix}panda_base_joint" type="fixed">
+                <parent link="${connected_to}" />
+                <child link="${prefix}panda_base_link" />
+                <origin xyz="${xyz}" rpy="${rpy}" />
+            </joint>
+        </xacro:unless>
+
+        <joint name="${prefix}fr3_base_joint" type="fixed">
+            <parent link="${prefix}panda_base_link" />
+            <child link="${prefix}fr3_link0" />
+            <origin rpy="0 0 0" xyz="0 0 0" />
+        </joint>
+
+        <xacro:franka_robot
+            robot_type="fr3"
+            hand="false"
+            with_sc="${with_sc}"
+            arm_prefix="${prefix}"
+            connected_to="" />
+
+        <xacro:if value="${ros2_control}">
+            <xacro:panda_umi_fr3_ros2_control
+                robot_type="fr3"
+                robot_ip="${robot_ip}"
+                use_fake_hardware="${use_fake_hardware}"
+                fake_sensor_commands="${fake_sensor_commands}"
+                arm_prefix="${prefix}" />
+        </xacro:if>
+
+        <xacro:panda_umi_end_effector
+            flange_link="${prefix}fr3_link8"
+            wrist_link="${prefix}fr3_link7"
+            prefix="${prefix}"
+            is_simulation="false" />
+    </xacro:macro>
+</robot>

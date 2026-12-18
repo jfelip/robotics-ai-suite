@@ -1,0 +1,99 @@
+back_yn_camera_name: back_yn
+back_yp_camera_name: back_yp
+front_yn_camera_name: front_yn
+bodies:
+- name: pick_and_sort_table
+  urdf: pick_and_sort_cell/urdf/pick_and_sort_table.urdf
+  pos: [0.0, 0.0, 0.0]
+  rot: [0.0, 0.0, 0.0, 1.0]
+  fixed: true
+  agent: false
+  joint_values: []
+  joint_groups: {}
+- name: "${back_yn_camera_name}"
+  frame_prefix: "${back_yn_camera_name}_"
+  urdf: panda_umi_description/urdf/objects/pole_with_cam_sim.urdf
+  pos: [0.0, -0.75, 0.3]
+  rot: [0.0, 0.0, 0.0, 1.0]
+  fixed: true
+  agent: false
+  joint_values: []
+  joint_groups: {}
+  sensors:
+    - name: back_yn
+      type: camera
+      frame_id: "${back_yn_camera_name}_color_optical_frame"
+      attachment_frame: color_optical_frame
+      description: Simulated rear negative-Y camera
+      params: {width: 320, height: 180, vertical_fov: 60, near: 0.001, far: 20.0, cx: 160, cy: 90, fx: 200, fy: 200}
+- name: "${front_yn_camera_name}"
+  frame_prefix: "${front_yn_camera_name}_"
+  urdf: panda_umi_description/urdf/objects/pole_with_cam_sim.urdf
+  pos: [0.94, -0.75, 0.3]
+  rot: [0.0, 0.0, 0.707, 0.707]
+  fixed: true
+  agent: false
+  joint_values: []
+  joint_groups: {}
+  sensors:
+    - name: front_yn
+      type: camera
+      frame_id: "${front_yn_camera_name}_color_optical_frame"
+      attachment_frame: color_optical_frame
+      description: Simulated front negative-Y camera
+      params: {width: 320, height: 180, vertical_fov: 60, near: 0.001, far: 20.0, cx: 160, cy: 90, fx: 200, fy: 200}
+- name: "${back_yp_camera_name}"
+  frame_prefix: "${back_yp_camera_name}_"
+  urdf: panda_umi_description/urdf/objects/pole_with_cam_sim.urdf
+  pos: [0.0, 0.75, 0.3]
+  rot: [0.0, 0.0, -0.707, 0.707]
+  fixed: true
+  agent: false
+  joint_values: []
+  joint_groups: {}
+  sensors:
+    - name: back_yp
+      type: camera
+      frame_id: "${back_yp_camera_name}_color_optical_frame"
+      attachment_frame: color_optical_frame
+      description: Simulated rear positive-Y camera
+      params: {width: 320, height: 180, vertical_fov: 60, near: 0.001, far: 20.0, cx: 160, cy: 90, fx: 200, fy: 200}
+- name: floor
+  urdf: physics_sim/meshes/rpp_customer_lab/rpp_customer_lab_carpet.urdf
+  pos: [0.0, 0.0, -0.94]
+  rot: [0.0, 0.0, 0.0, 1.0]
+  fixed: true
+  agent: false
+  joint_values: []
+  joint_groups: {}
+# Visual-only calibration tags at the poses in the online_camera_calibration simulation
+# config, config/online_camera_calibration_sim.yaml (robot base at the world origin).
+- name: apriltag_36h11_id0
+  urdf: panda_umi_description/urdf/objects/apriltag_36h11_id0.urdf
+  pos: [0.265, 0.0, 0.004]
+  rot: [0.0, 0.0, 0.0, 1.0]
+  fixed: true
+  agent: false
+  joint_values: []
+  joint_groups: {}
+- name: apriltag_36h11_id10
+  urdf: panda_umi_description/urdf/objects/apriltag_36h11_id10.urdf
+  pos: [0.0, 0.280, 0.012]
+  rot: [0.0, 0.0, 0.0, 1.0]
+  fixed: true
+  agent: false
+  joint_values: []
+  joint_groups: {}
+- name: apriltag_36h11_id11
+  urdf: panda_umi_description/urdf/objects/apriltag_36h11_id11.urdf
+  pos: [0.0, -0.280, 0.012]
+  rot: [0.0, 0.0, 0.0, 1.0]
+  fixed: true
+  agent: false
+  joint_values: []
+  joint_groups: {}
+camera:
+  pos: [0.5, 0.0, 0.8]
+  dist: 2.0
+  pitch: -30.0
+  yaw: 55.0

@@ -1,0 +1,10 @@
+<!-- Copyright (c) 2026 Intel Corporation -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<library path="object_manipulation_primitives_rviz">
+  <class
+    name="object_manipulation_primitives_rviz/Manipulation"
+    type="object_manipulation_primitives_rviz::ManipulationPanel"
+    base_class_type="rviz_common::Panel">
+    <description>Touch panel for pick, place, clean-up and the control modes.</description>
+  </class>
+</library>

@@ -1,0 +1,87 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+# Generic tabletop Task Props: two placement buckets, a teal bowl, two apples,
+# two bananas, and two cups positioned for a z = 0.0 worktable surface.
+
+bodies:
+- name: bucket_blue
+  urdf: panda_umi_description/urdf/objects/placement_bucket_blue.urdf
+  pos: [0.25, -0.51, 0.06]
+  rot: [0.0, 0.0, 0.0, 1.0]
+  fixed: true
+  agent: false
+  joint_values: []
+  joint_groups: {}
+  metadata: {type: bucket, colour: blue, placement_area: blue}
+- name: bucket_black
+  urdf: panda_umi_description/urdf/objects/placement_bucket_black.urdf
+  pos: [0.55, -0.51, 0.06]
+  rot: [0.0, 0.0, 0.0, 1.0]
+  fixed: true
+  agent: false
+  joint_values: []
+  joint_groups: {}
+  metadata: {type: bucket, colour: black, placement_area: black}
+- name: teal_bowl
+  urdf: panda_umi_description/urdf/objects/teal_bowl.urdf
+  pos: [0.42, 0.40, 0.038]
+  rot: [0.0, 0.0, 0.0, 1.0]
+  fixed: false
+  agent: false
+  joint_values: []
+  joint_groups: {}
+  metadata: {type: bowl, colour: teal}
+- name: apple_1
+  urdf: physics_sim/meshes/food/apple/apple.urdf
+  pos: [0.30, 0.15, 0.038]
+  rot: [0.0, 0.0, 0.0, 1.0]
+  fixed: false
+  agent: false
+  joint_values: []
+  joint_groups: {}
+  metadata: {type: apple}
+- name: apple_2
+  urdf: physics_sim/meshes/food/apple/apple.urdf
+  pos: [0.55, 0.10, 0.038]
+  rot: [0.0, 0.0, 0.5, 0.866]
+  fixed: false
+  agent: false
+  joint_values: []
+  joint_groups: {}
+  metadata: {type: apple}
+- name: banana_1
+  urdf: physics_sim/meshes/food/banana/banana.urdf
+  pos: [0.32, -0.12, 0.024]
+  rot: [0.0, 0.0, 0.1987, 0.9801]
+  fixed: false
+  agent: false
+  joint_values: []
+  joint_groups: {}
+  metadata: {type: banana}
+- name: banana_2
+  urdf: physics_sim/meshes/food/banana/banana.urdf
+  pos: [0.55, -0.10, 0.024]
+  rot: [0.0, 0.0, -0.2955, 0.9553]
+  fixed: false
+  agent: false
+  joint_values: []
+  joint_groups: {}
+  metadata: {type: banana}
+- name: cup_1
+  urdf: physics_sim/meshes/cup/cup.urdf
+  pos: [0.62, 0.28, 0.074]
+  rot: [0.0, 0.0, 0.0, 1.0]
+  fixed: false
+  agent: false
+  joint_values: []
+  joint_groups: {}
+  metadata: {type: cup}
+- name: cup_2
+  urdf: physics_sim/meshes/cup/cup.urdf
+  pos: [0.22, 0.30, 0.074]
+  rot: [0.0, 0.0, 0.0, 1.0]
+  fixed: false
+  agent: false
+  joint_values: []
+  joint_groups: {}
+  metadata: {type: cup}

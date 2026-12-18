@@ -1,0 +1,29 @@
+include:
+  - panda_umi_robot_scene.yaml
+  - panda_umi_pole_cameras_scene.yaml
+bodies:
+- name: cup_upside_down
+  urdf: physics_sim/meshes/cup/cup.urdf
+  pos: [0.35, 0.2, 0.15]
+  rot: [1.0, 0.0, 0.0, 0.0]
+  fixed: false
+  agent: false
+  joint_values: []
+  joint_groups: {}
+  metadata: {type: cup, orientation: upside_down}
+- name: cup_pick_start_marker
+  urdf: panda_umi_description/urdf/objects/visual_blue_cross.urdf
+  pos: [0.35, 0.2, 0.0001]
+  rot: [0.0, 0.0, 0.383, 0.924]
+  fixed: true
+  agent: false
+  joint_values: []
+  joint_groups: {}
+- name: cup_place_target_marker
+  urdf: panda_umi_description/urdf/objects/visual_blue_cross.urdf
+  pos: [0.35, -0.2, 0.0001]
+  rot: [0.0, 0.0, 0.383, 0.924]
+  fixed: true
+  agent: false
+  joint_values: []
+  joint_groups: {}

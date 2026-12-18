@@ -1,0 +1,14 @@
+# Moves an existing collision obstacle.
+
+# Name of the obstacle, as given to AddCollisionConstraint
+string name
+
+# New position [x, y, z] in metres, in the base_frame of the IK node
+float64[3] position
+
+# New orientation [qx, qy, qz, qw]; all zeros keeps the current orientation
+float64[4] orientation
+
+---
+bool success
+string message

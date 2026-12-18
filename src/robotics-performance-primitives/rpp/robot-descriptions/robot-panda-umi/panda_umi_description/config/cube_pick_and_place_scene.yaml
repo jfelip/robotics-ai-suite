@@ -1,0 +1,58 @@
+include:
+  - panda_umi_robot_scene.yaml
+  - panda_umi_pole_cameras_scene.yaml
+bodies:
+- name: red_cube
+  urdf: panda_umi_description/urdf/red_cube.urdf
+  pos: [0.35, 0.20, 0.15]
+  rot: [0.0, 0.0, 0.0, 1.0]
+  fixed: false
+  agent: false
+  joint_values: []
+  joint_groups: {}
+  metadata: {type: cube, color: red, side_m: 0.06}
+- name: teal_bowl
+  urdf: panda_umi_description/urdf/objects/teal_bowl.urdf
+  pos: [0.35, -0.20, 0.05]
+  rot: [0.0, 0.0, 0.0, 1.0]
+  fixed: false
+  agent: false
+  joint_values: []
+  joint_groups: {}
+  metadata: {type: bowl, color: teal}
+# - name: t_shape_large_blue_checkered_0
+#   urdf: panda_umi_description/urdf/objects/t_shape_large_blue_checkered.urdf
+#   pos: [0.45, 0.0, 0.082]
+#   rot: [0.707, 0.0, 0.0, 0.707]
+#   fixed: false
+#   agent: false
+#   joint_values: []
+#   joint_groups: {}
+#   metadata: {shape: t_shape, size: large, colour: blue, pattern: checkered}
+# - name: t_shape_large_blue_checkered_1
+#   urdf: panda_umi_description/urdf/objects/t_shape_large_blue_checkered.urdf
+#   pos: [0.45, 0.0, 0.172]
+#   rot: [0.707, 0.0, 0.0, 0.707]
+#   fixed: false
+#   agent: false
+#   joint_values: []
+#   joint_groups: {}
+#   metadata: {shape: t_shape, size: large, colour: blue, pattern: checkered}
+# - name: t_shape_large_blue_checkered_2
+#   urdf: panda_umi_description/urdf/objects/t_shape_large_blue_checkered.urdf
+#   pos: [0.45, 0.0, 0.262]
+#   rot: [0.707, 0.0, 0.0, 0.707]
+#   fixed: false
+#   agent: false
+#   joint_values: []
+#   joint_groups: {}
+#   metadata: {shape: t_shape, size: large, colour: blue, pattern: checkered}
+# - name: t_shape_large_blue_checkered_3
+#   urdf: panda_umi_description/urdf/objects/t_shape_large_blue_checkered.urdf
+#   pos: [0.45, 0.0, 0.352]
+#   rot: [0.707, 0.0, 0.0, 0.707]
+#   fixed: false
+#   agent: false
+#   joint_values: []
+#   joint_groups: {}
+#   metadata: {shape: t_shape, size: large, colour: blue, pattern: checkered}

@@ -1,0 +1,12 @@
+<!-- Copyright (c) 2026 Intel Corporation -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
+<library path="physics_sim_hwplugin">
+  <class name="physics_sim/TopicBasedHardwareInterface"
+         type="physics_sim::TopicBasedHardwareInterface"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>
+      A hardware interface for ROS 2 that uses topics for communication.
+    </description>
+  </class>
+</library>

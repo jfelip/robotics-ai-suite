@@ -1,0 +1,60 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+std_msgs/Header header
+string stream_id
+string frame_id
+string model_name
+string precision
+string device
+uint32 imgsz
+uint32 source_width
+uint32 source_height
+string source_profile
+uint32 source_subsampling_factor
+uint64 profile_generation
+uint32 mask_erosion_pixels
+uint32 minimum_inference_interval_ms
+string scheduling_policy
+uint64 capture_cohort_id
+uint32 capture_cohort_size
+uint32 capture_cohort_index
+float32 capture_cohort_span_ms
+string inference_mode
+uint32 batch_size
+string batch_freshness_policy
+uint64 inference_run_id
+uint32 batch_fresh_slot_count
+uint32 batch_stale_slot_count
+float32 batch_capture_span_ms
+uint64 batch_inferences
+uint64 batch_partial_wait_cycles
+uint64 stale_slot_inferences
+bool downsampled
+string class_manifest_id
+string class_manifest_sha256
+string temporal_policy_identity
+
+float32 preprocess_ms
+float32 infer_ms
+float32 postprocess_ms
+float32 total_pipeline_ms
+float32 scheduler_wait_ms
+float32 source_age_ms
+float32 process_max_rss_mb
+float32 process_current_rss_mb
+float64 process_cpu_time_s
+uint32 process_id
+uint32 active_tracks
+bool temporal_reset
+uint64 received_frames
+uint64 published_frames
+uint64 failed_frames
+uint64 temporal_resets
+uint64 operating_point_switches
+uint64 overwritten_frames
+uint64 estimated_source_frames_skipped
+# NaN when no scene-change evidence is available
+float32 global_change_score
+
+semantic_vision_msgs/VisionInstance[] instances

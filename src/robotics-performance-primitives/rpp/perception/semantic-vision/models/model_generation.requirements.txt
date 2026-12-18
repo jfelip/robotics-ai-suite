@@ -1,0 +1,7 @@
+# Direct generation dependencies. Transitive packages are resolved by pip.
+# Runtime versions are checked again by yolo26_generation.py before use.
+nncf==3.3.0
+openvino==2026.1.0
+torch==2.13.0+cu130
+torchvision==0.28.0+cu130
+ultralytics==8.4.9

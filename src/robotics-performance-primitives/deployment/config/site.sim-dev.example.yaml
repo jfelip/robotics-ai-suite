@@ -1,0 +1,24 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+# Default development site. Needs no cameras, robot, GPU or GUI settings. scripts/rpp_setup.py copies
+# it to sites/sim-dev/site.yaml and renders the dev container from it:
+#   python3 -m deployment.render.devcontainer --site sites/sim-dev/site.yaml
+# user.uid must equal your host UID (`id -u`). Discovery is LOCALHOST by default, so the dev
+# container sees only itself. Set ros.discovery_range to SUBNET to discover other ROS 2 nodes
+# on your network; the renderer then prints a warning, because robot topics on a shared domain
+# can be reached from the container. dds_config mounts the repo's cyclonedds.xml, which allows
+# only the loopback interface. For SUBNET discovery, delete the dds_config line, because the file
+# would still block the network. Add gui only when you need it.
+schema_version: 1
+project: rpp-sim-dev
+ros:
+  domain_id: 141
+  middleware: rmw_cyclonedds_cpp
+  discovery_range: LOCALHOST
+  dds_config: ../../deployment/config/cyclonedds.xml
+user:
+  uid: 1000
+development:
+  image: rpp-dev:0.1.0
+  dotfiles: []
+  # docker_socket: true   # mounts the host Docker socket (host-root access for the container); see docs/development/devcontainer.md

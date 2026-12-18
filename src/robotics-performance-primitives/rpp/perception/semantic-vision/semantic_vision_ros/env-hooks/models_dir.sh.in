@@ -1,0 +1,21 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+if [ -z "${SEMANTIC_VISION_MODELS_DIR:-}" ]; then
+  _semantic_vision_workspace="$(dirname "$(dirname "${AMENT_CURRENT_PREFIX}")")"
+  # Workspace-linked models first, then the tree baked into the dev image.
+  for _semantic_vision_models in \
+    "${_semantic_vision_workspace}/models/yolo26" \
+    /opt/rpp/models/yolo26
+  do
+    if [ -r "${_semantic_vision_models}/yolo26n-seg-fp16/yolo26n-seg.xml" ] &&
+      [ -r "${_semantic_vision_models}/yolo26n-seg-fp16/yolo26n-seg.bin" ] &&
+      [ -r "${_semantic_vision_models}/yolo26n-seg-fp16/metadata.yaml" ]
+    then
+      export SEMANTIC_VISION_MODELS_DIR="${_semantic_vision_models}"
+      break
+    fi
+  done
+  unset _semantic_vision_models
+  unset _semantic_vision_workspace
+fi

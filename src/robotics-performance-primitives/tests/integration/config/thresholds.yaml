@@ -1,0 +1,121 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+#
+# Pass/fail limits of the live integration suite. SI units unless a key says otherwise.
+# Each test records the measured value next to its limit in the evidence JSON, so a limit
+# can be tuned from a run's report. See docs/testing/integration-tests.md.
+
+ready:
+  timeout_s: 900.0              # stack up to every check passing
+  camera_rate_min_hz: 10.0      # each pole and wrist colour stream (scene publish_rate 30)
+  real_time_factor_window_s: 10.0   # the simulator's real-time factor is averaged over this
+  real_time_factor_warn_below: 0.8  # warns that the simulation needs a stronger PC; never fails
+  vla_ready_timeout_s: 900.0    # model load on the stack host
+
+semantic:
+  expected_classes: {apple: 2, banana: 2, cup: 2}
+  # Reported, not required: the detector finds the low-poly teal bowl in one camera only, so
+  # it does not fuse into a track. The bowl is the VLA task's target, so its look stays.
+  reported_classes: {bowl: 1}
+  position_tolerance_m: 0.05    # horizontal: track surface median to the body origin
+  min_cameras_per_object: 2
+  stable_window_s: 10.0
+  max_position_std_m: 0.01
+  follow_offset_m: [0.0, -0.08, 0.0]   # move applied to the followed object
+  follow_timeout_s: 5.0
+
+esdf_rate:
+  window_s: 20.0
+  configured_hz: 15.0           # max_field_rate_hz of filtered_esdf_pipeline.yaml
+  min_fraction: 0.8             # of min(configured_hz, the slowest pole camera rate)
+  max_interval_p99_s: 0.2
+  peg_rate_min_fraction: 0.8    # PEG's esdf_freq_hz_mean against the measured rate
+
+peg:
+  # PEG's solve time per control tick, the mean and the p99 of each statistics window. Below
+  # pass_max is a pass, up to warn_max a warning (reported with reason, test still passes),
+  # above warn_max a failure.
+  solve_ms:
+    pass_max: 1.0
+    warn_max: 3.0
+  # PEG control loop output rate (output_freq_hz_mean). Above pass_min is a pass, down to
+  # warn_min a warning (reported with reason), below warn_min a failure.
+  output_hz:
+    pass_min: 950.0
+    warn_min: 600.0
+  contact_force_min_n: 0.1      # weaker contacts are numerical noise
+  min_distance_margin_m: 0.01   # min_collision_distance >= configured minimum - margin
+  joint_accel_limit: [5.0, 5.0, 5.0, 5.0, 7.5, 7.5, 7.5]   # velocity shaper max_acceleration
+  # The simulated joints overshoot the shaped acceleration: peaks of 1.28x and 1.54x
+  # the limit on joints 2 and 4 in plain reaches. A sudden movement is far beyond that.
+  joint_accel_margin: 0.6
+  joint_jerk_max: 4800.0        # velocity shaper max_jerk plus 20 %
+  derivative_smoothing: 5       # joint-state samples averaged before differentiating
+  # Over the teleop linear speed cap. PEG adds the motion of its constraints to the
+  # command, about 0.2-0.25 m/s at 0.15; twice the cap is a sudden movement.
+  ee_speed_margin: 1.0
+  held_window_s: 1.0
+  held_output_std_max: 0.02
+  held_sign_changes_max: 2
+  held_sign_deadband: 0.005
+  recovery_max_s: 0.6           # IK_RECOVERY_TIMEOUT_SEC plus margin
+  reach_position_tolerance_m: 0.01
+  reach_orientation_tolerance_rad: 0.0524   # 3 degrees
+
+teleop:
+  rate_hz: 100.0
+  linear_gain: 2.0
+  angular_gain: 2.0
+  max_linear_speed: 0.15
+  max_angular_speed: 0.5
+  # Waypoint times below are simulation seconds (the TF stamps), so a slow or fast host runs the same motion.
+  settle_s: 3.0                 # added to twice the nominal travel time of a reach waypoint
+  blocked_hold_s: 6.0
+  engage_dwell_s: 1.5           # hold at an engage waypoint; PEG diagnostics are 1 Hz
+
+reset:
+  settle_s: 0.5                 # between the joint sets of a home reset
+  settle_timeout_s: 5.0          # the sets stop once the joints hold within tolerance, or here
+  settle_before_check_s: 2.0     # after a cleanup, PEG keeps moving the null space for a moment
+  drift_tolerance_rad: 0.15      # a joint offset past this after settling is reset again
+
+esdf_tower:
+  settle_s: 3.0
+  detect_timeout_s: 3.0
+  detect_min_voxels: 5          # occupied voxels inside the tower box
+  block_drift_max_m: 0.005
+  surface_distance_margin_m: 0.02   # blocked waypoints keep ESDF_MIN_DISTANCE minus this
+  clear_timeout_s: 30.0          # depth rays through the emptied space carve it free
+
+calibration:
+  initial_position_tolerance_m: 0.01
+  initial_rotation_tolerance_rad: 0.0087    # 0.5 degrees
+  # Re-calibration position tolerance after a camera bump: <= pass_max passes cleanly,
+  # <= warn_max passes with an explicit warning, above warn_max fails.
+  moved_position_tolerance_m:
+    pass_max: 0.01
+    warn_max: 0.02
+  moved_rotation_tolerance_rad: 0.0087
+  reaccept_timeout_s: 60.0
+  unmoved_change_max_m: 0.002
+  downstream_position_tolerance_m: 0.05
+
+gripper:
+  width_tolerance_m: 0.005
+  still_speed_max_rad_s: 0.001
+  settle_max_s: 3.0
+  state_timeout_s: 10.0
+
+manipulation:
+  pick_timeout_s: 90.0
+  place_timeout_s: 90.0
+  rest_s: 2.0
+  rest_speed_max: 0.01
+
+vla:
+  attempts: 3
+  attempt_timeout_s: 120.0
+  rest_s: 2.0
+  rest_speed_max: 0.01
+  bowl_inner_radius_m: 0.06
+  bowl_height_max_m: 0.08       # cube centre above the bowl origin

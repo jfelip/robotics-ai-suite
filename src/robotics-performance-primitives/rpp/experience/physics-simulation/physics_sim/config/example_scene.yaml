@@ -1,0 +1,63 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+bodies:
+  - name: "test_robot"
+    urdf: "physics_sim/urdf/test_robot.urdf"
+    pos: [ -0.1, 0.0, 0.0 ]
+    rot: [ 0., 0., 0., 1. ]
+    fixed: true
+    agent: true
+    joint_values: [ 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ]
+    joint_groups: { arm: [ 0, 1, 2, 3, 4, 5, 6 ] }
+
+  - name: "floor"
+    urdf: "physics_sim/meshes/floor/floor.urdf"
+    pos: [ 0.0, 0.0, 0.0 ]
+    rot: [ 0., 0., 0., 1. ]
+    fixed: true
+    agent: false
+    joint_values: [ ]
+    joint_groups: { }
+
+  - name: "table"
+    urdf: "physics_sim/meshes/table/table.urdf"
+    pos: [ 0.6, 0.0, 0.0 ]
+    rot: [ 0., 0., 0., 1. ]
+    fixed: true
+    agent: false
+    joint_values: [ ]
+    joint_groups: { }
+
+  - name: "plastic_box"
+    urdf: "physics_sim/meshes/plastic_box/plastic_box.urdf"
+    pos: [ 0.6, 0.0, 1.1 ]
+    rot: [ 0., 0., 0., 1. ]
+    fixed: false
+    agent: false
+    joint_values: [ ]
+    joint_groups: { }
+
+  - name: "apple"
+    urdf: "physics_sim/meshes/food/apple/apple.urdf"
+    pos: [ 0.6, 0.0, 1.4 ]
+    rot: [ 0., 0., 0., 1. ]
+    fixed: false
+    agent: false
+    joint_values: [ ]
+    joint_groups: { }
+
+  - name: "banana"
+    urdf: "physics_sim/meshes/food/banana/banana.urdf"
+    pos: [ 0.6, 0.1, 1.4 ]
+    rot: [ 0., 0., 0., 1. ]
+    fixed: false
+    agent: false
+    joint_values: [ ]
+    joint_groups: { }
+
+camera:
+  pos: [ 0.5, 0.0, 0.6 ]
+  dist: 1.2
+  pitch: -50.0
+  yaw: 25.0

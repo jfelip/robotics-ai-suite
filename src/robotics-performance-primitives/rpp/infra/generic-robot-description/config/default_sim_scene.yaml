@@ -1,0 +1,31 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+# Template scene. Replace ROBOT_PKG with the robot description package and
+# [ROBOT_TF_PREFIX] with the robot TF prefix, for example robot_00_. The loader
+# substitutes only ${name} variables, so these placeholders must be edited.
+
+bodies:
+  - name: "[ROBOT_TF_PREFIX]"
+    urdf: "ROBOT_PKG_description/urdf/[ROBOT_TF_PREFIX]_sim.urdf"
+    pos: [ 0.0,0.0,0.0 ]
+    rot: [ 0.0,0.0,0.0,1.0 ]
+    fixed: true
+    agent: true
+    joint_values: [ -1.57, -1.57, -1.57, -1.57, 1.57, 0.0, 0.0,0.0,0.0,0.0,0.0,0.0 ]
+    joint_groups: { arm: [ 0,1,2,3,4,5 ], gripper: [ 6,7,8,9,10,11] }
+
+  - name: "floor"
+    urdf: "physics_sim/meshes/floor/floor.urdf"
+    pos: [ 0.0, 0.0, -0.57 ]
+    rot: [ 0.,0.,0.,1. ]
+    fixed: true
+    agent: false
+    joint_values: [ ]
+    joint_groups: { }
+
+camera:
+  pos: [ 0.5, 0.0, 0.6 ]
+  dist: 1.2
+  pitch: -50.0
+  yaw: 25.0

@@ -1,0 +1,9 @@
+# Copyright (c) 2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+schema_version: 1
+profile_id: panda_umi
+min_width_m: 0.0
+max_width_m: 0.08
+default_max_effort_n: 5.0
+base_mesh: package://panda_umi_description/meshes/panda_gripper_base.obj
+finger_mesh: package://panda_umi_description/meshes/umi_gripper_finger.obj

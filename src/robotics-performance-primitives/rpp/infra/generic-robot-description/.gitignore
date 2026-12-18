@@ -1,0 +1,29 @@
+# ROS and colcon build output
+build/
+install/
+log/
+
+# Python caches and bytecode
+__pycache__/
+*.py[cod]
+
+# Local environment files; keep templates such as .env.example
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Temporary and backup files
+*.tmp
+*.bak
+*.log
+tmp/
+.tmp/
