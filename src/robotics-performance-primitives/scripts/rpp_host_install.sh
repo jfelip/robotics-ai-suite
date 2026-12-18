@@ -133,19 +133,9 @@ else
 fi
 mkdir -p rpp/third_party
 python3 -m deployment.render.repo_manifests | vcs import rpp
-# Ignore bundled franka-ros2 packages that either shadow ROS Jazzy binaries (realtime_tools)
-# or require unused Gazebo Harmonic dependencies (franka_gazebo), matching rpp_setup.py.
-for ignored_pkg in realtime_tools franka_gazebo; do
-    ignored_dir="rpp/third_party/franka-ros2/${ignored_pkg}"
-    if [[ -d "${ignored_dir}" ]]; then
-        touch "${ignored_dir}/COLCON_IGNORE"
-        exclude_file="$(git -C rpp/third_party/franka-ros2 rev-parse --absolute-git-dir)/info/exclude"
-        mkdir -p "$(dirname "${exclude_file}")"
-        grep -qxF "/${ignored_pkg}/COLCON_IGNORE" "${exclude_file}" 2>/dev/null \
-            || echo "/${ignored_pkg}/COLCON_IGNORE" >> "${exclude_file}"
-        echo "[RPP] Ignoring bundled franka-ros2/${ignored_pkg}."
-    fi
-done
+# Ignore unused sub-packages in multi-package third-party checkouts (such as franka-ros2's
+# bundled realtime_tools, Gazebo, Robotiq, ZED, and mobile packages) based on runtime.sources.yaml.
+python3 -m deployment.render.repo_manifests --ignore-unused
 
 if [[ ! -x "${venv_path}/bin/python" ]]; then
     echo "[RPP] Creating ROS-compatible Python venv at ${venv_path}"
@@ -232,7 +222,7 @@ fi
 echo "[RPP] Resolving ROS system dependencies."
 rosdep install --from-paths "${repo_root}" --ignore-src -y \
     --rosdistro jazzy -r \
-    --skip-keys "fastcdr rti-connext-dds-6.0.1 urdfdom_headers libfranka libgl-dev"
+    --skip-keys "fastcdr rti-connext-dds-6.0.1 urdfdom_headers libfranka libgl-dev libqhull-dev mock_components numpy ros_gz_bridge"
 
 colcon_skip_packages=()
 colcon_cmake_args=(-DCMAKE_BUILD_TYPE=Release)

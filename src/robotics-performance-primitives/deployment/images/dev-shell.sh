@@ -10,12 +10,18 @@ if [ -f "$HOME/rpp-ws/install/setup.bash" ]; then
 fi
 export RPP_WORKSPACE="${RPP_WORKSPACE:-$HOME/rpp-ws/src}"
 
-# rosdep keys this image does not provide: libfranka is in /opt/franka, ament_python is a build type, and
-# python3-pybullet is not on noble (pybullet is installed with pip).
-RPP_ROSDEP_SKIP_KEYS="libfranka ament_python python3-pybullet fastcdr rti-connext-dds-6.0.1 urdfdom_headers libgl-dev"
+# rosdep keys this image already satisfies or intentionally skips:
+# - libfranka is in /opt/franka; librealsense2 and libqhull-dev are pre-installed via apt.
+# - ament_python is a build type, python3-pybullet is installed via pip, numpy is python3-numpy,
+#   and mock_components is provided by ros-jazzy-ros2-control.
+# - ros_gz_bridge is only used by the optional Gazebo simulation backend (RPP uses MuJoCo/PyBullet).
+RPP_ROSDEP_SKIP_KEYS="libfranka librealsense2 libqhull-dev ament_python python3-pybullet numpy mock_components ros_gz_bridge fastcdr rti-connext-dds-6.0.1 urdfdom_headers libgl-dev"
 
 # Resolve the ROS dependencies of the workspace. Run once, and again after a package.xml changes.
 rpp-deps() {
+    # Ensure unused sub-packages in multi-package third-party checkouts (e.g. franka-ros2's
+    # Gazebo/Robotiq/ZED/mobile packages) are ignored before rosdep scans the workspace.
+    (cd "$RPP_WORKSPACE" && python3 -m deployment.render.repo_manifests --ignore-unused >/dev/null 2>&1 || true)
     rosdep install --from-paths "$RPP_WORKSPACE" --ignore-src -r -y --rosdistro jazzy --skip-keys "$RPP_ROSDEP_SKIP_KEYS" "$@"
 }
 

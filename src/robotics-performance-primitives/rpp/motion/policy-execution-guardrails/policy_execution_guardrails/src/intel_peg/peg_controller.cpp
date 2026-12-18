@@ -1229,10 +1229,18 @@ PegSolveResult PegController::SolveWithNominalVelocity(
   result.cbf_status = cbf_result.status;
   result.primary_converged = primary_converged;
   result.cbf_converged = cbf_result.converged;
-  result.clearance_violation =
-      rows.distances.size() > 0 &&
-      rows.distances.minCoeff() <
-          std::max(env_min_distance, self_min_distance);
+  const Eigen::Index fcl_count =
+      std::max<Eigen::Index>(0, rows.distances.size() - rows.esdf_count);
+  if (fcl_count > 0 && rows.d_min.size() == rows.distances.size()) {
+    result.min_clearance_margin =
+        (rows.distances.head(fcl_count) - rows.d_min.head(fcl_count)).minCoeff();
+    result.clearance_violation = result.min_clearance_margin < 0.0;
+  } else if (fcl_count > 0) {
+    const double fallback_min = std::max(env_min_distance, self_min_distance);
+    result.min_clearance_margin =
+        rows.distances.head(fcl_count).minCoeff() - fallback_min;
+    result.clearance_violation = result.min_clearance_margin < 0.0;
+  }
   result.escape_velocity_valid = cbf_result.escape_velocity_valid;
   FillCollisionDiagnostics(rows, rows_refreshed, &result);
   return result;

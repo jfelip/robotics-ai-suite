@@ -211,3 +211,54 @@ def test_export_source_and_seed_files_work_when_nested_in_parent_repo(tmp_path):
     sources["executor"] = spec
     contents, _ = seed_files(sources, rpp_root / "deployment")
     assert contents["nodes/action-executor.yaml"] == "executor: ok\n"
+
+
+def test_ignore_unused_third_party_packages_marks_only_undeclared_subpackages(tmp_path):
+    import subprocess
+    from deployment.render.repo_manifests import ignore_unused_third_party_packages
+
+    # Multi-package repo (like franka-ros2): only used_pkg is declared in files:.
+    multi = tmp_path / "rpp" / "third_party" / "multi"
+    for rel in ("used_pkg", "unused_pkg", "nested_unused/sub_pkg", "docs"):
+        (multi / rel).mkdir(parents=True)
+    (multi / "used_pkg" / "package.xml").write_text("<package/>")
+    (multi / "unused_pkg" / "package.xml").write_text("<package/>")
+    (multi / "nested_unused" / "sub_pkg" / "package.xml").write_text("<package/>")
+    subprocess.run(["git", "init", "-q", str(multi)], check=True)
+    subprocess.run(["git", "-C", str(multi), "config", "user.email", "t@example.invalid"], check=True)
+    subprocess.run(["git", "-C", str(multi), "config", "user.name", "t"], check=True)
+    subprocess.run(["git", "-C", str(multi), "add", "."], check=True)
+    subprocess.run(["git", "-C", str(multi), "commit", "-q", "-m", "init"], check=True)
+
+    # Single-package repo (like franka_description): root package.xml stays untouched.
+    single = tmp_path / "rpp" / "third_party" / "single"
+    (single / "sub").mkdir(parents=True)
+    (single / "package.xml").write_text("<package/>")
+
+    manifest_path = _write(tmp_path, {
+        "schema_version": 1, "root": ".",
+        "repositories": {
+            "multi": {"path": "rpp/third_party/multi",
+                      "url": "https://example.invalid/multi.git", "revision": "a" * 40},
+            "single": {"path": "rpp/third_party/single",
+                       "url": "https://example.invalid/single.git", "revision": "b" * 40},
+        },
+        "sources": {
+            "multi_src": {"repository": "multi", "files": ["used_pkg", "LICENSE"]},
+            "single_src": {"repository": "single", "files": ["package.xml", "CMakeLists.txt"]},
+        },
+        "families": {},
+    })
+
+    ignored = ignore_unused_third_party_packages(load_manifest(manifest_path))
+    assert ignored == [
+        Path("rpp/third_party/multi/nested_unused"),
+        Path("rpp/third_party/multi/unused_pkg"),
+    ]
+    assert not (multi / "used_pkg" / "COLCON_IGNORE").exists()
+    assert not (multi / "docs" / "COLCON_IGNORE").exists()
+    assert (multi / "unused_pkg" / "COLCON_IGNORE").is_file()
+    assert (multi / "nested_unused" / "COLCON_IGNORE").is_file()
+    assert not (single / "COLCON_IGNORE").exists()
+    # Checkout stays git-clean because COLCON_IGNORE markers are added to .git/info/exclude.
+    assert _git(multi, "status", "--porcelain") == ""

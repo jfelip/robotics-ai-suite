@@ -342,30 +342,20 @@ def _vcs_import(target_dir: Path, repos_file: Path, cwd: Path, skip_workspace: b
     )
 
 
-# Third-party checkouts ignored during colcon builds:
-# - realtime_tools: franka_ros2 bundles 3.10, which shadows Jazzy's >= 3.13.
-# - franka_gazebo: unused Gazebo Harmonic packages (RPP uses MuJoCo/PyBullet + SAPIEN).
-SHADOWING_VENDORED_PACKAGES = (
-    Path("third_party/franka-ros2/realtime_tools"),
-    Path("third_party/franka-ros2/franka_gazebo"),
-)
-
-
 def _ignore_shadowing_vendored_packages(config: Config) -> None:
-    for relative in SHADOWING_VENDORED_PACKAGES:
-        package_dir = config.rpp_dir / relative
-        if not package_dir.is_dir():
-            continue
-        (package_dir / "COLCON_IGNORE").touch()
-        repo = Path(_git_text(package_dir, ["rev-parse", "--show-toplevel"]))
-        exclude = repo / ".git" / "info" / "exclude"
-        entry = f"/{package_dir.relative_to(repo).as_posix()}/COLCON_IGNORE"
-        lines = exclude.read_text(encoding="utf-8").splitlines() if exclude.is_file() else []
-        if entry not in lines:
-            exclude.parent.mkdir(parents=True, exist_ok=True)
-            with exclude.open("a", encoding="utf-8") as stream:
-                stream.write(f"{entry}\n")
-        ok(f"Ignoring bundled {relative} in favour of the ROS distribution package.")
+    manifest_path = config.script_dir / "deployment" / "runtime.sources.yaml"
+    if not manifest_path.is_file():
+        return
+    sys.path.insert(0, str(config.script_dir))
+    from deployment.render.repo_manifests import ignore_unused_third_party_packages
+    from deployment.render.source_manifest import load_manifest
+
+    ignored = ignore_unused_third_party_packages(
+        load_manifest(manifest_path),
+        repo_root=config.script_dir,
+    )
+    for relative in ignored:
+        ok(f"Ignoring unused third-party subtree {relative}.")
 
 
 def _update_repositories(config: Config, summary: UpdateSummary) -> None:

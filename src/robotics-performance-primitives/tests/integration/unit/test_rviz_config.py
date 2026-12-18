@@ -89,3 +89,40 @@ def test_split_main_requires_peer_and_vla_model(monkeypatch, capsys) -> None:
     assert "--peer" in capsys.readouterr().err
     assert runner.main(["--target", "split", "--peer", "192.0.2.10", "--ssh-user", "tester"]) == 2
     assert "--vla-model" in capsys.readouterr().err
+
+
+def test_split_forwards_remote_workspace_to_host_demo(monkeypatch) -> None:
+    runner = _load_runner()
+    ssh_commands: list[str] = []
+    monkeypatch.setattr(runner, "run", lambda *a, **kw: None)
+    monkeypatch.setattr(runner, "wait_remote_ready", lambda *a, **kw: None)
+    monkeypatch.setattr(
+        runner, "remote_host_demo_script",
+        lambda args: "src/robotics-performance-primitives/scripts/rpp_host_demo.py",
+    )
+    monkeypatch.setattr(runner, "ssh", lambda args, cmd, **kw: ssh_commands.append(cmd))
+
+    args = runner.parse_args([
+        "--target", "split",
+        "--peer", "192.0.2.10",
+        "--ssh-user", "tester",
+        "--remote-workspace", "~/custom-ws",
+        "--vla-model", "/models/pi05",
+    ])
+    runner.bring_up_split(args)
+    assert len(ssh_commands) == 1
+    assert "--workspace" in ssh_commands[0]
+    assert "--site" in ssh_commands[0]
+    assert "~/custom-ws/site" in ssh_commands[0]
+
+    ssh_commands.clear()
+    monkeypatch.setattr(
+        runner, "run",
+        lambda *a, **kw: type("R", (), {"stdout": ""})(),
+    )
+    monkeypatch.setattr(
+        runner, "ssh",
+        lambda args, cmd, **kw: (ssh_commands.append(cmd), type("R", (), {"stdout": ""})())[1],
+    )
+    runner.tear_down(args)
+    assert any("down --workspace" in cmd and "~/custom-ws" in cmd for cmd in ssh_commands)

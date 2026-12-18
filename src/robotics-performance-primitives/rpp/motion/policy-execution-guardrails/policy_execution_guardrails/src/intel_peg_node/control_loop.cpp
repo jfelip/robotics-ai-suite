@@ -412,14 +412,10 @@ void IntelPegNode::HandleSafetyFault(const PegSolveResult &result,
     target = recovery_scale * last_valid_velocity_;
   }
   *velocity = LimitRecoveryCommand(target);
-  const double recovery_exit_distance =
-      std::max(params_.collision.env_min_distance,
-               params_.collision.self_min_distance) +
-      params_.recovery.exit_clearance;
-  // Exit once clearance is restored and the safety filter converged. A non-converged primary
-  // solve alone must not hold the escape open: that kept the arm in recovery for seconds.
+  // Exit once per-row clearance is restored and the safety filter converged. A non-converged
+  // primary solve alone must not hold the escape open: that kept the arm in recovery for seconds.
   if (result.cbf_converged &&
-      result.min_collision_distance >= recovery_exit_distance) {
+      result.min_clearance_margin >= params_.recovery.exit_clearance) {
     consecutive_safety_errors_ = 0;
     recovery_active_ = false;
     recovery_start_time_ = SteadyTimePoint{};

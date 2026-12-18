@@ -79,11 +79,12 @@ struct PegSolveResult {
   std::string status;
   std::string cbf_status;
   bool primary_converged{false};
-    bool cbf_converged{false};
-    bool clearance_violation{false};
+  bool cbf_converged{false};
+  bool clearance_violation{false};
   bool escape_velocity_valid{false};
   int active_constraints{0};
   double min_collision_distance{std::numeric_limits<double>::infinity()};
+  double min_clearance_margin{std::numeric_limits<double>::infinity()};
   double min_env_distance{std::numeric_limits<double>::infinity()};
   double min_self_distance{std::numeric_limits<double>::infinity()};
   double min_esdf_distance{std::numeric_limits<double>::infinity()};

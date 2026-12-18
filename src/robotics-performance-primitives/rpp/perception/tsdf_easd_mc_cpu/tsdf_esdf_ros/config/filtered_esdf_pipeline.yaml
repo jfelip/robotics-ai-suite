@@ -34,8 +34,7 @@ tsdf_esdf_field_stream:
     voxel_size_m: 0.02
     origin_x_m: -0.1
     origin_y_m: -0.8
-      #    origin_z_m: 0.008
-    origin_z_m: -0.025
+    origin_z_m: 0.008
     grid_frame_id: panda_umi_panda_base_link
     # wavefront preserves the historical 6-connected grid metric. Euclidean
     # is the geometric-distance mode used by collision-avoidance consumers.
@@ -76,8 +75,7 @@ robot_geometry_mask:
       size_z: 32
       origin_x: -0.1
       origin_y: -0.8
-        #origin_z: 0.008
-      origin_z: -0.025
+      origin_z: 0.008
       voxel_size: 0.02
     mask:
       padding: 0.0

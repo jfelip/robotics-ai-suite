@@ -286,7 +286,9 @@ def bring_up_split(args):
          f"depth_compression={args.resolved_depth_compression}{engine_note})")
     run(sim)
     demo_script = remote_host_demo_script(args)
+    remote_site = f"{args.remote_workspace.rstrip('/')}/site"
     demo = ["python3", demo_script, "up", "--sim-host", "--vla-engage",
+            "--workspace", args.remote_workspace, "--site", remote_site,
             "--vla-model", args.vla_model, "--vla-task", args.vla_task,
             "--scene", scene_name(args), "--transport", args.transport,
             "--depth-compression", args.resolved_depth_compression]
@@ -314,7 +316,8 @@ def tear_down(args):
     if args.target == "split":
         demo_script = remote_host_demo_script(args)
         ssh(args, f"cd {args.remote_workspace} && timeout 240 python3 {shlex.quote(demo_script)}"
-                  f" down; tmux kill-session -t {REMOTE_SESSION} 2>/dev/null; true",
+                  f" down --workspace {shlex.quote(args.remote_workspace)};"
+                  f" tmux kill-session -t {REMOTE_SESSION} 2>/dev/null; true",
             check=False, timeout=300)
         run([str(ROOT / "scripts" / "rpp_sim_host.sh"), "--stop", "--site", str(args.site)],
             check=False, capture=True)

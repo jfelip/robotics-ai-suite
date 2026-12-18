@@ -15,3 +15,10 @@ def test_dev_image_builds_no_xr_runtime():
 def test_dev_build_never_hides_errors():
     text = (ROOT / "deployment/images/dev-shell.sh").read_text(encoding="utf-8")
     assert "continue-on-error" not in text
+
+
+def test_dev_deps_ignores_unused_third_party_and_skips_gazebo_bridge():
+    text = (ROOT / "deployment/images/dev-shell.sh").read_text(encoding="utf-8")
+    assert "deployment.render.repo_manifests --ignore-unused" in text
+    assert "ros_gz_bridge" in text
+    assert "librealsense2" in text
