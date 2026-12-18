@@ -36,8 +36,7 @@ targets:
 ```bash
 cmake -S tsdf_esdf_cpu -B build \
   -DCMAKE_BUILD_TYPE=Release \
-  -DBUILD_TESTING=ON \
-  -DTSDF_ESDF_BUILD_EXAMPLES=ON
+  -DBUILD_TESTING=ON
 cmake --build build -j
 ctest --test-dir build --output-on-failure
 cmake --install build --prefix /opt/tsdf_esdf
@@ -48,7 +47,6 @@ cmake --install build --prefix /opt/tsdf_esdf
 | Option                                | Default | Purpose                                                   |
 | ------------------------------------- | ------- | --------------------------------------------------------- |
 | `BUILD_TESTING`                       | `ON`    | Build and register the CTest unit test suite              |
-| `TSDF_ESDF_BUILD_EXAMPLES`            | `OFF`   | Build standalone `hello_world` and `esdf_consumer` demos  |
 | `TSDF_ESDF_ENABLE_NATIVE_OPTIMIZATION`| `OFF`   | Enable `-O3 -march=native -mtune=native`                  |
 | `TSDF_ESDF_ENABLE_AVX2`               | `OFF`   | Compile the optional AVX2 TSDF kernel on x86-64           |
 | `TSDF_ESDF_FORCE_SSE2_PROFILE`        | `OFF`   | Restrict x86-64 TSDF target to portable SSE2              |

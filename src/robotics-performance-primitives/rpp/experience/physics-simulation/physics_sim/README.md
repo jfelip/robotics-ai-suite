@@ -36,11 +36,7 @@ the engine selected at runtime:
 | Provider package | Engine | Where it lives |
 |---|---|---|
 | `physics_sim_pybullet` | PyBullet | This repository (`physics_sim_pybullet/`) |
-| `physics_sim_mujoco` | MuJoCo | External repository |
-| `physics_sim_gazebo` + `physics_sim_gazebo_py` | Gazebo Harmonic | External repository |
-| `physics_sim_superdex` | SuperDex | External repository |
-| `physics_sim_genesis` | Genesis | External repository |
-| `physics_sim_maniskill` | ManiSkill/SAPIEN | External repository |
+| `physics_sim_mujoco` | MuJoCo | This repository (`physics_sim_mujoco/`) |
 
 Providers register through the `physics_sim.providers` entry-point group. The
 core node discovers them without importing every simulator. A provider may be
@@ -414,94 +410,7 @@ PyBullet is the default backend and the only provider shipped here. Its universa
 checks URDF loading, camera rendering, force/torque sensing and joint control. External providers
 own their engine-specific tests; this repository no longer carries MuJoCo-only test scripts.
 
-
-### 6. Gazebo Harmonic backend
-
-> External provider: the Gazebo backend is in the `physics_sim_gazebo` and `physics_sim_gazebo_py` packages, which
-> are not in this repository. `ros_physics_engine.launch.py` refuses `physics_engine:=gazebo` and points to the
-> provider's own launch file. This section describes that provider for reference.
-
-The `gazebo` backend targets ROS 2 Jazzy and Gazebo Harmonic. It keeps the existing
-`PhysicsSimulation.py`, `BodySpawner`, AddBody services, topic-based ros2_control interface, and
-SimulationState output. Gazebo is the authoritative world for rigid-body dynamics, articulated robots,
-contacts, and native sensors.
-
-#### 6.1. Dependencies
-
-Install the Jazzy integration packages in addition to Gazebo Harmonic:
-
-```shell
-sudo apt install ros-jazzy-ros-gz ros-jazzy-simulation-interfaces
-```
-
-Missing Gazebo dependencies are fatal when `physics_engine:=gazebo`; the node does not silently select
-another backend.
-
-#### 6.2. Launch
-
-The normal stack launch path is unchanged. Set the simulation engine in the robot configuration:
-
-```yaml
-SIMULATION:
-  engine: "gazebo"
-```
-
-The generic simulation launch then starts one Gazebo server, the ROS physics wrapper, BodySpawner, the
-Gazebo clock bridge, and native sensor bridges. The committed `gazebo_example_scene.yaml` provides an
-articulated robot with RGB-D, LiDAR, and force-torque sensors.
-
-Gazebo remains paused internally and advances through the bridged native `ControlWorld` service. The
-standard Jazzy `StepSimulation` implementation waits for the next periodic scene-state update before each
-request and measured approximately 33.7 ms even for an empty world, so it is retained for external
-compatibility but not used by the high-rate backend loop. One outer physics step requests exactly
-`n_substeps` Gazebo iterations. Gazebo owns simulation time and is the sole publisher of `/clock`.
-
-Gazebo internal real-time pacing is disabled because the ROS wrapper paces the lockstep loop. On the
-reference development container, the complete example scene with contacts, RGB-D, GPU LiDAR, and F/T
-measured 1.34 ms mean, 1.72 ms p99 request-to-snapshot latency over 500 steps. NVIDIA EGL and Ogre2 were
-active during this measurement.
-
-#### 6.3. Physics and control
-
-A world-level Gazebo System plugin provides:
-
-- Ordered joint position, velocity, and effort commands.
-- Per-joint motor gains and effort/velocity limits from the existing `motor_params` YAML block.
-- Direct joint reset and saved-state restore.
-- Link poses, velocities, body mass, and coherent iteration-tagged state snapshots.
-- World-frame base wrenches for the existing holonomic base controller.
-- Contact position, normal, force, torque, body, and link information.
-
-Fixed articulated robots use a fixed world joint so their base remains stationary while their arm joints
-remain dynamic. Fixed scene objects without actuated joints use native SDF static semantics. Runtime body
-addition and removal are supported.
-
-#### 6.4. Native sensor separation
-
-Sensor simulation remains a separate adapter layer but uses the same Gazebo world. Scene sensors are
-injected into the generated SDF and bridged from Gazebo Transport to standard ROS messages.
-
-Supported sensor types:
-
-| Scene type | Gazebo sensor | ROS output |
-| ---------- | ------------- | ---------- |
-| `camera` | RGB-D camera | `Image` and `CameraInfo` for color and depth |
-| `lidar` | GPU LiDAR | `LaserScan` |
-| `6d_force_torque` | Joint force-torque | `WrenchStamped` |
-
-For Gazebo, the generic stack does not auto-start the pyrender/Warp render engine. Existing
-physics_sim_view discovery and visualization consume the bridged ROS topics directly.
-
-#### 6.5. Current limitations
-
-- Only ROS 2 Jazzy and Gazebo Harmonic are supported.
-- The public AddBody interface remains URDF-only; URDF is converted to SDF at spawn time.
-- RGB-D, LaserScan, and six-axis force-torque are implemented. Segmentation, PointCloud2 LiDAR, IMU,
-  GPS, radar, and audio are not yet included.
-- Saved state restores model and joint pose/velocity, not solver warm-start or contact-manifold state.
-- Legacy debug-camera placement and runtime body recoloring are not implemented.
-
-### 7. Tests
+### 6. Tests
 
 The commands that run the tests for this package are in the [repository README](../README.md#test).
 Use `PHYSICS_SIM_PROVIDER=pybullet` to exercise the shipped provider in the contract tests.

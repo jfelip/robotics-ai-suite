@@ -21,7 +21,7 @@ Verified against ROS 2 Jazzy on Ubuntu 24.04 (noble), in the `rpp-sim-dev` devco
 | --- | --- | --- | --- | --- | --- |
 | action_msgs | ROS 2 package | 2.0.4 | Apache License 2.0 | panda_umi_description | installed ROS 2 Jazzy metadata |
 | admittance_controller | ROS 2 package | 4.42.1 | Apache License 2.0 | panda_umi_description | installed ROS 2 Jazzy metadata |
-| ament_cmake | ROS 2 package | 2.5.6 | Apache License 2.0 | franka_continuous_gripper, franka_continuous_gripper (CMake), franka_continuous_gripper_msgs, franka_continuous_gripper_msgs (CMake), panda_umi_description, panda_umi_description (CMake), panda_umi_moveit_config, panda_umi_moveit_config (CMake) | installed ROS 2 Jazzy metadata |
+| ament_cmake | ROS 2 package | 2.5.6 | Apache License 2.0 | franka_continuous_gripper, franka_continuous_gripper (CMake), franka_continuous_gripper_msgs, franka_continuous_gripper_msgs (CMake), panda_umi_description, panda_umi_description (CMake) | installed ROS 2 Jazzy metadata |
 | ament_index_python | ROS 2 package | 1.8.4 | Apache License 2.0 | panda_umi_description | installed ROS 2 Jazzy metadata |
 | builtin_interfaces | ROS 2 package | 2.0.4 | Apache License 2.0 | franka_continuous_gripper_msgs, franka_continuous_gripper_msgs (CMake) | installed ROS 2 Jazzy metadata |
 | controller_manager | ROS 2 package | 4.48.1 | Apache License 2.0 | panda_umi_description | installed ROS 2 Jazzy metadata |
@@ -45,11 +45,6 @@ Verified against ROS 2 Jazzy on Ubuntu 24.04 (noble), in the `rpp-sim-dev` devco
 | libfranka | upstream project | 0.20.4 installed (minimum `find_package(Franka 0.19.0)`) | Apache-2.0 | franka_continuous_gripper (CMake) | frankarobotics/libfranka LICENSE (verified upstream); version from the devcontainer install; upstream main is 0.21.3 |
 | lifecycle_msgs | ROS 2 package | 2.0.4 | Apache License 2.0 | panda_umi_description | installed ROS 2 Jazzy metadata |
 | mock_components | ros2_control project | not installed in verification container | Apache-2.0 | panda_umi_description (`mock_components/GenericSystem` plugin, fake hardware) | ros2_control project licence (verified upstream); package manifest not retrieved, verify on install |
-| moveit_configs_utils | ROS 2 package | 2.12.4 | BSD-3-Clause | panda_umi_moveit_config | installed ROS 2 Jazzy metadata |
-| moveit_kinematics | ROS 2 package | 2.12.4 | BSD-3-Clause | panda_umi_moveit_config | installed ROS 2 Jazzy metadata |
-| moveit_planners | ROS 2 package | 2.12.4 | BSD-3-Clause | panda_umi_moveit_config | installed ROS 2 Jazzy metadata |
-| moveit_ros_move_group | ROS 2 package | 2.12.4 | BSD-3-Clause | panda_umi_moveit_config | installed ROS 2 Jazzy metadata |
-| moveit_simple_controller_manager | ROS 2 package | 2.12.4 | BSD-3-Clause | panda_umi_moveit_config | installed ROS 2 Jazzy metadata |
 | numpy (python3-numpy) | system Python package | 1.26.4 | BSD-3-Clause | panda_umi_description | Debian copyright file in the verification container |
 | OpenCV Python (python3-opencv) | system Python package | 4.6.0 | Apache-2.0 AND BSD-3-Clause | panda_umi_description | Debian copyright file in the verification container |
 | physics_sim | RPP package (workspace) | 0.0.0 | Apache-2.0 | panda_umi_description | defined at `rpp/experience/physics-simulation/physics_sim` |
@@ -66,9 +61,9 @@ Verified against ROS 2 Jazzy on Ubuntu 24.04 (noble), in the `rpp-sim-dev` devco
 | sensor_msgs | ROS 2 package | 5.3.8 | Apache License 2.0 | franka_continuous_gripper, franka_continuous_gripper (CMake), panda_umi_description | installed ROS 2 Jazzy metadata |
 | std_msgs | ROS 2 package | 5.3.8 | Apache License 2.0 | franka_continuous_gripper, franka_continuous_gripper (CMake), panda_umi_description | installed ROS 2 Jazzy metadata |
 | std_srvs | ROS 2 package | 5.3.8 | Apache License 2.0 | franka_continuous_gripper, franka_continuous_gripper (CMake), panda_umi_description | installed ROS 2 Jazzy metadata |
-| tf2_ros | ROS 2 package | 0.36.23 | BSD | panda_umi_description, panda_umi_moveit_config | installed ROS 2 Jazzy metadata |
+| tf2_ros | ROS 2 package | 0.36.23 | BSD | panda_umi_description | installed ROS 2 Jazzy metadata |
 | topic_tools | ROS 2 package | 1.3.4 | Apache License 2.0 | panda_umi_description | installed ROS 2 Jazzy metadata |
-| xacro | ROS 2 package | 2.1.1 | BSD | panda_umi_description, panda_umi_description (CMake), panda_umi_moveit_config | installed ROS 2 Jazzy metadata |
+| xacro | ROS 2 package | 2.1.1 | BSD | panda_umi_description, panda_umi_description (CMake) | installed ROS 2 Jazzy metadata |
 
 `(CMake)` marks a `find_package` in `CMakeLists.txt`; other entries come from `package.xml`.
 
@@ -79,7 +74,7 @@ Verified against ROS 2 Jazzy on Ubuntu 24.04 (noble), in the `rpp-sim-dev` devco
 | Apache License 2.0 | 25 |
 | Apache-2.0 | 7 |
 | BSD | 6 |
-| BSD-3-Clause | 6 |
+| BSD-3-Clause | 1 |
 | Apache 2.0 | 4 |
 | Apache License 2.0 and BSD (both declared) | 1 |
 | Apache-2.0 AND BSD-3-Clause | 1 |

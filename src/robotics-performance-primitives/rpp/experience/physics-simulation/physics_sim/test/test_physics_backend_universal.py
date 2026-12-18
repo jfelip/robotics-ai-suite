@@ -16,7 +16,7 @@ Tests fundamental physics simulation capabilities:
 Usage:
     python test_physics_backend_universal.py [backend] [options]
     
-    Backends: maniskill, pybullet, genesis, mujoco, gazebo
+    Backends: pybullet, mujoco
     Options: --no-gui, --no-realtime, --timestep
 
 Examples:
@@ -43,27 +43,13 @@ from physics_test_config import PhysicsTestConfig
 
 def create_physics_backend(backend_name: str, timestep: float = 0.01, use_gui: bool = True, n_substeps: int = 1):
     """Create physics simulation backend by name."""
-    if backend_name.lower() == 'maniskill':
-        from physics_sim_py.PhysicsSimulationManiskill import PhysicsSimulationManiSkill
-        return PhysicsSimulationManiSkill(timestep=timestep, use_gui=use_gui, n_substeps=n_substeps)
-    elif backend_name.lower() == 'pybullet':
+    if backend_name.lower() in ('pybullet', 'mujoco'):
         from physics_sim_py.provider_loader import load_provider_type
-        provider_type = load_provider_type('pybullet')
+        provider_type = load_provider_type(backend_name.lower())
         return provider_type(timestep=timestep, use_gui=use_gui, n_substeps=n_substeps)
-    elif backend_name.lower() == 'genesis':
-        from physics_sim_py.PhysicsSimulationGenesis import PhysicsSimulationGenesis
-        return PhysicsSimulationGenesis(timestep=timestep, use_gui=use_gui, n_substeps=n_substeps)
-    elif backend_name.lower() == 'mujoco':
-        from physics_sim_py.provider_loader import load_provider_type
-        provider_type = load_provider_type('mujoco')
-        return provider_type(timestep=timestep, use_gui=use_gui, n_substeps=n_substeps)
-    elif backend_name.lower() == 'gazebo':
-        from physics_sim_py.PhysicsSimulationGazebo import PhysicsSimulationGazebo
-        return PhysicsSimulationGazebo(timestep=timestep, use_gui=use_gui, n_substeps=n_substeps)
     else:
         raise ValueError(
-            f"Unknown backend: {backend_name}. Available: "
-            "maniskill, pybullet, genesis, mujoco, gazebo"
+            f"Unknown backend: {backend_name}. Available: pybullet, mujoco"
         )
 
 
@@ -970,8 +956,8 @@ class UniversalPhysicsTest:
 def main():
     """Main test function."""
     parser = argparse.ArgumentParser(description="Universal Physics Backend Test")
-    parser.add_argument("backend", nargs="?", default="pybullet", 
-                       choices=["maniskill", "pybullet", "genesis", "mujoco", "gazebo"],
+    parser.add_argument("backend", nargs="?", default="pybullet",
+                       choices=["pybullet", "mujoco"],
                        help="Physics backend to test")
     parser.add_argument("--config", type=str, 
                        help="Path to YAML configuration file")

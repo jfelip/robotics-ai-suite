@@ -20,7 +20,6 @@ include(CTest)
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 
-option(TSDF_ESDF_BUILD_EXAMPLES "Build standalone C++ examples" OFF)
 option(TSDF_ESDF_ENABLE_SANITIZERS "Enable AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
 option(TSDF_ESDF_ENABLE_NATIVE_OPTIMIZATION
   "Enable -march=native and -mtune=native for performance builds" OFF)
@@ -148,7 +147,7 @@ add_library(tsdf_esdf_snapshot
 target_link_libraries(tsdf_esdf_snapshot PUBLIC tsdf_esdf_surface)
 tsdf_esdf_enable_strict_warnings(tsdf_esdf_snapshot)
 
-if(BUILD_TESTING OR TSDF_ESDF_BUILD_EXAMPLES)
+if(BUILD_TESTING)
   add_library(tsdf_esdf_synthetic
     src/synthetic/ray.cpp
     src/synthetic/sphere.cpp
@@ -157,17 +156,6 @@ if(BUILD_TESTING OR TSDF_ESDF_BUILD_EXAMPLES)
     src/synthetic/depth_generator.cpp)
   target_link_libraries(tsdf_esdf_synthetic PUBLIC tsdf_esdf_core)
   tsdf_esdf_enable_strict_warnings(tsdf_esdf_synthetic)
-endif()
-
-if(TSDF_ESDF_BUILD_EXAMPLES)
-  add_executable(tsdf_esdf_hello_world examples/hello_world/main.cpp)
-  target_link_libraries(tsdf_esdf_hello_world PRIVATE
-    tsdf_esdf_surface tsdf_esdf_esdf tsdf_esdf_synthetic)
-  tsdf_esdf_enable_strict_warnings(tsdf_esdf_hello_world)
-
-  add_executable(tsdf_esdf_consumer_example examples/esdf_consumer/main.cpp)
-  target_link_libraries(tsdf_esdf_consumer_example PRIVATE tsdf_esdf_esdf)
-  tsdf_esdf_enable_strict_warnings(tsdf_esdf_consumer_example)
 endif()
 
 function(tsdf_esdf_add_unit_test test_name source_file)

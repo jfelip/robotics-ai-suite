@@ -47,7 +47,6 @@ Licenses come from each component's own `DEPENDENCIES.md`, from PyPI metadata, o
 | [rpp/robot-descriptions/robot-panda-umi/franka_continuous_gripper](rpp/robot-descriptions/robot-panda-umi/franka_continuous_gripper/) | franka_continuous_gripper | 0.1.0 | Apache-2.0 |
 | [rpp/robot-descriptions/robot-panda-umi/franka_continuous_gripper_msgs](rpp/robot-descriptions/robot-panda-umi/franka_continuous_gripper_msgs/) | franka_continuous_gripper_msgs | 0.1.0 | Apache-2.0 |
 | [rpp/robot-descriptions/robot-panda-umi/panda_umi_description](rpp/robot-descriptions/robot-panda-umi/panda_umi_description/) | panda_umi_description | 1.0.0 | Apache-2.0 |
-| [rpp/robot-descriptions/robot-panda-umi/panda_umi_moveit_config](rpp/robot-descriptions/robot-panda-umi/panda_umi_moveit_config/) | panda_umi_moveit_config | 1.0.0 | Apache-2.0 |
 | [rpp/third_party/franka-ros2/franka_hardware](rpp/third_party/franka-ros2/franka_hardware/) | franka_hardware | 3.5.2 | Apache-2.0 |
 | [rpp/third_party/franka-ros2/franka_msgs](rpp/third_party/franka-ros2/franka_msgs/) | franka_msgs | 3.5.2 | Apache-2.0 |
 | [rpp/third_party/franka-ros2/franka_robot_state_broadcaster](rpp/third_party/franka-ros2/franka_robot_state_broadcaster/) | franka_robot_state_broadcaster | 3.5.2 | Apache-2.0 |

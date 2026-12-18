@@ -1,6 +1,6 @@
 # Panda UMI robot description
 
-Robot description, launch files, MoveIt configuration and the Franka Hand adapter for the
+Robot description, launch files and the Franka Hand adapter for the
 Franka Emika Panda (FR3 arm) with the UMI gripper fingers, in the layout expected by
 [`generic_robot_description`](../../infra/generic-robot-description).
 
@@ -11,7 +11,6 @@ Franka Emika Panda (FR3 arm) with the UMI gripper fingers, in the layout expecte
 | Package | Purpose |
 | --- | --- |
 | `panda_umi_description` | URDF/Xacro model, controller and robot configs (the contract read by `generic_robot_description`), simulation and real-driver launch files, camera launch and helper nodes. |
-| `panda_umi_moveit_config` | MoveIt 2 `move_group` configuration: SRDF, kinematics, joint limits, Pilz Cartesian limits and controller mapping. |
 | `franka_continuous_gripper` | Hardware-only ROS 2 adapter for the Franka Hand: position, velocity and effort intents. See its [README](franka_continuous_gripper/README.md). |
 | `franka_continuous_gripper_msgs` | Message definitions for the gripper adapter (`GripperState`). |
 
@@ -35,7 +34,7 @@ parent workspace documentation), then build this repository with colcon:
 
 ```bash
 colcon build --base-paths <workspace>/rpp/robot-descriptions/robot-panda-umi \
-  --packages-select franka_continuous_gripper_msgs panda_umi_description panda_umi_moveit_config
+  --packages-select franka_continuous_gripper_msgs panda_umi_description
 ```
 
 `panda_umi_description` generates the simulation and real-IK URDFs and the pole-camera URDFs at
@@ -164,18 +163,6 @@ launch tunables. The deployment file is authoritative when it is given.
 | `d405_parent_frame` | `panda_umi_d405_link` | Parent frame of the D405 static transform. |
 | `exterior_parent_frame` | `world` | Parent frame of the exterior camera transforms. |
 
-## MoveIt
-
-`panda_umi_moveit_config` provides `move_group` for the arm, with the planning group, named poses,
-Pilz Cartesian limits and disabled collision pairs.
-
-```bash
-ros2 launch panda_umi_moveit_config move_group.launch.py
-```
-
-The launch expands `panda_umi.urdf.xacro` and `panda_umi.srdf` from this repository. It needs
-the robot state and joint states from the driver or the simulator.
-
 ## Contract
 
 `config/default_params.yaml` is the robot contract read by `generic_robot_description`. It
@@ -197,9 +184,6 @@ panda_umi_description/
   scripts/       hardware_recovery, image compressors, simulator bridges
   urdf/          Panda UMI Xacro model, ros2_control and camera macros, object models
   meshes/        visual and collision meshes
-panda_umi_moveit_config/
-  config/        SRDF, kinematics, joint limits, Pilz limits, controller mapping
-  launch/        move_group.launch.py
 franka_continuous_gripper/       Franka Hand adapter (C++), see its README
 franka_continuous_gripper_msgs/  GripperState message
 panda_umi_demo.rviz              RViz layout used by the RPP workspace images

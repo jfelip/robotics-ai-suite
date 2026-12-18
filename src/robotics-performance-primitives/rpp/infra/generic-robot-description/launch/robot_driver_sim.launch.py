@@ -328,10 +328,7 @@ def generate_launch_description():
     engine_arg = DeclareLaunchArgument(
         "engine",
         default_value="pybullet",
-        description=(
-            "Physics engine to use: 'pybullet', 'genesis', 'maniskill', "
-            "'mujoco', or 'gazebo'"
-        )
+        description="Physics engine to use: 'pybullet' or 'mujoco'"
     )
     show_gui_arg = DeclareLaunchArgument(
         "show_gui",
