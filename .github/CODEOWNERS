@@ -8,3 +8,6 @@ CONTRIBUTING.md    @jouillet @jb-balaji @pirouf @mohitmeh12 @pperycz @xwu2intel 
 CODE_OF_CONDUCT.md @jouillet @jb-balaji @pirouf @mohitmeh12 @pperycz @xwu2intel @seanohair22 @zschafft-intel @DrewBearly @open-edge-platform/open-edge-platform-docs-write
 SECURITY.md        @jouillet @jb-balaji @pirouf @mohitmeh12 @pperycz @xwu2intel @seanohair22 @zschafft-intel @DrewBearly @open-edge-platform/open-edge-platform-docs-write
 README.md          @jouillet @jb-balaji @pirouf @mohitmeh12 @pperycz @xwu2intel @seanohair22 @zschafft-intel @DrewBearly @open-edge-platform/open-edge-platform-docs-write
+
+/src/robotics-performance-primitives/                                          @jfelip @davidisraelg @soehrlein
+/docs/user-guide/software_references/stationary_arm/rpp/                       @jfelip @davidisraelg @soehrlein @open-edge-platform/open-edge-platform-docs-write
