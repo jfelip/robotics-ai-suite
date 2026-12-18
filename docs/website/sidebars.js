@@ -755,6 +755,26 @@ const sidebars = {
           },
           "items": [
             {
+              "type": "category",
+              "label": "Robotics Performance Primitives (RPP)",
+              "link": {
+                "type": "doc",
+                "id": "software_references/stationary_arm/rpp/index"
+              },
+              "items": [
+                {
+                  "type": "doc",
+                  "id": "software_references/stationary_arm/rpp/simulation",
+                  "label": "Simulation Reference"
+                },
+                {
+                  "type": "doc",
+                  "id": "software_references/stationary_arm/rpp/deployment",
+                  "label": "Physical Hardware Deployment"
+                }
+              ]
+            },
+            {
               "type": "doc",
               "id": "software_references/stationary_arm/simulation/rvc_sim",
               "label": "Vision and Controls Simulation Reference"

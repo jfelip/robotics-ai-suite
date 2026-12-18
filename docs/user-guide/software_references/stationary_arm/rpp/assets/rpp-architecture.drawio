@@ -1,0 +1,189 @@
+<mxfile host="65bd71144e">
+    <diagram id="rpp-sim-demo-arch" name="Simulated Demo Bring-Up Architecture">
+        <mxGraphModel dx="1767" dy="1070" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1640" pageHeight="910" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="bg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=none;" value="" vertex="1">
+                    <mxGeometry height="910" width="1640" as="geometry"/>
+                </mxCell>
+                <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontColor=#1A237E;" value="&lt;b&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;RPP Simulated Demo — Bring-Up Stages &amp;amp; Component Interactions&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 12px;&quot; color=&quot;#546E7A&quot;&gt;Sequential startup stages (1 → 8) launched by rpp_demo.py (Docker) or rpp_host_demo.py (native); dashed borders show the dual-machine split matching real Franka hardware&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="46" width="1592" x="24" y="12" as="geometry"/>
+                </mxCell>
+                <mxCell id="machine-a" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#F4F8FD;strokeColor=#1976D2;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingLeft=14;spacingTop=10;fontFamily=Helvetica;fontSize=12;fontColor=#0D47A1;" value="&lt;b&gt;Machine A — Simulated Robot &amp;amp; Cameras&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot; color=&quot;#1565C0&quot;&gt;Stand-in for physical Franka arm, gripper &amp;amp; 5 cameras&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="726" width="322" x="24" y="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="stage1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontFamily=Helvetica;fontSize=13;fontColor=#0D47A1;" value="&lt;b&gt;Stage 1 — sim-scene&lt;/b&gt; (rpp-simulation)" vertex="1">
+                    <mxGeometry height="482" width="282" x="44" y="132" as="geometry"/>
+                </mxCell>
+                <mxCell id="sim-sapien" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64B5F6;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fontFamily=Helvetica;fontSize=12;fontColor=#1E293B;" value="&lt;b&gt;SAPIEN Renderer &amp;amp; Cameras&lt;/b&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;&lt;br&gt;• 4× pole (848×480 @ 30 Hz) + optical TFs&lt;br&gt;• 1× wrist d405 (424×240 @ 30 Hz)&lt;br&gt;&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="148" width="254" x="58" y="168" as="geometry"/>
+                </mxCell>
+                <mxCell id="sim-physics" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64B5F6;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fontFamily=Helvetica;fontSize=12;fontColor=#1E293B;" value="&lt;b&gt;Mujoco4 Physics Engine&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Rigid-body dynamics, contacts &amp;amp; object poses.&lt;br&gt;&lt;br&gt;&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="218" width="254" x="58" y="376" as="geometry"/>
+                </mxCell>
+                <mxCell id="e-phys-sapien" edge="1" parent="1" source="sim-physics" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1976D2;strokeWidth=1.5;endArrow=classic;fontColor=#0D47A1;fontSize=10;fontFamily=Helvetica;labelBackgroundColor=#E3F2FD;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="sim-sapien" value="scene poses">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="sim-gui-note" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#90CAF9;strokeWidth=1.5;dashed=1;dashPattern=5 3;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fontFamily=Helvetica;fontSize=11;fontColor=#0D47A1;" value="&lt;b&gt;Optional desktop GUIs on Machine A:&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;• SAPIEN viewer (--viewer / show_gui: true)&lt;br&gt;• Remote RViz panel (rpp_operator_panel.sh)&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="96" width="282" x="44" y="672" as="geometry"/>
+                </mxCell>
+                <mxCell id="dds-bus" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#334155;" value="&lt;b&gt;ROS 2 DDS&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;1-host: SHM + lo&lt;br&gt;2-host: 1 GbE unicast&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="48" width="132" x="366" y="62" as="geometry"/>
+                </mxCell>
+                <mxCell id="machine-b" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FAFAFC;strokeColor=#607D8B;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingLeft=14;spacingTop=10;fontFamily=Helvetica;fontSize=12;fontColor=#263238;" value="&lt;b&gt;Machine B — Robot Control, Perception &amp;amp; Orchestration Stack&lt;/b&gt; &lt;font style=&quot;font-size: 11px;&quot; color=&quot;#546E7A&quot;&gt;(the robot-control host; same host in single-machine Docker/native mode)&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="726" width="1098" x="518" y="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="stage4" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#EF6C00;strokeWidth=2;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=10;fontFamily=Helvetica;fontSize=12;fontColor=#4E342E;" value="&lt;b&gt;Stage 4 — online-calibration&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Detects table AprilTags in 4× pole RGB streams&lt;br&gt;and publishes calibrated &amp;lt;role&amp;gt;_link camera&lt;br&gt;transforms on /tf_static.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="126" width="264" x="540" y="176" as="geometry"/>
+                </mxCell>
+                <mxCell id="stage5" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontFamily=Helvetica;fontSize=13;fontColor=#1B5E20;" value="&lt;b&gt;Stage 5 — Perception&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="154" width="720" x="874" y="148" as="geometry"/>
+                </mxCell>
+                <mxCell id="scene-geometry" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#43A047;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fontFamily=Helvetica;fontSize=12;fontColor=#1E293B;" value="&lt;b&gt;scene-geometry&lt;/b&gt; (FastDense TSDF / ESDF)&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;4× pole Depth + calibrated TF + robot self-filter.&lt;br&gt;Publishes voxel obstacle distance field&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="104" width="332" x="892" y="182" as="geometry"/>
+                </mxCell>
+                <mxCell id="semantic-perception" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#43A047;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fontFamily=Helvetica;fontSize=12;fontColor=#1E293B;" value="&lt;b&gt;semantic-perception&lt;/b&gt; (YOLO26 OpenVINO)&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;4× pole RGB-D + calibrated TF (Intel iGPU/CPU).&lt;br&gt;Fuses multi-view surflets &amp;amp; publishes object tracks&lt;br&gt;&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="104" width="332" x="1244" y="182" as="geometry"/>
+                </mxCell>
+                <mxCell id="stage3" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#EF6C00;strokeWidth=2;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fontFamily=Helvetica;fontSize=12;fontColor=#4E342E;" value="&lt;b&gt;Stage 3 — sim-colliders&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Reads /physics_sim/simulation_state &amp;amp; scene YAML; sends static table/cell obstacles to PEG.&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="76" width="264" x="540" y="330" as="geometry"/>
+                </mxCell>
+                <mxCell id="stage2" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E1BEE7;strokeColor=#6A1B9A;strokeWidth=2.2;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fontFamily=Helvetica;fontSize=12;fontColor=#4A148C;" value="&lt;b&gt;Stage 2 — robot-hardware (ros2_control)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;&lt;br&gt;Controller manager:&lt;br&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;• arm_forward_velocity&lt;/font&gt;&lt;/div&gt;&lt;div style=&quot;scrollbar-color: rgba(168, 169, 170, 0.52) rgb(18, 19, 20);&quot;&gt;&lt;font style=&quot;scrollbar-color: rgba(168, 169, 170, 0.52) rgb(18, 19, 20); font-size: 11px;&quot;&gt;• &lt;/font&gt;&lt;span style=&quot;font-size: 11px; background-color: transparent; color: light-dark(rgb(74, 20, 140), rgb(232, 186, 255));&quot;&gt;gripper_forward_position&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;• joint_state_broadcaster&amp;nbsp;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;• robot_state_publisher&lt;br&gt;• sim_gripper_bridge&lt;/font&gt;&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="178" width="264" x="540" y="434" as="geometry"/>
+                </mxCell>
+                <mxCell id="stage7" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#6A1B9A;strokeWidth=2;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fontFamily=Helvetica;fontSize=12;fontColor=#4A148C;" value="&lt;b&gt;Stage 7 — constraint-control (PEG)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;1 kHz differential IK &amp;amp; safety guardrails:&lt;br&gt;ESDF + static colliders + self-collision +&lt;br&gt;joint limits.&lt;br&gt;&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="148" width="228" x="880" y="434" as="geometry"/>
+                </mxCell>
+                <mxCell id="stage8" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#6A1B9A;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontFamily=Helvetica;fontSize=13;fontColor=#4A148C;" value="&lt;b&gt;Stage 8 — Orchestration&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="198" width="420" x="1174" y="384" as="geometry"/>
+                </mxCell>
+                <mxCell id="action-executor" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8E24AA;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Helvetica;fontSize=12;fontColor=#1E293B;" value="&lt;b&gt;action-executor&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Streams trajectories to PEG&lt;br&gt;&amp;amp; gripper cmds to Stage 2&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="68" width="192" x="1190" y="418" as="geometry"/>
+                </mxCell>
+                <mxCell id="mode-manager" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8E24AA;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Helvetica;fontSize=12;fontColor=#1E293B;" value="&lt;b&gt;mode-manager&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Switches arm controllers,&lt;br&gt;ESDF &amp;amp; semantic modes&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="68" width="192" x="1190" y="500" as="geometry"/>
+                </mxCell>
+                <mxCell id="manipulation" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8E24AA;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Helvetica;fontSize=12;fontColor=#1E293B;" value="&lt;b&gt;manipulation&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Grasp planning&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Pick &amp;amp; Place State machine&lt;/font&gt;&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="150" width="162" x="1416" y="418" as="geometry"/>
+                </mxCell>
+                <mxCell id="e-manip-exec" edge="1" parent="1" source="manipulation" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6A1B9A;strokeWidth=1.6;fontColor=#4A148C;fontSize=10;fontFamily=Helvetica;labelBackgroundColor=#F3E5F5;exitX=0;exitY=0.23;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="action-executor" value="plans">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="stage6" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E0F2F1;strokeColor=#00695C;strokeWidth=2;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=12;fontFamily=Helvetica;fontSize=12;fontColor=#004D40;" value="&lt;b&gt;Stage 6 — operator-ui (RViz Manipulation Panel)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Displays 5 live camera panels, 3D robot model + ESDF obstacle voxels + semantic object tracks, wrench &amp;amp; controller status.&lt;br&gt;Sends control-mode switches, object/bin selections, and Pick / Place / Clean-up / Go-home actions.&lt;br&gt;&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="106" width="1054" x="540" y="672" as="geometry"/>
+                </mxCell>
+                <mxCell id="e-sim-perc" edge="1" parent="1" source="sim-sapien" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#455A64;strokeWidth=1.8;fontColor=#263238;fontSize=10;fontFamily=Helvetica;labelBackgroundColor=#FAFAFC;exitX=1;exitY=0.2;exitDx=0;exitDy=0;" target="stage5" value="4× pole RGB-D">
+                    <mxGeometry relative="1" x="0.1554" as="geometry">
+                        <mxPoint as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="432" y="197.6"/>
+                            <mxPoint x="432" y="122"/>
+                            <mxPoint x="1230" y="122"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e-sim-cal" edge="1" parent="1" source="sim-sapien" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#455A64;strokeWidth=1.8;fontColor=#263238;fontSize=10;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.48;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="stage4" value="4× pole RGB">
+                    <mxGeometry relative="1" x="0.12" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e-phys-coll" edge="1" parent="1" source="sim-physics" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#455A64;strokeWidth=1.8;fontColor=#263238;fontSize=10;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.12;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="stage3" value="simulation_state">
+                    <mxGeometry relative="1" x="0.18" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e-phys-hw" edge="1" parent="1" source="sim-physics" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6A1B9A;strokeWidth=2.4;startArrow=classic;endArrow=classic;fontColor=#4A148C;fontSize=10;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.62;exitDx=0;exitDy=0;entryX=0;entryY=0.44;entryDx=0;entryDy=0;" target="stage2" value="/clock, sim joint states&lt;br&gt;&amp;amp; joint cmds (~1 Mbps)">
+                    <mxGeometry relative="1" x="0.18" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e-sim-ui" edge="1" parent="1" source="sim-sapien" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#546E7A;strokeWidth=1.6;dashed=1;fontColor=#37474F;fontSize=10;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.88;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="stage6" value="5× RGB cameras">
+                    <mxGeometry relative="1" x="0.68" as="geometry">
+                        <mxPoint as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="366" y="298"/>
+                            <mxPoint x="366" y="725"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e-hw-ui" edge="1" parent="1" source="stage2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#455A64;strokeWidth=1.6;fontColor=#263238;fontSize=10;fontFamily=Helvetica;labelBackgroundColor=#FAFAFC;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.13;entryY=0;entryDx=0;entryDy=0;" target="stage6" value="joint_states, /tf &amp;amp; gripper">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e-coll-peg" edge="1" parent="1" source="stage3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#455A64;strokeWidth=1.8;fontColor=#263238;fontSize=10;fontFamily=Helvetica;labelBackgroundColor=#FAFAFC;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="stage7" value="static colliders">
+                    <mxGeometry relative="1" x="-0.1839" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e-peg-hw" edge="1" parent="1" source="stage7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#37474F;strokeWidth=2.2;fontColor=#263238;fontSize=10;fontFamily=Helvetica;labelBackgroundColor=#FAFAFC;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.42;entryDx=0;entryDy=0;" target="stage2" value="1 kHz vel">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e-orch-hw" edge="1" parent="1" source="stage8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#455A64;strokeWidth=1.8;fontColor=#263238;fontSize=10;fontFamily=Helvetica;labelBackgroundColor=#FAFAFC;exitX=0;exitY=0.92;exitDx=0;exitDy=0;entryX=1;entryY=0.88;entryDx=0;entryDy=0;" target="stage2" value="gripper pos cmd &amp;amp; controller switches">
+                    <mxGeometry relative="1" x="0.02" as="geometry">
+                        <mxPoint as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="1148" y="566"/>
+                            <mxPoint x="1148" y="616"/>
+                            <mxPoint x="840" y="616"/>
+                            <mxPoint x="840" y="591"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e-cal-perc" edge="1" parent="1" source="stage4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#455A64;strokeWidth=1.8;fontColor=#263238;fontSize=10;fontFamily=Helvetica;labelBackgroundColor=#FAFAFC;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="stage5" value="/tf_static">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e-esdf-peg" edge="1" parent="1" source="scene-geometry" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#455A64;strokeWidth=1.8;fontColor=#263238;fontSize=10;fontFamily=Helvetica;labelBackgroundColor=#FAFAFC;exitX=0.45;exitY=1;exitDx=0;exitDy=0;entryX=0.65;entryY=0;entryDx=0;entryDy=0;" target="stage7" value="/field/esdf">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e-sem-manip" edge="1" parent="1" source="semantic-perception" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#455A64;strokeWidth=1.8;fontColor=#263238;fontSize=10;fontFamily=Helvetica;labelBackgroundColor=#FAFAFC;exitX=0.76;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="manipulation" value="semantic tracks">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e-8-peg" edge="1" parent="1" source="stage8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#455A64;strokeWidth=1.8;fontColor=#263238;fontSize=10;fontFamily=Helvetica;labelBackgroundColor=#FAFAFC;exitX=0;exitY=0.44;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" target="stage7" value="twist&lt;div&gt;cmd&lt;/div&gt;">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e-ui-mode" edge="1" parent="1" source="stage6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#455A64;strokeWidth=1.8;startArrow=classic;endArrow=classic;fontColor=#263238;fontSize=10;fontFamily=Helvetica;labelBackgroundColor=#FAFAFC;exitX=0.708;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="mode-manager" value="control modes">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e-ui-manip" edge="1" parent="1" source="stage6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#455A64;strokeWidth=1.8;startArrow=classic;endArrow=classic;fontColor=#263238;fontSize=10;fontFamily=Helvetica;labelBackgroundColor=#FAFAFC;exitX=0.908;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="manipulation" value="Pick / Place / Clean-up &amp;amp; status">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-bg" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1;" value="" vertex="1">
+                    <mxGeometry height="64" width="1592" x="24" y="820" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend-title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#334155;" value="&lt;b&gt;Phases:&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="30" width="66" x="40" y="837" as="geometry"/>
+                </mxCell>
+                <mxCell id="sw-1" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;strokeWidth=2;" value="" vertex="1">
+                    <mxGeometry height="18" width="18" x="114" y="843" as="geometry"/>
+                </mxCell>
+                <mxCell id="lbl-1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;" value="Machine A: Simulation &amp;amp; Cameras (Stage 1)" vertex="1">
+                    <mxGeometry height="30" width="250" x="138" y="837" as="geometry"/>
+                </mxCell>
+                <mxCell id="sw-2" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#EF6C00;strokeWidth=2;" value="" vertex="1">
+                    <mxGeometry height="18" width="18" x="406" y="843" as="geometry"/>
+                </mxCell>
+                <mxCell id="lbl-2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;" value="Machine B: Scene &amp;amp; Calibration (Stages 3–4)" vertex="1">
+                    <mxGeometry height="30" width="268" x="430" y="837" as="geometry"/>
+                </mxCell>
+                <mxCell id="sw-3" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;" value="" vertex="1">
+                    <mxGeometry height="18" width="18" x="716" y="843" as="geometry"/>
+                </mxCell>
+                <mxCell id="lbl-3" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;" value="Machine B: Perception (Stage 5)" vertex="1">
+                    <mxGeometry height="30" width="192" x="740" y="837" as="geometry"/>
+                </mxCell>
+                <mxCell id="sw-4" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#6A1B9A;strokeWidth=2;" value="" vertex="1">
+                    <mxGeometry height="18" width="18" x="950" y="843" as="geometry"/>
+                </mxCell>
+                <mxCell id="lbl-4" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;" value="Machine B: Control &amp;amp; Orchestration (Stages 2, 7–8)" vertex="1">
+                    <mxGeometry height="30" width="320" x="974" y="837" as="geometry"/>
+                </mxCell>
+                <mxCell id="sw-5" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#E0F2F1;strokeColor=#00695C;strokeWidth=2;" value="" vertex="1">
+                    <mxGeometry height="18" width="18" x="1312" y="843" as="geometry"/>
+                </mxCell>
+                <mxCell id="lbl-5" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#1E293B;" value="Operator UI (Stage 6)" vertex="1">
+                    <mxGeometry height="30" width="160" x="1336" y="837" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

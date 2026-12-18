@@ -10,6 +10,12 @@ task execution on both simulated and physical hardware.
 
 <Grid columns="2">
 
+<GridCard title="Robotics Performance Primitives (RPP)" to="/development-stack/software_references/stationary_arm/rpp/">
+
+ROS 2 Jazzy manipulation stack with MuJoCo 4 + SAPIEN simulation, OpenVINO™ semantic and TSDF/ESDF perception, 1 kHz Policy Execution Guardrails, and Franka FR3 deployment tooling.
+
+</GridCard>
+
 <GridCard title="Stationary Arm Reference Software" to="/development-stack/software_references/stationary_arm/">
 
 Vision-guided pick-and-place workflows built on ROS 2 and MoveIt 2 Servo, in Gazebo simulation and UR5e physical deployment.
