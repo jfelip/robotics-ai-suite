@@ -40,8 +40,6 @@ From this package directory, with the workspace sourced:
 python3 -m pytest -q test
 ```
 
-The backend-level check for this provider is `python3 ../physics_sim/test/test_physics_backend_universal.py pybullet --no-gui`.
-
 ## License
 
 Apache-2.0. See the [repository license](../LICENSE).

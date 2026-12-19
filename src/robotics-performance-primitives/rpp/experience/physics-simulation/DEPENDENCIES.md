@@ -66,7 +66,6 @@ This file lists the packages of this repository, the external dependencies they 
 | trimesh | Python package | MIT License | python requirements |  |
 | urdf_parser_py | system or unresolved | UNKNOWN - verify | python requirements |  |
 | urdfdom_py | ROS 2 package | BSD | package.xml |  |
-| viser | Python package (PyPI metadata) | MIT (PyPI) | python requirements |  |
 | visualization_msgs | ROS 2 package | Apache License 2.0 | package.xml | debug markers |
 
 ## License summary
@@ -82,7 +81,6 @@ This file lists the packages of this repository, the external dependencies they 
 | zlib | 2 |
 | BSD license | 2 |
 | BSD-3-Clause | 1 |
-| MIT (PyPI) | 1 |
 | MIT-CMU | 1 |
 | Python Software Foundation License | 1 |
 | UNKNOWN - verify | 1 |

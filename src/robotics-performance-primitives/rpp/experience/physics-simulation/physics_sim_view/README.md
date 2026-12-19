@@ -1,30 +1,14 @@
 # Physics sim view
 
-A Viser-based ROS2 simulation visualizer for the FAB Cobotics project.
+Simulated RGB-D camera render engine (SAPIEN Vulkan and PyRender) and interactive SAPIEN viewer
+for ROS 2 physics simulations.
 
 ## Overview
 
-`physics_sim_view` provides a lightweight, web-based visualization interface for ROS2 simulations. It uses [viser](https://github.com/nerfstudio-project/viser) to render robots, objects, and sensor data directly in a web browser.
-
-## Features
-
-- **Robot Visualization**: Renders URDF models and updates joint positions in real-time.
-- **Sensor Data**: Visualizes Camera images, Lidar point clouds, and Wrench (force/torque) vectors.
-- **Controller Management**:
-  - List active/inactive controllers.
-  - Start/Stop controllers via GUI.
-  - Publish commands to active controllers.
-- **Interactive Control**:
-  - **Joint Control**: Sliders to manually control robot joints.
-  - **IK Control**: 6D gizmo for Inverse Kinematics targets.
-- **Auto-Discovery**: Automatically detects and subscribes to relevant ROS topics.
-
-### Gazebo Harmonic
-
-When `physics_sim` uses the `gazebo` backend, Gazebo natively generates RGB, depth, LiDAR, and
-force-torque data. The generic stack bridges these outputs to standard ROS `Image`, `CameraInfo`,
-`LaserScan`, and `WrenchStamped` topics. This visualizer discovers those topics without modification.
-The pyrender/SAPIEN render engine is not auto-started in this mode, avoiding duplicate camera topics.
+`physics_sim_view` subscribes to `physics_sim_interfaces/msg/SimulationState` and renders simulated
+RGB-D cameras (via SAPIEN Vulkan PBR or PyRender offscreen OpenGL), publishing standard ROS 2
+`Image`/`CameraInfo` or shared-memory streams. When launched with `show_gui:=true` on the SAPIEN
+backend, it also opens an interactive simulator viewer window on the same rendered scene.
 
 ## Installation
 
@@ -53,28 +37,13 @@ source install/setup.bash
 
 ## Usage
 
-### Launching the visualizer
+### Launching the render engine
 
 ```bash
-ros2 launch physics_sim_view visualizer.launch.py
+ros2 launch physics_sim_view render_engine.launch.py \
+  simulation_state_topic:=/physics_sim/simulation_state \
+  config_file:=$(ros2 pkg prefix physics_sim_view)/share/physics_sim_view/config/render_engine_config.yaml
 ```
-
-### Configuration
-
-Configuration is read from `config/visualizer_config.yaml` under `visualizer_node.ros__parameters`:
-
-- `port`: Web server port (default: 8080)
-- `host`: Web server host (default: 0.0.0.0)
-- `theme`: UI theme (default: light)
-- `topics`: Names of the `robot_description`, `joint_states` and `simulation_state` topics
-
-### Interaction
-
-1. Open your browser to `http://localhost:8080`.
-2. Use the **Sensors** folder in the GUI to toggle sensor visibility.
-3. Use the **Controllers** folder to manage ROS2 controllers.
-4. Use the **Joint Control** folder to manipulate robot joints.
-5. Drag the **IK Target** gizmo to set end-effector goals.
 
 ### Simulator viewer (render engine window)
 
@@ -147,19 +116,19 @@ cameras, so every viewer frame takes time from the render loop that also renders
 
 ## Architecture
 
-`physics_sim_interfaces` owns the simulation-state messages. Both the Viser viewer and the image
-renderer consume that neutral interface; the physics engine does not depend on this package.
-Publishers and consumers must be rebuilt together after migrating from `physics_sim_view.msg`
-to `physics_sim_interfaces.msg` (see the [migration guide](../physics_sim_interfaces/README.md#migration)).
+`physics_sim_interfaces` owns the simulation-state messages. The render engine and viewer consume
+that neutral interface; the physics engine does not depend on this package. Publishers and
+consumers must be rebuilt together after migrating from `physics_sim_view.msg` to
+`physics_sim_interfaces.msg` (see the [migration guide](../physics_sim_interfaces/README.md#migration)).
 
-- **VisualizerNode** (`psv_core/visualizer_node.py`): Main ROS2 node handling subscriptions and the Viser server.
-- **SceneManager** (`psv_core/scene_manager.py`): Manages the 3D scene graph and object updates.
-- **URDFLoader** (`psv_core/urdf_loader.py`): Parses URDF files for robot visualization.
-- **DiscoveryService** (`psv_core/discovery.py`): Finds relevant topics dynamically.
+- **RenderEngineNode** (`psv_core/render_engine_node.py`): ROS 2 node rendering RGB-D cameras from
+  `SimulationState` via SAPIEN or PyRender.
+- **Render backends** (`psv_core/render_backends/`): Backend abstraction (`GenericRenderEngine`),
+  mesh cache, SAPIEN Vulkan backend, and PyRender OpenGL backend.
 - **Viewer** (`psv_core/viewer/`): Renderer-independent orbit camera, input handling, drag geometry,
   overlays and display text; `sapien_viewer.py` is the SAPIEN window and `viewer_bridge.py` its ROS
   side. Backends open it through `GenericRenderEngine.create_viewer()`.
-- **Collision geometry** (`psv_core/collision_geometry.py`): URDF collision meshes, shared by both viewers.
+- **Collision geometry** (`psv_core/collision_geometry.py`): URDF collision meshes for overlays.
 - **Camera mounts** (`psv_core/camera_mounts.py`): a camera frame that hangs from a link of the
   simulation state through fixed URDF joints, such as the wrist camera, takes its pose from that
   link in the same state the robot is drawn from. Other cameras take their pose from TF.
@@ -170,11 +139,10 @@ Source the workspace, then run from this package directory:
 
 ```bash
 python3 -m pytest -q test/unit
-python3 -m pytest -q test/integration
 ```
 
-`test/integration` launches its own ROS nodes. `colcon test --packages-select physics_sim_view` also runs
-the style and lint checks, which currently report findings.
+`colcon test --packages-select physics_sim_view` also runs the style and lint checks, which
+currently report findings.
 
 ## License
 

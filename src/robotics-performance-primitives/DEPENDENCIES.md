@@ -264,7 +264,6 @@ Pinned in `rpp/motion/fr3-vla/requirements-pi05.lock`.
 | transforms3d | 0.4.2 | BSD-3-Clause | `deployment/images/simulation-requirements.txt` |
 | trimesh | 5.2.0 | MIT | `deployment/images/simulation-requirements.txt` |
 | urdf_parser_py | 0.0.4 | BSD-3-Clause ([ros/urdf_parser_py](https://github.com/ros/urdf_parser_py)) | `deployment/images/simulation-requirements.txt` |
-| viser | 1.1.1 | MIT | `deployment/images/simulation-requirements.txt` |
 
 ### Test and lint tooling
 

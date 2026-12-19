@@ -16,7 +16,6 @@ ROS 2 nodes, launch files, and storage adapters for the standalone `tsdf_esdf_cp
 | `tsdf_esdf_mesh_node`          | `field/tsdf`, `field/esdf`                                    | `field/mesh` (pauses when no subscribers)                   |
 | `tsdf_esdf_point_cloud`        | `field/esdf`                                                  | `field/esdf_points`, `.../negative`, `.../zero` (sub-gated) |
 | `tsdf_esdf_field_visualizer`   | `field/tsdf`, `field/esdf`                                    | `field/markers/*` RViz `Marker` layers (subscriber-gated)   |
-| `tsdf_esdf_mesh_visualizer`    | `field/mesh`                                                  | `field/markers/mesh_surface` RViz `Marker` (sub-gated)      |
 
 ## Launch files
 

@@ -2,7 +2,6 @@ pytest
 numpy>=1.26
 scipy
 trimesh
-viser
 pycollada
 # pyrender 0.1.45 pins PyOpenGL==3.1.0, which conflicts with PyOpenGL>=3.1.7
 # (needed for OSMesa). Install both outside of this file:

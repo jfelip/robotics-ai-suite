@@ -6,7 +6,7 @@
 <package format="3">
   <name>physics_sim_view</name>
   <version>0.1.0</version>
-  <description>Viser-based ROS2 simulation visualizer</description>
+  <description>ROS 2 simulation camera render engine and SAPIEN viewer</description>
   <maintainer email="javier.felip.leon@intel.com">Javier Felip Leon</maintainer>
   <license>Apache-2.0</license>
 
@@ -16,7 +16,6 @@
   <depend>rclpy</depend>
   <depend>tf2_ros</depend>
   <depend>urdfdom_py</depend>
-  <depend>controller_manager_msgs</depend>
   <depend>geometry_msgs</depend>
   <depend>sensor_msgs</depend>
   <depend>std_msgs</depend>
@@ -24,7 +23,7 @@
   <depend>physics_sim_interfaces</depend>
   <exec_depend>tf_utils</exec_depend>
   <exec_depend>rpp_render_publisher</exec_depend>
-  
+
   <exec_depend>ament_index_python</exec_depend>
   <exec_depend>python3-yaml</exec_depend>
 
@@ -32,8 +31,6 @@
   <test_depend>ament_lint_common</test_depend>
   <test_depend>ament_cmake_pytest</test_depend>
   <test_depend>python3-pytest</test_depend>
-  <test_depend>launch_testing</test_depend>
-  <test_depend>launch_testing_ros</test_depend>
 
   <exec_depend>python3-numpy</exec_depend>
   <exec_depend>python3-opencv</exec_depend>

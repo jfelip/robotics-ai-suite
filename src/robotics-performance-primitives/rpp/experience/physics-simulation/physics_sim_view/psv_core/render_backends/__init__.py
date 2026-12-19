@@ -7,7 +7,6 @@ This module provides an abstract interface for render engines, similar to how
 physics_sim abstracts the physics engine. Supported backends:
 - Pyrender: Offscreen OpenGL rendering for camera image generation
 - SAPIEN: Vulkan rasterizer (C++) with PBR materials and shadows, for high camera rates
-- Viser: Interactive web-based 3D visualization for debugging
 
 Example usage:
     from psv_core.render_backends import create_render_engine

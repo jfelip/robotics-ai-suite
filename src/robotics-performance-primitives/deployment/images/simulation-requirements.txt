@@ -23,4 +23,3 @@ pyglet==2.1.19
 six==1.17.0
 pycollada==0.9.3
 urdf_parser_py==0.0.4
-viser==1.1.1

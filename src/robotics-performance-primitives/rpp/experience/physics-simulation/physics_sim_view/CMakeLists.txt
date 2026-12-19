@@ -14,14 +14,12 @@ find_package(rclpy REQUIRED)
 find_package(physics_sim_interfaces REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(std_msgs REQUIRED)
-find_package(controller_manager_msgs REQUIRED)
 
 # Install Python modules
 ament_python_install_package(psv_core)
 
 # Install scripts
-install(PROGRAMS 
-  scripts/visualizer
+install(PROGRAMS
   scripts/render_engine_node
   scripts/render_engine_launcher
   DESTINATION lib/${PROJECT_NAME}
@@ -48,7 +46,6 @@ if(BUILD_TESTING)
   ament_lint_auto_find_test_dependencies()
 
   ament_add_pytest_test(unit_tests test/unit)
-  ament_add_pytest_test(integration_tests test/integration)
 endif()
 
 ament_package()

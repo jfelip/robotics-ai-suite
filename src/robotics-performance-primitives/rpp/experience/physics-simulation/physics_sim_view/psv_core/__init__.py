@@ -4,9 +4,9 @@
 Physics Sim View Core (psv_core)
 
 Provides visualization and rendering components for physics simulation:
-- Render backends (pyrender, viser) with abstract interface
+- Render backends (pyrender, sapien) with abstract interface
 - ROS2 node for camera image generation
-- Scene management and visualization
+- Interactive SAPIEN simulator viewer
 """
 
 from .render_backends import (

@@ -11,12 +11,11 @@ packages, which the core node discovers through the `physics_sim.providers` entr
 | `physics_sim` | Core ROS 2 node, body spawner, `ros2_control` transport, URDF utilities and the example scene assets. Does not depend on a simulator SDK. |
 | `physics_sim_pybullet` | PyBullet provider, registered as the default `pybullet` engine. |
 | `physics_sim_mujoco` | MuJoCo 4 (`mujoco-core`) provider, registered as the opt-in `mujoco` engine. |
-| `physics_sim_view` | Viser-based web visualizer for the simulated world (see its [README](physics_sim_view/README.md)). |
+| `physics_sim_view` | Simulated camera render engine (SAPIEN Vulkan / PyRender) and interactive SAPIEN viewer (see its [README](physics_sim_view/README.md)). |
 
-Other engines (Gazebo, Genesis, ManiSkill, SuperDex) are not in this repository. The
-`physics_sim` package still has import shims for them, which fail unless the external provider
-packages are installed. The node documentation (parameters, topics, services, provider discovery
-and those external engines) is in [physics_sim/README.md](physics_sim/README.md).
+Other engines (Gazebo, Genesis, ManiSkill, SuperDex) are not in this repository. The node
+documentation (parameters, topics, services, and provider discovery) is in
+[physics_sim/README.md](physics_sim/README.md).
 
 ## Requirements
 
@@ -66,16 +65,10 @@ ros2 launch physics_sim body_spawner.launch.py sim_prefix:=physics_sim \
   config_file:=$(ros2 pkg prefix physics_sim)/share/physics_sim/config/example_scene.yaml
 ```
 
-Open the optional visualizer in another terminal, then browse to `http://localhost:8080`:
-
-```bash
-ros2 launch physics_sim_view visualizer.launch.py
-```
-
 ### Images and viewer-neutral interfaces
 
 The simulator publishes `physics_sim_interfaces/msg/SimulationState` on
-`/<sim_prefix>/simulation_state`. It does not depend on Viser or any particular viewer.
+`/<sim_prefix>/simulation_state`. It does not depend on any particular viewer.
 An image-producing viewer or renderer is required for ROS camera output; the interface package
 alone does not render images. For the included pyrender adapter (see its
 [optional dependencies](physics_sim_view/requirements.txt)):
@@ -104,7 +97,6 @@ Source the workspace first. Run each command from the package directory it names
 ```bash
 cd src/physics-simulation/physics_sim
 PHYSICS_SIM_PROVIDER=pybullet python3 -m pytest -q test
-python3 test/test_physics_backend_universal.py pybullet --no-gui
 
 cd ../physics_sim_pybullet
 python3 -m pytest -q test
@@ -114,10 +106,8 @@ python3 -m pytest -q test
 
 cd ../physics_sim_view
 python3 -m pytest -q test/unit
-python3 -m pytest -q test/integration
 ```
 
-The viewer integration tests launch their own ROS nodes; they need a working ROS 2 environment.
 Provider contract tests support `PHYSICS_SIM_PROVIDER` (`pybullet` or `mujoco`, default `pybullet`).
 `colcon test` also runs the style and lint checks, which currently report findings.
 

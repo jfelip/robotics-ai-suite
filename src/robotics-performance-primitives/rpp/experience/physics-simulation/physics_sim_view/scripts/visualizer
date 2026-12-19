@@ -1,5 +1,0 @@
-#!/usr/bin/env python3
-from psv_core.visualizer_node import main
-
-if __name__ == '__main__':
-    main()

@@ -49,19 +49,6 @@ ROS 2 ament linters run as part of `colcon test`:
 
 No linter checks the 80-character limit for comments and docstrings.
 
-### Clean-clone validation
-
-Before merging a release branch, validate it from a fresh clone:
-
-```bash
-scripts/rpp_clean_validate.sh --branch main
-```
-
-This clones the branch into `.tmp/clean-validate/`, runs
-`scripts/rpp_setup.py --site sim-dev --prebuild --no-cache`, and runs `colcon build`
-and `colcon test` inside the container, skipping lint tests. Pass `--skip-image` to
-reuse an existing image.
-
 ## Commit messages
 
 Use `<type>(<scope>): <short summary>` with a summary under 72 characters:

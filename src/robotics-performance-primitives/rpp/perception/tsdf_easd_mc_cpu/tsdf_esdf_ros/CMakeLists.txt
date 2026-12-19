@@ -62,12 +62,6 @@ target_link_libraries(tsdf_esdf_mesh_node
   tsdf_esdf::tsdf_esdf_surface)
 ament_target_dependencies(tsdf_esdf_mesh_node rclcpp tsdf_esdf_msgs)
 
-add_executable(tsdf_esdf_mesh_visualizer
-  src/mesh_to_marker_node.cpp)
-target_link_libraries(tsdf_esdf_mesh_visualizer tsdf_esdf_ros_storage)
-ament_target_dependencies(tsdf_esdf_mesh_visualizer
-  rclcpp geometry_msgs visualization_msgs tsdf_esdf_msgs)
-
 add_executable(tsdf_esdf_field_visualizer
   src/field_visualizer_node.cpp)
 target_link_libraries(tsdf_esdf_field_visualizer tsdf_esdf_ros_storage yaml-cpp)
@@ -245,7 +239,6 @@ install(TARGETS
   tsdf_esdf_esdf_consumer_node
   tsdf_esdf_mesh_node
   tsdf_esdf_field_visualizer
-  tsdf_esdf_mesh_visualizer
   tsdf_esdf_point_cloud
   EXPORT tsdf_esdf_rosTargets
   RUNTIME DESTINATION lib/${PROJECT_NAME})
